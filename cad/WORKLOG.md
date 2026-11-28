@@ -5,6 +5,9 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-28 (cloud) — 4 dervishes, owner's colour-walls design, thicker black back
+- Owner: thicker black behind the white (+0.4 -> 1.2 mm, coaster 3.4 mm) and all 4 in one file, he picks what to print (each coaster is its own object). CLI 7h39m / 125 g for the 4 (~1h55m each, black TPU body). Advised a PETG body (+ PETG lines, never PLA lines on a PETG body) to cut time ~3x; owner to decide after the test.
+
 ## 2026-11-28 (cloud) — owner's design: black TPU, white lines wider than the groove (no bridges at all)
 - Owner's idea: first 2 layers TPU with a straight groove, then the white starts WIDER than the groove (the band rests on TPU, hidden behind the face) and its inner wall slopes 45 deg (V). `--face-engraved --colour-walls 0.45 --tpu-face 0.4 --groove 1.4 --fez-groove 0.8` (V runs until it closes), black TPU body, white + red PETG. Visible line width = the picture's.
 - Layer check (sections every 0.2 mm): white beyond 45 deg ~0 everywhere. Test coaster (picture 4) CLI 2h11m / 32.5 g. Render + section + file sent; waiting for the owner's test print.
