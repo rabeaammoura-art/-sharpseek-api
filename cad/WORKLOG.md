@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-28 (cloud) — face-engraved print 1: black bridge failed -> V grooves
+- Owner's print: the black cap over the straight 0.6 mm grooves did not hold in most places (PETG on TPU, 0.3 mm ledge). New: clear TPU walls step in 45 deg (V groove), colour cap lies on closed TPU. Owner's idea "half the slope black" checked: those black walls are < 0.4 mm everywhere (0 % printable) -> dropped (`--colour-slope`, default 0).
+- Groove 0.6: 22-33 % of the black still over air (lines > 1.2 mm). Groove 0.8: 2-10 %, widest open ~0.4-1.2 mm. Plate of 4 at 0.8 (CLI ~6h35m) sent. Fez unchanged (red 45-degree walls + cap).
+
 ## 2026-11-28 (cloud) — 4 clear dervish coasters, face down, engraved 0.6 (one plate)
 - Owner chose: fez = red pocket with 45-degree red walls, lines = grooves with TPU walls (coloured walls impossible: ~1 mm lines leave no room for 2 x 0.4 mm walls + a groove), groove depth 0.6. `--face-engraved --groove 0.6`, 4 pictures on one plate, clear TPU (nozzle 2) + black + red PETG.
 - CLI 6h32m / 108 g for the 4 (~1h38m each). TPU layers all 45 deg (the only 135 deg bits are black PETG); 123 bridge paths = the colour caps over the grooves, as designed. File sent; not printed yet.

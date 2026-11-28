@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--face-engraved", action="store_true", help="owner 2026-11-28: printed FACE DOWN with the lines engraved IN THE FACE "
                     "(open groove 0-G, colour G-G+0.4 widened 0.3 mm/side so it bridges onto TPU) and the fez as a red pocket: red "
                     "45-degree walls from the face + red cap (self-supporting)")
+    ap.add_argument("--colour-slope", type=float, default=0.0, help="face-engraved: share of the V slope (from the bottom) in the "
+                    "line colour; 0 = all clear TPU")
     ap.add_argument("--engraved", action="store_true", help="owner 2026-11-27: lines ENGRAVED in the top face, colour at the "
                     "bottom of the groove (TPU 0-2.2 | colour 2.2-2.6 | open groove 2.6-3.0), printed FACE UP, not mirrored")
     a = ap.parse_args()
@@ -127,10 +129,24 @@ def main():
             name, colour = "white" if a.line_colour.upper() == "#FFFFFF" else "lines", a.line_colour
         if a.face_engraved:
             G = a.groove
-            groove_l = coaster.extrude(lines.buffer(0), -1.0, G)                       # open groove in the face (bed side)
-            ink_l = coaster.extrude(lines.buffer(0.3, 16), G, G + 0.4)                 # colour bridges 0.3 mm onto TPU
+            # owner 2026-11-28 print 1: the colour bridged over a straight groove did not hold (PETG on TPU) ->
+            # V groove: clear TPU walls step in 45 deg, so ~1 mm lines close by ~0.5 mm and the colour lies on TPU
             red_parts, pocket = [], []
             n = max(2, int(round(G / 0.1)))
+            groove_parts = []
+            for j in range(n):
+                za, zb = j * G / n, (j + 1) * G / n
+                v = lines.buffer(-za, 16)
+                if not v.is_empty:
+                    groove_parts.append(coaster.extrude(v.buffer(0), za - (1.0 if j == 0 else 0.005), zb + 0.005))
+            groove_l = trimesh.boolean.union(groove_parts, engine="manifold") if len(groove_parts) > 1 else groove_parts[0]
+            # owner 2026-11-28: half of the slope TPU, the upper half in the line colour (45 deg, self-supporting)
+            h = G * a.colour_slope
+            ink_parts = [coaster.extrude(lines.buffer(0), G, G + 0.4)]                 # colour cap on closed V
+            if a.colour_slope > 0:
+                ink_parts.append(coaster.extrude(lines.buffer(-(G - h), 16).buffer(0), G - h, G + 0.005))
+            ink_l = trimesh.boolean.union(ink_parts, engine="manifold") if len(ink_parts) > 1 else ink_parts[0]
+            ink_l = trimesh.boolean.difference([ink_l, groove_l], engine="manifold")    # the V pocket stays open
             for j in range(n):                                                         # 45 deg red walls, 0.8 mm thick
                 za, zb = j * G / n, (j + 1) * G / n
                 outer = fez.buffer(-za, 16); inner = fez.buffer(-za - 0.8, 16)
