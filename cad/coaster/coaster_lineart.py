@@ -70,6 +70,9 @@ def main():
     ap.add_argument("--only", type=int, help="build only this coaster (1-9)")
     ap.add_argument("--tag", default="", help="extra file-name tag")
     ap.add_argument("--groove", type=float, default=0.8, help="engraved: open groove depth above the colour (owner 2026-11-27: 0.8)")
+    ap.add_argument("--face-engraved", action="store_true", help="owner 2026-11-28: printed FACE DOWN with the lines engraved IN THE FACE "
+                    "(open groove 0-G, colour G-G+0.4 widened 0.3 mm/side so it bridges onto TPU) and the fez as a red pocket: red "
+                    "45-degree walls from the face + red cap (self-supporting)")
     ap.add_argument("--engraved", action="store_true", help="owner 2026-11-27: lines ENGRAVED in the top face, colour at the "
                     "bottom of the groove (TPU 0-2.2 | colour 2.2-2.6 | open groove 2.6-3.0), printed FACE UP, not mirrored")
     a = ap.parse_args()
@@ -122,23 +125,41 @@ def main():
         name, colour = ROWS[min(i // 3, 2)]
         if a.line_colour:
             name, colour = "white" if a.line_colour.upper() == "#FFFFFF" else "lines", a.line_colour
-        z1 = ct.T - a.groove; z0 = z1 - 0.4                    # colour 0.4 mm at the bottom of an open groove
-        z0, z1 = (z0, z1) if a.engraved else (ct.Z0, ct.Z1)
-        ink_l = coaster.extrude(lines.buffer(0), z0, z1); ink_r = coaster.extrude(fez.buffer(0), z0, z1)
-        for m in (ink_l, ink_r):
-            if not m.is_volume:
-                m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.fix_normals()
-        allink = trimesh.boolean.union([ink_l, ink_r], engine="manifold")
-        cut = [allink]
-        if a.engraved:   # open groove above the colour, through the rounded top edge
-            cut.append(coaster.extrude(unary_union([lines, fez]).buffer(0), z1 - 0.01, ct.T + 1.0))
-        tpu = trimesh.boolean.difference([ct.rounded_disc()] + cut, engine="manifold")
-        flip = (lambda m: m) if a.engraved else coaster.mirror_x
-        parts = [(n, flip(m), s) for n, m, s in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
+        if a.face_engraved:
+            G = a.groove
+            groove_l = coaster.extrude(lines.buffer(0), -1.0, G)                       # open groove in the face (bed side)
+            ink_l = coaster.extrude(lines.buffer(0.3, 16), G, G + 0.4)                 # colour bridges 0.3 mm onto TPU
+            red_parts, pocket = [], []
+            n = max(2, int(round(G / 0.1)))
+            for j in range(n):                                                         # 45 deg red walls, 0.8 mm thick
+                za, zb = j * G / n, (j + 1) * G / n
+                outer = fez.buffer(-za, 16); inner = fez.buffer(-za - 0.8, 16)
+                red_parts.append(coaster.extrude(outer.difference(inner).buffer(0), za - (0.005 if j else 0), zb + 0.005))
+                pocket.append(coaster.extrude(inner.buffer(0), za - (1.0 if j == 0 else 0.005), zb + 0.005))
+            red_parts.append(coaster.extrude(fez.buffer(0), G, G + 0.4))               # red cap over the pocket
+            ink_r = trimesh.boolean.union(red_parts, engine="manifold")
+            ink_l = trimesh.boolean.difference([ink_l, ink_r], engine="manifold")
+            allink = trimesh.boolean.union([ink_l, ink_r], engine="manifold")
+            tpu = trimesh.boolean.difference([ct.rounded_disc(), allink, groove_l] + pocket, engine="manifold")
+            parts = [(n_, coaster.mirror_x(m), s_) for n_, m, s_ in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
+        else:
+            z1 = ct.T - a.groove; z0 = z1 - 0.4
+            z0, z1 = (z0, z1) if a.engraved else (ct.Z0, ct.Z1)
+            ink_l = coaster.extrude(lines.buffer(0), z0, z1); ink_r = coaster.extrude(fez.buffer(0), z0, z1)
+            for m in (ink_l, ink_r):
+                if not m.is_volume:
+                    m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.fix_normals()
+            allink = trimesh.boolean.union([ink_l, ink_r], engine="manifold")
+            cut = [allink]
+            if a.engraved:   # open groove above the colour, through the rounded top edge
+                cut.append(coaster.extrude(unary_union([lines, fez]).buffer(0), z1 - 0.01, ct.T + 1.0))
+            tpu = trimesh.boolean.difference([ct.rounded_disc()] + cut, engine="manifold")
+            flip = (lambda m: m) if a.engraved else coaster.mirror_x
+            parts = [(n, flip(m), s) for n, m, s in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
         cfg = dict(cfg0); cfg["filament_colour"] = [a.body, colour, RED]
         if a.plate:
             plate_objs.append((f"coaster_{i + 1}", parts, (80.0 + 105 * (i % 2), 85.0 + 105 * (i // 2))))
-        f = out / f"coaster_dervish_{i + 1}_{name}{'_engraved' if a.engraved else ''}{a.tag}.3mf"
+        f = out / f"coaster_dervish_{i + 1}_{name}{'_engraved' if a.engraved else ''}{'_face' if a.face_engraved else ''}{a.tag}.3mf"
         write_bambu_3mf(f, parts, (175.0, 160.0), f.stem, json.dumps(cfg, indent=4))
         if a.stl:
             for n, m, _ in parts:

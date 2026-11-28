@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-28 (cloud) — clear coaster printed FACE DOWN with the lines engraved in the face (concept, test coaster)
+- Owner wants the clear spec printed on its face but engraved. Discussed: groove depth does not limit the fez bridge, its width (~10 mm) does; support in a 0.4 mm pocket is not practical; owner's ideas: 45-degree fez walls, then RED walls.
+- `coaster_lineart.py --face-engraved --groove 0.4`: open groove 0-0.4 in the face, line colour 0.4-0.8 widened 0.3 mm/side (bridges onto TPU), fez = red pocket: 0.8 mm red walls stepping in 45 deg from the face + red cap 0.4-0.8 (bridge ~7.6 mm), mirrored. Test coaster from picture 4 (black lines, clear TPU, red fez) built; face render + section sent. Not sliced / not printed yet; waiting for the owner's OK.
+
 ## 2026-11-27 (cloud) — 4 single dervish pictures -> one plate, 5 mm black (PETG body)
 - Owner sent 4 separate coaster pictures (black lines, red / dark-red outlined fez; not in git) for ONE file in the black 5 mm style. `coaster_lineart.py PIC1..PIC4 OUT --plate FILE`: one coaster per picture (resized to 836 px, ring guess 0.42 W, scaled windows/blur), fez mask now any strong red (dark-red outlines), convex hull fills outline-only fezzes; 2 x 2 grid, tower x 262.
 - PETG body black + white lines + red fez, engraved 2.5 mm, 15 % infill, all nozzle 1: CLI 2h59m / 94 g for the 4 (~45 min each). Fine face details (eyes, beard) partly lost at this size. File sent in chat.
