@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-28 (cloud) — owner's design: black TPU, white lines wider than the groove (no bridges at all)
+- Owner's idea: first 2 layers TPU with a straight groove, then the white starts WIDER than the groove (the band rests on TPU, hidden behind the face) and its inner wall slopes 45 deg (V). `--face-engraved --colour-walls 0.45 --tpu-face 0.4 --groove 1.4 --fez-groove 0.8` (V runs until it closes), black TPU body, white + red PETG. Visible line width = the picture's.
+- Layer check (sections every 0.2 mm): white beyond 45 deg ~0 everywhere. Test coaster (picture 4) CLI 2h11m / 32.5 g. Render + section + file sent; waiting for the owner's test print.
+
 ## 2026-11-28 (cloud) — face-engraved print 1: black bridge failed -> V grooves
 - Owner's print: the black cap over the straight 0.6 mm grooves did not hold in most places (PETG on TPU, 0.3 mm ledge). New: clear TPU walls step in 45 deg (V groove), colour cap lies on closed TPU. Owner's idea "half the slope black" checked: those black walls are < 0.4 mm everywhere (0 % printable) -> dropped (`--colour-slope`, default 0).
 - Groove 0.6: 22-33 % of the black still over air (lines > 1.2 mm). Groove 0.8: 2-10 %, widest open ~0.4-1.2 mm. Plate of 4 at 0.8 (CLI ~6h35m) sent. Fez unchanged (red 45-degree walls + cap).

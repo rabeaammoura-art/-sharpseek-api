@@ -73,6 +73,10 @@ def main():
     ap.add_argument("--face-engraved", action="store_true", help="owner 2026-11-28: printed FACE DOWN with the lines engraved IN THE FACE "
                     "(open groove 0-G, colour G-G+0.4 widened 0.3 mm/side so it bridges onto TPU) and the fez as a red pocket: red "
                     "45-degree walls from the face + red cap (self-supporting)")
+    ap.add_argument("--colour-walls", type=float, default=0.0, help="face-engraved: colour band this wide (mm) OUTSIDE the V groove, so "
+                    "the V walls are the colour itself (owner 2026-11-28, black TPU body + white lines)")
+    ap.add_argument("--fez-groove", type=float, default=0.8, help="colour-walls: fez pocket depth")
+    ap.add_argument("--tpu-face", type=float, default=0.4, help="colour-walls: TPU face layers with a straight groove before the colour")
     ap.add_argument("--colour-slope", type=float, default=0.0, help="face-engraved: share of the V slope (from the bottom) in the "
                     "line colour; 0 = all clear TPU")
     ap.add_argument("--engraved", action="store_true", help="owner 2026-11-27: lines ENGRAVED in the top face, colour at the "
@@ -134,12 +138,45 @@ def main():
             red_parts, pocket = [], []
             n = max(2, int(round(G / 0.1)))
             groove_parts = []
-            for j in range(n):
+            for j in range(0 if a.colour_walls > 0 else n):
                 za, zb = j * G / n, (j + 1) * G / n
                 v = lines.buffer(-za, 16)
+                v = unary_union([q for q in getattr(v, "geoms", [v]) if q.area > 0.01])
                 if not v.is_empty:
                     groove_parts.append(coaster.extrude(v.buffer(0), za - (1.0 if j == 0 else 0.005), zb + 0.005))
-            groove_l = trimesh.boolean.union(groove_parts, engine="manifold") if len(groove_parts) > 1 else groove_parts[0]
+            if groove_parts:
+                groove_l = trimesh.boolean.union(groove_parts, engine="manifold") if len(groove_parts) > 1 else groove_parts[0]
+            if a.colour_walls > 0:   # owner 2026-11-28: face layers TPU with a straight groove, then the colour starts WIDER than
+                # the groove (the extra band rests on TPU, hidden behind the face) and its inner wall steps in 45 deg (V) -> no bridges
+                h0, Gv, t = a.tpu_face, a.groove, a.colour_walls
+                gparts = [coaster.extrude(lines.buffer(0), -1.0, h0 + 0.005)]
+                n = max(2, int(round(Gv / 0.1)))
+                for j in range(n):
+                    za, zb = h0 + j * Gv / n, h0 + (j + 1) * Gv / n
+                    v = lines.buffer(-(za - h0), 16)
+                    v = unary_union([q for q in getattr(v, "geoms", [v]) if q.area > 0.01])
+                    if not v.is_empty:
+                        gparts.append(coaster.extrude(v.buffer(0), za - 0.005, zb + 0.005))
+                groove_l = trimesh.boolean.union(gparts, engine="manifold")
+                solid = coaster.extrude(lines.buffer(t, 16).buffer(0), h0, h0 + Gv + 0.4)
+                ink_l = trimesh.boolean.difference([solid, groove_l], engine="manifold")
+                G = a.fez_groove                                       # fez pocket depth (red 45-degree walls)
+                red_parts, pocket = [], []
+                n = max(2, int(round(G / 0.1)))
+                for j in range(n):
+                    za, zb = j * G / n, (j + 1) * G / n
+                    outer = fez.buffer(-za, 16); inner = fez.buffer(-za - 0.8, 16)
+                    red_parts.append(coaster.extrude(outer.difference(inner).buffer(0), za - (0.005 if j else 0), zb + 0.005))
+                    pocket.append(coaster.extrude(inner.buffer(0), za - (1.0 if j == 0 else 0.005), zb + 0.005))
+                red_parts.append(coaster.extrude(fez.buffer(0), G, G + 0.4))
+                ink_r = trimesh.boolean.union(red_parts, engine="manifold")
+                ink_l = trimesh.boolean.difference([ink_l, ink_r], engine="manifold")
+                allink = trimesh.boolean.union([ink_l, ink_r], engine="manifold")
+                tpu = trimesh.boolean.difference([ct.rounded_disc(), allink, groove_l] + pocket, engine="manifold")
+                parts = [(n_, coaster.mirror_x(m), s_) for n_, m, s_ in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
+        if a.face_engraved and a.colour_walls > 0:
+            pass
+        elif a.face_engraved:
             # owner 2026-11-28: half of the slope TPU, the upper half in the line colour (45 deg, self-supporting)
             h = G * a.colour_slope
             ink_parts = [coaster.extrude(lines.buffer(0), G, G + 0.4)]                 # colour cap on closed V
