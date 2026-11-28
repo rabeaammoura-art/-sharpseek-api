@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-28 (cloud) — niece's bracelet, final direction: TPU strap (owner's MakerWorld file) + gold PETG text
+- Flexi link bracelet failed twice (links stuck, layers came loose). Owner refused a PLA cuff (drawn), then chose TPU after all: Aaron's "Custom TPU Name Bracelet" (Standard Digital File License, gift ok; not in git).
+- Sample "Name" cut away, TALEEN ♥ U GOT THIS raised 1 mm (Noto Sans Bold, cap 6), slot 2. Strap 199 mm, 7 holes = 15.3-18.9 cm. print_test 0 problems; TPU 95A HF nozzle 2 + PETG nozzle 1, tower x160 y220 (x300 put G-code in the unprintable area); CLI 26 min / 7.7 g. File prepared via bambu_slice input.3mf + clear_tpu_settings --purge-only.
+- Left: owner prints; check the PETG letters stay on when the strap bends.
+
 ## 2026-11-27 (cloud) — gift bracelet for the owner's niece (Tawjihi): TALEEN ♥ U GOT THIS
 - Tried: closed TPU bangle (ID 63, 12 high, Arabic text embossed) and a TPU strap with stud + holes (drawing only). Owner then brought two MakerWorld files (FlexLink, Customizable Flexi Bracelet by 3dMayor, Standard Digital File License: gift ok, NOT for sale; files not in git).
 - Chosen: Flexi Bracelet, purple PLA + gold letters, 2 letters per link (cap 4.6 mm, condensed, +0.15 mm stroke, 0.5 mm proud), 2 middle links removed for a ~15 cm wrist (flat 174.8 mm). Built with a scratch script from the owner's 3MF (4-slot PLA template; the 1-slot template fails in the CLI: "filament_extruder_variant").
