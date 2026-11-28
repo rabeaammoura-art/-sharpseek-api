@@ -9,6 +9,18 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Owner wants the clear spec printed on its face but engraved. Discussed: groove depth does not limit the fez bridge, its width (~10 mm) does; support in a 0.4 mm pocket is not practical; owner's ideas: 45-degree fez walls, then RED walls.
 - `coaster_lineart.py --face-engraved --groove 0.4`: open groove 0-0.4 in the face, line colour 0.4-0.8 widened 0.3 mm/side (bridges onto TPU), fez = red pocket: 0.8 mm red walls stepping in 45 deg from the face + red cap 0.4-0.8 (bridge ~7.6 mm), mirrored. Test coaster from picture 4 (black lines, clear TPU, red fez) built; face render + section sent. Not sliced / not printed yet; waiting for the owner's OK.
 
+## 2026-11-28 (cloud) — big S block + raised name "sally": 3 mm LED groove in the name
+- Owner file (not in git): serif S 88 x 103 x 25 mm + cursive name 5 mm on top; name strokes only 3.7-5.6 mm (median 4.4), 2/3 of the name hangs outside the S at z=25 (overhang, needs support; was already in his file).
+- Owner chose 3 mm groove; marked gaps at the l loops and the y. `cad/name_led_groove.py`: pen-stroke chains from the name medial axis, smoothed; name grown 0.5 mm + 1.2 mm walls around the groove; groove depth 3.5 (floor 1.5).
+- `sally_S_led3.3mf` 90.5 x 103.3 x 30, one body; print_test only the old overhang; CLI with support PLA 1h39m / 45 g. Sent in chat.
+- Owner then split it himself (S 20 mm + 4 mm name pocket, plain 7 mm name; S was upside down = pocket roof overhang). Rebuilt: `S_body.stl` 69 x 103 x 20, pocket = grooved name x S + 0.25 mm (PETG name possible), face up; `name_led3.stl` 90.5 x 63 x 7, groove 3 x 3.5 from top. Both print_test 0, no support. CLI: S PLA 43 min / 27 g, name PETG 28 min / 10 g. `sally_S_split.3mf` (both) sent.
+
+## 2026-11-27 (cloud) — where the mom's bookmark («بسم الله الرحمن الرحيم / أمي», purple + gold) was made
+- Not logged before. It was built in the cloud session "3D cost" started 2026-11-13 (session_01WCFcZ1MkCcfT3naBfYCLSn, ~16 Nov): `cad/out/bookmark_emb/` (verse bookmark, frame 50 x 182, Gemini frame prompts). Its files were in `cad/out` (git-ignored), so they are not in git. The owner printed it and used the photo in the launch post («فواصل المصاحف والكتب»).
+
+## 2026-11-27 (cloud) — bookmark file is the base for all tatreez bookmarks (owner)
+- Owner decided: every embroidered bookmark uses this file / generator (`bookmark.py`, `bookmark_iqra.3mf`). Written into CLAUDE.md. Earlier advice on dual-colour silk (Red/Gold): no ironing, 2 walls, side light; a 4 x 4 cm test coupon was offered, not made.
+
 ## 2026-11-27 (cloud) — 4 single dervish pictures -> one plate, 5 mm black (PETG body)
 - Owner sent 4 separate coaster pictures (black lines, red / dark-red outlined fez; not in git) for ONE file in the black 5 mm style. `coaster_lineart.py PIC1..PIC4 OUT --plate FILE`: one coaster per picture (resized to 836 px, ring guess 0.42 W, scaled windows/blur), fez mask now any strong red (dark-red outlines), convex hull fills outline-only fezzes; 2 x 2 grid, tower x 262.
 - PETG body black + white lines + red fez, engraved 2.5 mm, 15 % infill, all nozzle 1: CLI 2h59m / 94 g for the 4 (~45 min each). Fine face details (eyes, beard) partly lost at this size. File sent in chat.
