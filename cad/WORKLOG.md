@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-28 (cloud) — teacher gift keychain: 2D examples
+- Owner wants a keychain for his son's teacher (female), name + heart or book shape. Drew 2D examples (2 hearts, 1 book) in `cad/keychain_preview/examples.png` (example name only, not a model).
+- Left: owner picks shape/colours/name/second line, then build the 3MF, run `/3d-print-test` and `/3d-cost`. Book subtitle touches the frame in the drawing, fix in the real model.
+
 ## 2026-11-28 (cloud) — big S block + raised name "sally": 3 mm LED groove in the name
 - Owner file (not in git): serif S 88 x 103 x 25 mm + cursive name 5 mm on top; name strokes only 3.7-5.6 mm (median 4.4), 2/3 of the name hangs outside the S at z=25 (overhang, needs support; was already in his file).
 - Owner chose 3 mm groove; marked gaps at the l loops and the y. `cad/name_led_groove.py`: pen-stroke chains from the name medial axis, smoothed; name grown 0.5 mm + 1.2 mm walls around the groove; groove depth 3.5 (floor 1.5).
