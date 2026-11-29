@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-29 (cloud) — seasonal crescent lamp idea (spec kept private)
+- Owner brought a third-party crescent 3MF; measured it only (nothing from it is in git). Owner chose: design our own from scratch with an LED strip + 3.7 V battery in the base and two swappable words that drop into slots.
+- Wrote a from-scratch design prompt with our own sizes; sent to the owner, not committed. Left: owner to say go, then build, `/3d-print-test`, `/3d-cost`.
+
 ## 2026-11-28 (cloud) — 4 dervishes, owner's colour-walls design, thicker black back
 - Owner: thicker black behind the white (+0.4 -> 1.2 mm, coaster 3.4 mm) and all 4 in one file, he picks what to print (each coaster is its own object). CLI 7h39m / 125 g for the 4 (~1h55m each, black TPU body). Advised a PETG body (+ PETG lines, never PLA lines on a PETG body) to cut time ~3x; owner to decide after the test.
 
