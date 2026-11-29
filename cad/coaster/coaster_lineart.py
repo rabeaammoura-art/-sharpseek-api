@@ -79,6 +79,10 @@ def main():
     ap.add_argument("--dress-fill", type=float, default=0.0, help="owner 2026-11-29: fill the areas the lines enclose (dress, face) "
                     "with white PETG flush with the face, this deep (mm)")
     ap.add_argument("--fill-colour", default="#FFFFFF")
+    ap.add_argument("--fill-close", type=float, default=3.0, help="dress fill: close gaps between strokes up to 2x this (mm)")
+    ap.add_argument("--fill-min", type=float, default=2.0, help="dress fill: skip closed areas smaller than this (mm2: hands, eyes)")
+    ap.add_argument("--fill-fez-gap", type=float, default=-1.0, help="dress fill: skip areas closer than this to the fez (the face)")
+    ap.add_argument("--preview-only", action="store_true", help="2D preview only, no meshes (fast)")
     ap.add_argument("--lines-in-body", action="store_true", help="colour-walls: the V groove walls stay body TPU (black lines on a "
                     "black TPU body need no black PETG -> fewer tool changes)")
     ap.add_argument("--tpu-face", type=float, default=0.4, help="colour-walls: TPU face layers with a straight groove before the colour")
@@ -136,9 +140,20 @@ def main():
         dress = None
         if a.dress_fill > 0:     # areas closed by the figure's lines (not the ring) -> white, flush with the face
             fig_l = lines.intersection(Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256))
-            holes = unary_union([_P(h) for q in getattr(fig_l, "geoms", [fig_l]) if q.geom_type == "Polygon" for h in q.interiors])
+            # line art: the skirt strokes do not close -> close the gaps (a.fill_close mm), then fill the silhouette
+            sil = fig_l.buffer(a.fill_close, 16).buffer(-a.fill_close, 16)
+            holes = unary_union([_P(q.exterior) for q in getattr(sil, "geoms", [sil]) if q.geom_type == "Polygon" and q.area > 50])
             dress = holes.difference(lines.buffer(0.02)).difference(fez.buffer(0.3)).buffer(-0.05).buffer(0.05)
-            dress = unary_union([q for q in getattr(dress, "geoms", [dress]) if q.area > 2.0])
+            keep = []
+            for q in getattr(dress, "geoms", [dress]):     # owner 2026-11-29: only the DRESS white (no face, hands, beard)
+                d = q.distance(fez)
+                if a.preview_only:
+                    print(f"  hole area {q.area:6.1f} fez-dist {d:5.1f} at {q.centroid.x:5.1f},{q.centroid.y:5.1f}")
+                if q.area > a.fill_min and d > a.fill_fez_gap:
+                    keep.append(q)
+            dress = unary_union(keep)
+        if a.preview_only:
+            previews.append((lines, fez, a.body if a.lines_in_body else (a.line_colour or "#000000"), dress)); continue
         name, colour = ROWS[min(i // 3, 2)]
         if a.line_colour:
             name, colour = "white" if a.line_colour.upper() == "#FFFFFF" else "lines", a.line_colour
@@ -242,7 +257,7 @@ def main():
         print(f"{i + 1} {name}: ring r {r0:.0f} px, lines {lines.area:.0f} mm2 (under 0.7: {t.area:.1f}), fez {fez.area:.0f} mm2, "
               f"watertight {all(m.is_watertight for _, m, _ in parts)} -> {f.name}")
         previews.append((lines, fez, a.body if a.lines_in_body else colour, dress))
-    if a.plate:
+    if a.plate and not a.preview_only:
         from threemf import write_bambu_3mf_multi
         cfg = dict(cfg0); cfg["filament_colour"] = fcols
         cfg["wipe_tower_x"], cfg["wipe_tower_y"] = ["262"], ["150"]
