@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-29 (cloud) — seasonal crescent lamp: first full print set (files kept private)
+- Built from the owner's Fusion crescent outline + his two traced words: hollow crescent (1.6 mm wall, bottom LED opening, 3 slot pockets), two swappable 5 mm word plates with matching tabs, battery base (tray + lid with lip, M3 screws/nuts). Files sent to the owner only, nothing committed.
+- print_test: words/lid/tray OK; crescent needs build-plate supports at the bottom curve. CLI PLA: crescent 2h54m 96 g, Eid 49m 23 g, Ramadan 37m 16 g, tray 1h09m 49 g, lid 35m 27 g. Price sheet missing in cloud.
+- Left: owner test print + buy parts (18650 holder, TP4056 USB-C, KCD11 rocker, 3-5 V COB strip, 4x M3x25 + nuts).
+
 ## 2026-11-29 (cloud) — seasonal crescent lamp idea (spec kept private)
 - Owner brought a third-party crescent 3MF; measured it only (nothing from it is in git). Owner chose: design our own from scratch with an LED strip + 3.7 V battery in the base and two swappable words that drop into slots.
 - Wrote a from-scratch design prompt with our own sizes; sent to the owner, not committed. Left: owner to say go, then build, `/3d-print-test`, `/3d-cost`.
