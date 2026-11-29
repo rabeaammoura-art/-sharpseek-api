@@ -727,3 +727,9 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 
 ## 2026-11-01 (laptop) — Windows slicing test
 - Slicing the 150 mm plaque with the embedded 3MF settings: 1h58m / 64.8 g (standard), 2h45m / 63.0 g (glow_cap); no warnings.
+
+## 2026-11-29 (cloud) dervish coasters: colourable areas
+- Owner: black lines, white dress. Tried auto white fill (`--dress-fill`, silhouette closed by `--fill-close 3`); owner said not right and asked for areas he colours himself in Studio.
+- New `--regions`: every closed area (dress pieces + background inside the ring) is its own part, flush with the face, 1.0 mm deep, all in slot 1 (black TPU); fez red slot 2; white ready in slot 3. Lines stay V grooves in the body TPU (`--lines-in-body`).
+- Sent `coaster_dervish4_areas.3mf` (4 coasters, one file). Left: owner colours + prints; time from his GUI.
+- Later: owner painted the target in Studio = whole figure white. Sent `coaster_dervish4_white_dress.3mf` (`--dress-fill 1.0 --fill-close 4 --lines-in-body`, slots 1 black TPU / 2 red / 3 white). Left: owner prints, reports time and look.

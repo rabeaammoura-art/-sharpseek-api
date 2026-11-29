@@ -76,6 +76,18 @@ def main():
     ap.add_argument("--colour-walls", type=float, default=0.0, help="face-engraved: colour band this wide (mm) OUTSIDE the V groove, so "
                     "the V walls are the colour itself (owner 2026-11-28, black TPU body + white lines)")
     ap.add_argument("--fez-groove", type=float, default=0.8, help="colour-walls: fez pocket depth")
+    ap.add_argument("--dress-fill", type=float, default=0.0, help="owner 2026-11-29: fill the areas the lines enclose (dress, face) "
+                    "with white PETG flush with the face, this deep (mm)")
+    ap.add_argument("--fill-colour", default="#FFFFFF")
+    ap.add_argument("--fill-close", type=float, default=3.0, help="dress fill: close gaps between strokes up to 2x this (mm)")
+    ap.add_argument("--fill-open", type=float, default=1.2, help="dress fill: drop silhouette spikes thinner than 2x this")
+    ap.add_argument("--fill-min", type=float, default=2.0, help="dress fill: skip closed areas smaller than this (mm2: hands, eyes)")
+    ap.add_argument("--fill-fez-gap", type=float, default=-1.0, help="dress fill: skip areas closer than this to the fez (the face)")
+    ap.add_argument("--regions", action="store_true", help="owner 2026-11-29: every closed area (dress pieces + background) a "
+                    "separate part, flush with the face --dress-fill deep, all in the body filament: the owner colours them in Studio")
+    ap.add_argument("--preview-only", action="store_true", help="2D preview only, no meshes (fast)")
+    ap.add_argument("--lines-in-body", action="store_true", help="colour-walls: the V groove walls stay body TPU (black lines on a "
+                    "black TPU body need no black PETG -> fewer tool changes)")
     ap.add_argument("--tpu-face", type=float, default=0.4, help="colour-walls: TPU face layers with a straight groove before the colour")
     ap.add_argument("--colour-slope", type=float, default=0.0, help="face-engraved: share of the V slope (from the bottom) in the "
                     "line colour; 0 = all clear TPU")
@@ -128,6 +140,28 @@ def main():
                              if q.area > 3.0 or (q.area > 1.0 and not q.intersects(near))])
         fez = fez.buffer(0.1, 8).buffer(-0.1, 8)
         lines = unary_union([lines, disc_ring]).difference(fez.buffer(0.01))
+        dress = None
+        if a.dress_fill > 0:     # areas closed by the figure's lines (not the ring) -> white, flush with the face
+            fig_l = lines.intersection(Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256))
+            # line art: the skirt strokes do not close -> close the gaps (a.fill_close mm), then fill the silhouette
+            sil = fig_l.buffer(a.fill_close, 16).buffer(-a.fill_close, 16)
+            sil = unary_union([_P(q.exterior) for q in getattr(sil, "geoms", [sil]) if q.geom_type == "Polygon"])
+            sil = chaikin(sil.buffer(-a.fill_open, 16).buffer(a.fill_open, 16).simplify(0.1), 3)   # no flared stroke tips
+            holes = unary_union([_P(q.exterior) for q in getattr(sil, "geoms", [sil]) if q.geom_type == "Polygon" and q.area > 50])
+            dress = holes.difference(lines.buffer(0.02)).difference(fez.buffer(0.3)).buffer(-0.05).buffer(0.05)
+            keep = []
+            for q in getattr(dress, "geoms", [dress]):     # owner 2026-11-29: only the DRESS white (no face, hands, beard)
+                d = q.distance(fez)
+                if a.preview_only:
+                    print(f"  hole area {q.area:6.1f} fez-dist {d:5.1f} at {q.centroid.x:5.1f},{q.centroid.y:5.1f}")
+                if q.area > a.fill_min and d > a.fill_fez_gap:
+                    keep.append(q)
+            dress = unary_union(keep)
+            if a.regions:     # + the background inside the ring, split by the lines
+                bg = Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256).difference(holes).difference(lines.buffer(0.02))
+                dress = unary_union([dress] + [q for q in getattr(bg, "geoms", [bg]) if q.area > a.fill_min])
+        if a.preview_only:
+            previews.append((lines, fez, a.body if a.lines_in_body else (a.line_colour or "#000000"), dress)); continue
         name, colour = ROWS[min(i // 3, 2)]
         if a.line_colour:
             name, colour = "white" if a.line_colour.upper() == "#FFFFFF" else "lines", a.line_colour
@@ -171,9 +205,26 @@ def main():
                 red_parts.append(coaster.extrude(fez.buffer(0), G, G + 0.4))
                 ink_r = trimesh.boolean.union(red_parts, engine="manifold")
                 ink_l = trimesh.boolean.difference([ink_l, ink_r], engine="manifold")
-                allink = trimesh.boolean.union([ink_l, ink_r], engine="manifold")
+                spec = [(name, ink_l, 2), ("red_fez", ink_r, 3)]
+                if a.lines_in_body:
+                    spec = [("red_fez", ink_r, 2)]
+                if a.regions and dress is not None:
+                    pcs = sorted(getattr(dress, "geoms", [dress]), key=lambda q: -q.area)
+                    for k, q in enumerate(pcs):
+                        m = coaster.extrude(q.buffer(0), 0.0, a.dress_fill)
+                        m = trimesh.boolean.difference([m, ink_r], engine="manifold")
+                        if m.is_volume and len(m.faces):
+                            spec.append((f"area_{k + 1:02d}", m, 1))
+                    dress = None
+                if dress is not None and not dress.is_empty:
+                    ink_w = coaster.extrude(dress.buffer(0), 0.0, a.dress_fill)
+                    ink_w = trimesh.boolean.difference([ink_w, ink_r], engine="manifold")
+                    if not a.lines_in_body:
+                        ink_l = trimesh.boolean.difference([ink_l, ink_w], engine="manifold"); spec[0] = (name, ink_l, 2)
+                    spec.append(("white_fill", ink_w, len(spec) + 2))
+                allink = trimesh.boolean.union([m for _, m, _ in spec], engine="manifold")
                 tpu = trimesh.boolean.difference([ct.rounded_disc(), allink, groove_l] + pocket, engine="manifold")
-                parts = [(n_, coaster.mirror_x(m), s_) for n_, m, s_ in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
+                parts = [(n_, coaster.mirror_x(m), s_) for n_, m, s_ in [("clear_tpu", tpu, 1)] + spec]
         if a.face_engraved and a.colour_walls > 0:
             pass
         elif a.face_engraved:
@@ -209,7 +260,10 @@ def main():
             tpu = trimesh.boolean.difference([ct.rounded_disc()] + cut, engine="manifold")
             flip = (lambda m: m) if a.engraved else coaster.mirror_x
             parts = [(n, flip(m), s) for n, m, s in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
-        cfg = dict(cfg0); cfg["filament_colour"] = [a.body, colour, RED]
+        fcols = [a.body] + [{"red_fez": RED, "white_fill": a.fill_colour}.get(n_, colour) for n_, _, _ in parts[1:]]
+        if a.regions:
+            fcols = [a.body, RED, a.fill_colour]          # slot 3 white ready for the owner to assign
+        cfg = dict(cfg0); cfg["filament_colour"] = fcols
         if a.plate:
             plate_objs.append((f"coaster_{i + 1}", parts, (80.0 + 105 * (i % 2), 85.0 + 105 * (i // 2))))
         f = out / f"coaster_dervish_{i + 1}_{name}{'_engraved' if a.engraved else ''}{'_face' if a.face_engraved else ''}{a.tag}.3mf"
@@ -220,10 +274,10 @@ def main():
         t = lines.difference(lines.buffer(-0.35).buffer(0.35))
         print(f"{i + 1} {name}: ring r {r0:.0f} px, lines {lines.area:.0f} mm2 (under 0.7: {t.area:.1f}), fez {fez.area:.0f} mm2, "
               f"watertight {all(m.is_watertight for _, m, _ in parts)} -> {f.name}")
-        previews.append((lines, fez, colour))
-    if a.plate:
+        previews.append((lines, fez, a.body if a.lines_in_body else colour, dress))
+    if a.plate and not a.preview_only:
         from threemf import write_bambu_3mf_multi
-        cfg = dict(cfg0); cfg["filament_colour"] = [a.body, colour, RED]
+        cfg = dict(cfg0); cfg["filament_colour"] = fcols
         cfg["wipe_tower_x"], cfg["wipe_tower_y"] = ["262"], ["150"]
         write_bambu_3mf_multi(Path(a.plate), plate_objs, json.dumps(cfg, indent=4))
         print("plate ->", a.plate)
@@ -243,9 +297,11 @@ def main():
         for ax in axs.ravel()[len(previews):]:
             ax.axis("off")
         bodyc = a.body if a.body.upper() != "#E8F1F5" else "#F7F4EE"
-        for ax, (ln, fz, col) in zip(axs.ravel(), previews):
+        for ax, (ln, fz, col, dr) in zip(axs.ravel(), previews):
             ax.add_patch(Circle((0, 0), 47.5, fc=bodyc, ec="#C9C2B6", lw=1.5))
-            for g, c in ((ln, col), (fz, RED)):
+            for g, c in ((dr, a.fill_colour), (ln, "#000000" if col.upper() == bodyc.upper() else col), (fz, RED)):
+                if g is None:
+                    continue
                 for p in getattr(g, "geoms", [g]):
                     if p.geom_type == "Polygon":
                         ax.add_patch(patch(p, c))
