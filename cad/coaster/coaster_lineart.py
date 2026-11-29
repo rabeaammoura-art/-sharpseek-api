@@ -80,6 +80,7 @@ def main():
                     "with white PETG flush with the face, this deep (mm)")
     ap.add_argument("--fill-colour", default="#FFFFFF")
     ap.add_argument("--fill-close", type=float, default=3.0, help="dress fill: close gaps between strokes up to 2x this (mm)")
+    ap.add_argument("--fill-open", type=float, default=1.2, help="dress fill: drop silhouette spikes thinner than 2x this")
     ap.add_argument("--fill-min", type=float, default=2.0, help="dress fill: skip closed areas smaller than this (mm2: hands, eyes)")
     ap.add_argument("--fill-fez-gap", type=float, default=-1.0, help="dress fill: skip areas closer than this to the fez (the face)")
     ap.add_argument("--regions", action="store_true", help="owner 2026-11-29: every closed area (dress pieces + background) a "
@@ -144,6 +145,8 @@ def main():
             fig_l = lines.intersection(Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256))
             # line art: the skirt strokes do not close -> close the gaps (a.fill_close mm), then fill the silhouette
             sil = fig_l.buffer(a.fill_close, 16).buffer(-a.fill_close, 16)
+            sil = unary_union([_P(q.exterior) for q in getattr(sil, "geoms", [sil]) if q.geom_type == "Polygon"])
+            sil = chaikin(sil.buffer(-a.fill_open, 16).buffer(a.fill_open, 16).simplify(0.1), 3)   # no flared stroke tips
             holes = unary_union([_P(q.exterior) for q in getattr(sil, "geoms", [sil]) if q.geom_type == "Polygon" and q.area > 50])
             dress = holes.difference(lines.buffer(0.02)).difference(fez.buffer(0.3)).buffer(-0.05).buffer(0.05)
             keep = []
