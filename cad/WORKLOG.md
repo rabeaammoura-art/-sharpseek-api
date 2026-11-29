@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-29 (cloud) — owner's spherical rib vase -> hanging lamp, print-time check (file not committed)
+- Owner's 3MF "vase": blue shell (1.2 mm wall, 158 mm sphere, 135 high, solid 3.8 mm bottom plate with a 10 mm centre hole already) + gold spiral ribs (2.2 mm thick). CLI PLA single colour, no tower: whole 4h46m 147 g (blue 2h03m 91 g, ribs 2h36m 57 g). Supports make it worse (7h44m). Layer 0.28 / 2 walls / 0 infill only gets to ~4h06m: time is geometry, not settings.
+- Hanging idea: flip it so the 10 mm hole is on top (cord), wide mouth down. Left: owner to confirm the 10 mm meaning, then propose thinner ribs / thinner cap (drawing + yes first) and slice 2-colour with both nozzles.
+
 ## 2026-11-29 (cloud) — seasonal crescent lamp: first full print set (files kept private)
 - Built from the owner's Fusion crescent outline + his two traced words: hollow crescent (1.6 mm wall, bottom LED opening, 3 slot pockets), two swappable 5 mm word plates with matching tabs, battery base (tray + lid with lip, M3 screws/nuts). Files sent to the owner only, nothing committed.
 - print_test: words/lid/tray OK; crescent needs build-plate supports at the bottom curve. CLI PLA: crescent 2h54m 96 g, Eid 49m 23 g, Ramadan 37m 16 g, tray 1h09m 49 g, lid 35m 27 g. Price sheet missing in cloud.
