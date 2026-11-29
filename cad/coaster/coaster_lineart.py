@@ -82,6 +82,8 @@ def main():
     ap.add_argument("--fill-close", type=float, default=3.0, help="dress fill: close gaps between strokes up to 2x this (mm)")
     ap.add_argument("--fill-min", type=float, default=2.0, help="dress fill: skip closed areas smaller than this (mm2: hands, eyes)")
     ap.add_argument("--fill-fez-gap", type=float, default=-1.0, help="dress fill: skip areas closer than this to the fez (the face)")
+    ap.add_argument("--regions", action="store_true", help="owner 2026-11-29: every closed area (dress pieces + background) a "
+                    "separate part, flush with the face --dress-fill deep, all in the body filament: the owner colours them in Studio")
     ap.add_argument("--preview-only", action="store_true", help="2D preview only, no meshes (fast)")
     ap.add_argument("--lines-in-body", action="store_true", help="colour-walls: the V groove walls stay body TPU (black lines on a "
                     "black TPU body need no black PETG -> fewer tool changes)")
@@ -152,6 +154,9 @@ def main():
                 if q.area > a.fill_min and d > a.fill_fez_gap:
                     keep.append(q)
             dress = unary_union(keep)
+            if a.regions:     # + the background inside the ring, split by the lines
+                bg = Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256).difference(holes).difference(lines.buffer(0.02))
+                dress = unary_union([dress] + [q for q in getattr(bg, "geoms", [bg]) if q.area > a.fill_min])
         if a.preview_only:
             previews.append((lines, fez, a.body if a.lines_in_body else (a.line_colour or "#000000"), dress)); continue
         name, colour = ROWS[min(i // 3, 2)]
@@ -200,6 +205,14 @@ def main():
                 spec = [(name, ink_l, 2), ("red_fez", ink_r, 3)]
                 if a.lines_in_body:
                     spec = [("red_fez", ink_r, 2)]
+                if a.regions and dress is not None:
+                    pcs = sorted(getattr(dress, "geoms", [dress]), key=lambda q: -q.area)
+                    for k, q in enumerate(pcs):
+                        m = coaster.extrude(q.buffer(0), 0.0, a.dress_fill)
+                        m = trimesh.boolean.difference([m, ink_r], engine="manifold")
+                        if m.is_volume and len(m.faces):
+                            spec.append((f"area_{k + 1:02d}", m, 1))
+                    dress = None
                 if dress is not None and not dress.is_empty:
                     ink_w = coaster.extrude(dress.buffer(0), 0.0, a.dress_fill)
                     ink_w = trimesh.boolean.difference([ink_w, ink_r], engine="manifold")
@@ -245,6 +258,8 @@ def main():
             flip = (lambda m: m) if a.engraved else coaster.mirror_x
             parts = [(n, flip(m), s) for n, m, s in [("clear_tpu", tpu, 1), (name, ink_l, 2), ("red_fez", ink_r, 3)]]
         fcols = [a.body] + [{"red_fez": RED, "white_fill": a.fill_colour}.get(n_, colour) for n_, _, _ in parts[1:]]
+        if a.regions:
+            fcols = [a.body, RED, a.fill_colour]          # slot 3 white ready for the owner to assign
         cfg = dict(cfg0); cfg["filament_colour"] = fcols
         if a.plate:
             plate_objs.append((f"coaster_{i + 1}", parts, (80.0 + 105 * (i % 2), 85.0 + 105 * (i // 2))))
