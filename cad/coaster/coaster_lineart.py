@@ -135,7 +135,7 @@ def main():
         lines = unary_union([lines, disc_ring]).difference(fez.buffer(0.01))
         dress = None
         if a.dress_fill > 0:     # areas closed by the figure's lines (not the ring) -> white, flush with the face
-            fig_l = lines.difference(Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256))
+            fig_l = lines.intersection(Point(0, 0).buffer(RING_R - RING_W / 2 - 0.05, 256))
             holes = unary_union([_P(h) for q in getattr(fig_l, "geoms", [fig_l]) if q.geom_type == "Polygon" for h in q.interiors])
             dress = holes.difference(lines.buffer(0.02)).difference(fez.buffer(0.3)).buffer(-0.05).buffer(0.05)
             dress = unary_union([q for q in getattr(dress, "geoms", [dress]) if q.area > 2.0])
