@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-30 (cloud) — rounded wall edges (owner: top and bottom corners too sharp)
+- Interpreted as the outer edges in profile: the square front rim edge and the 0.6 mm chamfer at the back. New config `"round": {"back": 1.2, "top": 1.0}` (default in honor_x6b.json / iphone11pm.json): back edge = 6 stair-steps growing outward at most ~0.23 mm per 0.2 mm layer (about 45 degrees, no supports); rim edge = R1.0 quarter circle in 5 layers (steps inward only, always supported). Files *_v8_round.
+- print_test 0 problems; CLI iPhone black 1h06m 32.7 g, Honor 1h10m 33.2 g.
+- Not done / to confirm: if he meant the PLAN corners (the four corners seen from the back; Honor outer R 9.7, iPhone 12.6) or the inner lip edge, that is a different change; asked him.
+
 ## 2026-11-27 (cloud) — Studio error "Purge volumes matrix do not match" fixed; black iPhone variant
 - Owner opened the iPhone v6 file in Studio: red "Purge volumes matrix do not match to the correct size!" + yellow "PLA and PETG detected". Cause in my 3MFs: 4 filament colours but filament_map only the used slots (3) and an H2D flush matrix not doubled (16 instead of 32). `cad/threemf.write_bambu_3mf` now uses every slot of the project and doubles the matrix (also plate metadata). All phone-case files re-generated as *_v7.
 - Black iPhone: `iphone11pm_black.json` (body #1A1A1A, logo slot 2 white instead of navy, orange kept): navy on black is invisible. New config keys `body_colour`, `logo_colours`. The PLA+PETG warning is only about mixing materials in the logo parts: use the same family (PETG + PETG).

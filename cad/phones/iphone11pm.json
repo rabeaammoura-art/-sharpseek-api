@@ -36,5 +36,9 @@
   "lip": {
     "inset": 2.2,
     "above": 1.0
+  },
+  "round": {
+    "back": 1.2,
+    "top": 1.0
   }
 }

@@ -72,15 +72,29 @@ def build(cfg):
     z_c1 = z_c0 + LIP                                  # chamfer ends (inset = LIP)
     z_top = round((TB + C + lip_above) / STEP) * STEP
 
-    # outer body with chamfered back edge
-    body = None
+    # outer body. "round": rounded back edge (stair-stepped, grows outward <= ~0.23 mm per 0.2 mm layer) and rounded front rim edge
+    # (steps inward only, so always supported). Without "round" the old 0.6 mm chamfer + square rim.
+    rd = cfg.get("round")
     parts = []
-    for i, inset in enumerate((0.6, 0.4, 0.2)):
-        parts.append(prism(outer.buffer(-inset), 0 if i == 0 else i * STEP + EPS, (i + 1) * STEP + EPS))
-    parts.append(prism(outer, 0.6 + EPS, z_top))
+    if rd:
+        bh, th = rd.get("back", 1.2), rd.get("top", 1.0)
+        nb, nt = int(round(bh / STEP)), int(round(th / STEP))
+        for k in range(nb):
+            inset = 0.69 * bh * (1 - (k + 0.5) / nb) ** 2
+            parts.append(prism(outer.buffer(-inset), 0 if k == 0 else k * STEP + EPS, (k + 1) * STEP + EPS))
+        z_mid = z_top - nt * STEP + EPS
+        parts.append(prism(outer, nb * STEP + EPS, z_mid))
+        for j in range(nt):
+            h = th - (j + 0.5) * STEP                         # depth below the top at the layer centre
+            inset = th - (th ** 2 - (th - h) ** 2) ** 0.5     # quarter-circle fillet of radius th
+            parts.append(prism(outer.buffer(-inset), z_mid + j * STEP, z_mid + (j + 1) * STEP - (EPS if j == nt - 1 else 0)))
+    else:
+        for i, inset in enumerate((0.6, 0.4, 0.2)):
+            parts.append(prism(outer.buffer(-inset), 0 if i == 0 else i * STEP + EPS, (i + 1) * STEP + EPS))
+        parts.append(prism(outer, 0.6 + EPS, z_top))
     body = parts[0]
-    for p in parts[1:]:
-        body = body + p
+    for p_ in parts[1:]:
+        body = body + p_
 
     # cavity: straight part, staircase chamfer, lip throat
     cav = [prism(pocket, TB, z_c0)]
