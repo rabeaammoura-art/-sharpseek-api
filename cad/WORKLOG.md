@@ -31,6 +31,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 
 ## 2026-11-30 (cloud) — owner's ring size
 - Owner: 24.2 mm (from 76 mm circumference) is a bit loose -> signet and plain band rebuilt at 23.5 mm (my pick for "a bit"; not confirmed by a test print). Signet (10 mm brim) 25 min / 3.3 g at 0.12, plain band (brim in + out) 2 min / 1.2 g at 0.20; print_test 0 for both. Left: owner tries the 2-min plain band first; adjust in 0.3-0.5 mm steps.
+- Owner wanted "a very neat ring, something else"; picked ideas 2 + 3 to see: (A) two-strand rope ring 3.4 mm, 14 twists, smooth 0.6 mm inner sleeve, each strand its own colour: 2 colours 52 min / 10.8 g (swap every layer), 1 colour see chat; (B) band 7 x 2.4 mm, rounded outer edges, bed side flat, 1.4 x 0.7 mm centre groove filled flush with a 2nd colour: 15 min / 4.4 g at 0.20. Both 23.5 mm, brim, print_test 0. Waiting for his choice / colours.
 
 ## 2026-11-14 (cloud) — kids' rings (personal, for the owner's children): two MakerWorld rings resized + opened at the back
 - Owner uploaded two MakerWorld 3MF rings (a rose ring and a lion ring, adult size, hole 18.7 / 21.2 mm as placed). Third-party files under the Standard Digital File License: personal use only, NOT in git, not for sale.
