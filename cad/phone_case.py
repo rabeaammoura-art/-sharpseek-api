@@ -55,6 +55,25 @@ def prism(poly, z0, z1):
     return m.translate((0, 0, z0))
 
 
+def cam_shape(cam, extra=0.0):
+    """Camera cutout as a shapely polygon in phone coordinates (outside view). Either a list of points ("polygon", taken from a
+    measured case) or a rounded rectangle E/F/G/H; "margin" grows it; extra grows it again (pink sheet clearance)."""
+    from shapely.geometry import Polygon as _P
+    M = cam.get("margin", 0.0) + extra
+    if cam.get("polygon"):
+        return _P(cam["polygon"]).buffer(M, join_style=1, resolution=16)
+    E, F, G, H = cam["E"], cam["F"], cam["G"], cam["H"]
+    return rrect(E - M, F - M, E + G + M, F + H + M, cam.get("radius", 8.0) + extra)
+
+
+def cam_center(cam):
+    from shapely.geometry import Polygon as _P
+    if cam.get("polygon"):
+        c = _P(cam["polygon"]).centroid
+        return c.x, c.y
+    return cam["E"] + cam["G"] / 2, cam["F"] + cam["H"] / 2
+
+
 def build(cfg):
     global CLR, LIP, WALL
     WALL = cfg.get("wall", 1.6)           # side wall thickness (a thicker wall allows rounder outer corners at the same minimum corner wall)
@@ -125,8 +144,7 @@ def build(cfg):
     else:
         cav.append(prism(pocket.buffer(-LIP), z_c1, z_top + 1.0))
     # camera through-hole in the back plate
-    E, F, G, H, M = cam["E"], cam["F"], cam["G"], cam["H"], cam["margin"]
-    camhole = prism(rrect(E - M, F - M, E + G + M, F + H + M, cam.get("radius", 8.0)), -1.0, TB + 0.01)
+    camhole = prism(cam_shape(cam), -1.0, TB + 0.01)
     cut = cav[0]
     for c in cav[1:]:
         cut = cut + c
@@ -151,6 +169,11 @@ def build(cfg):
             m = mf.Manifold.extrude(cs(sec), L)
             M3 = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float)       # x = p, y = h, z = q
             cut = cut + m.transform(M3).translate((0, A + CLR - LIP - 1.0, 0))
+        elif nt["side"] == "top":
+            sec = rrect(nt["x0"], nz0, nt["x1"], z_top + 3.0, 1.2)                 # (x, z) plane
+            m = mf.Manifold.extrude(cs(sec), L)
+            M3 = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float)
+            cut = cut + m.transform(M3).translate((0, -CLR - WALL - 1.0, 0))
     # optional flush logo on the back: pocket in the plate + two colour parts (navy, orange) of the same shape
     logo = {}
     lg = cfg.get("logo")
@@ -184,9 +207,8 @@ def build(cfg):
     pink_poly = None
     if pk:
         import shapely
-        E, F, G, H, M = cam["E"], cam["F"], cam["G"], cam["H"], cam["margin"]
         cm = pk.get("cam_margin", 3.0)
-        cam_box = rrect(E - M - cm, F - M - cm, E + G + M + cm, F + H + M + cm, cam.get("radius", 8.0) + cm)
+        cam_box = cam_shape(cam, cm)
         pink_poly = shapely.set_precision(rrect(0, 0, B, A, R).buffer(-pk.get("inset", 5.0)).difference(cam_box).simplify(0.003), 0.001)
         if lg and lg.get("cover"):
             pz0, pz1 = z0, z1          # same band as the logo; the logo footprint stays free of pink (the logo sits IN the pink)
@@ -233,8 +255,8 @@ def preview(cfg, out, info=None):
     def rr(x0, y0, x1, y1, r, **k): d.rounded_rectangle((*P(x0, y0), *P(x1, y1)), radius=r * S, **k)
     rr(-off, -off, B + off, A + off, R + off + cfg.get("corner_extra", 0.0), fill=(205, 232, 238), outline=(28, 52, 160), width=3)
     rr(-CLR, -CLR, B + CLR, A + CLR, R + CLR, fill=(255, 255, 255), outline=(150, 150, 150), width=2)
-    E, F, G, Hh, M = cam["E"], cam["F"], cam["G"], cam["H"], cam["margin"]
-    rr(E - M, F - M, E + G + M, F + Hh + M, cam.get("radius", 8), fill=(0, 0, 0))
+    cs_ = cam_shape(cam)
+    d.polygon([P(x, y) for x, y in cs_.exterior.coords], fill=(0, 0, 0))
     for nt in cfg.get("notches", []):
         if nt["side"] == "left":
             d.rectangle((*P(-off - 0.5, nt["from_top"]), *P(LIP, nt["to_top"])), fill=(255, 110, 20))
@@ -242,6 +264,8 @@ def preview(cfg, out, info=None):
             d.rectangle((*P(B + CLR - LIP, nt["from_top"]), *P(B + off + 0.5, nt["to_top"])), fill=(255, 110, 20))
         elif nt["side"] == "bottom":
             d.rectangle((*P(nt["x0"], A + CLR - LIP), *P(nt["x1"], A + off + 0.5)), fill=(255, 110, 20))
+        elif nt["side"] == "top":
+            d.rectangle((*P(nt["x0"], -off - 0.5), *P(nt["x1"], LIP)), fill=(255, 110, 20))
     pp = (info or {}).get("pink_poly")
     if pp is not None:
         for q in (pp.geoms if hasattr(pp, "geoms") else [pp]):
@@ -275,7 +299,8 @@ def check_orientation(tm, cfg):
     cam = cfg["camera"]
     b = tm.bounds
     cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
-    dx, dy = cam["E"] + cam["G"] / 2 - cfg["B"] / 2, cam["F"] + cam["H"] / 2 - cfg["A"] / 2
+    ccx, ccy = cam_center(cam)
+    dx, dy = ccx - cfg["B"] / 2, ccy - cfg["A"] / 2
     z = 0.1     # below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
     from shapely.geometry import Polygon, Point
     sec = tm.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
