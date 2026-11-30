@@ -29,6 +29,9 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Frame as a separate part (owner picks its colour) and braided: two-strand rope (strands 0.72 mm, 22 twists, sphere-hull sweep) on a 0.35 mm flat foot, 15.9 x 17.9 x 1.36 mm, 1.2 mm wide, sits on the flat 1.3 mm rim of the plate (plate now without its own frame, portrait unchanged). Frame top 0.46 mm above the face details. print_test 0 for both; frame 0.08 = 2 min / 0.2 g, plate 3 min / 0.7 g. Glued (owner's choice).
 - Owner: frame mounted on the plate but colour choosable -> one 3MF, 3 parts (plate slot 1 gold, details slot 2 black, rope frame slot 3), frame resting on the rim, overlap 0. Several colour changes per layer in the top 1.4 mm: 0.08 = 18 min / 2.6 g (incl. purge).
 
+## 2026-11-30 (cloud) — owner's ring size
+- Owner: 24.2 mm (from 76 mm circumference) is a bit loose -> signet and plain band rebuilt at 23.5 mm (my pick for "a bit"; not confirmed by a test print). Signet (10 mm brim) 25 min / 3.3 g at 0.12, plain band (brim in + out) 2 min / 1.2 g at 0.20; print_test 0 for both. Left: owner tries the 2-min plain band first; adjust in 0.3-0.5 mm steps.
+
 ## 2026-11-14 (cloud) — kids' rings (personal, for the owner's children): two MakerWorld rings resized + opened at the back
 - Owner uploaded two MakerWorld 3MF rings (a rose ring and a lion ring, adult size, hole 18.7 / 21.2 mm as placed). Third-party files under the Standard Digital File License: personal use only, NOT in git, not for sale.
 - Cheap path: rose mesh repaired with `pymeshfix` (11 open edges; volume unchanged), both scaled to a 14 mm hole (estimate for age 5, no finger measured) and a 3 mm slot cut opposite the head with `manifold3d`. Results closed, one body each: rose 12 x 23 x 24 mm, lion 21 x 20 x 31 mm.
