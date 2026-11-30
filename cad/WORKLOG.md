@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-30 (cloud) — rounder plan corners (owner: "I want the corner round and smooth")
+- Physical limit: outer corner radius is tied to pocket radius + wall; rounder outer corner at the same wall thins the corner wall by 0.414 x the extra radius. New config keys `corner_extra` and `wall` (guard: corner wall >= 0.9 mm, build aborts otherwise).
+- v9 (wall 1.6, extra 1.6): outer R Honor 9.8 -> 11.4, iPhone 12.6 -> 14.2, corner wall 0.94 mm (small visual change). v9b (`honor_x6b_v9b.json`, `iphone11pm_black_v9b.json`: wall 2.4, extra 3.4): Honor R 14.0, iPhone 16.8, corner wall 0.99 mm; case 1.6 mm bigger per axis (iPhone 82.6 x 162.7, Honor 80.6 x 168.6). CLI v9b: iPhone black 1h15m 34.4 g, Honor 1h16m 34.4 g. print_test 0 problems.
+- Insight: his proven downloaded iPhone case has 3.9 mm side walls, so its outer corners are rounder (R ~15) than ours; that is the look he compares against. Owner to choose v9 or v9b.
+
 ## 2026-11-30 (cloud) — rounded wall edges (owner: top and bottom corners too sharp)
 - Interpreted as the outer edges in profile: the square front rim edge and the 0.6 mm chamfer at the back. New config `"round": {"back": 1.2, "top": 1.0}` (default in honor_x6b.json / iphone11pm.json): back edge = 6 stair-steps growing outward at most ~0.23 mm per 0.2 mm layer (about 45 degrees, no supports); rim edge = R1.0 quarter circle in 5 layers (steps inward only, always supported). Files *_v8_round.
 - print_test 0 problems; CLI iPhone black 1h06m 32.7 g, Honor 1h10m 33.2 g.

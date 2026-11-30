@@ -40,5 +40,6 @@
   "round": {
     "back": 1.2,
     "top": 1.0
-  }
+  },
+  "corner_extra": 1.6
 }

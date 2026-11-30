@@ -56,7 +56,8 @@ def prism(poly, z0, z1):
 
 
 def build(cfg):
-    global CLR, LIP
+    global CLR, LIP, WALL
+    WALL = cfg.get("wall", 1.6)           # side wall thickness (a thicker wall allows rounder outer corners at the same minimum corner wall)
     CLR = cfg.get("clearance", 0.2)        # pocket clearance per side (first real print, 2026-11-25: 0.2 was a touch loose -> 0.1)
     lc = cfg.get("lip", {})
     LIP = lc.get("inset", 1.2)             # how far the front lip overlaps the screen (the owner's proven iPhone case: 2.37 mm)
@@ -64,9 +65,14 @@ def build(cfg):
     A, B, C, R = cfg["A"], cfg["B"], cfg["C"], cfg["R"]
     cam = cfg["camera"]
     ox0, oy0, ox1, oy1 = -CLR - WALL, -CLR - WALL, B + CLR + WALL, A + CLR + WALL
-    R_out = R + CLR + WALL
+    corner_extra = cfg.get("corner_extra", 0.0)   # outer corner radius beyond the concentric one: rounder look, corner wall gets thinner by 0.414 x extra
+    R_out = R + CLR + WALL + corner_extra
     outer = rrect(ox0, oy0, ox1, oy1, R_out)
     pocket = rrect(-CLR, -CLR, B + CLR, A + CLR, R + CLR)
+    min_wall = outer.exterior.distance(pocket.exterior)
+    print(f"  corner radius outer {R_out:.1f} mm (pocket {R + CLR:.1f}); thinnest wall (at the corners) {min_wall:.2f} mm")
+    if min_wall < 0.9:
+        raise SystemExit(f"corner_extra {corner_extra} leaves a corner wall of only {min_wall:.2f} mm (min 0.9)")
     # z levels (multiples of 0.2 where it matters)
     z_c0 = round((TB + C - LIP - 0.2) / STEP) * STEP + EPS   # lip chamfer starts (45 deg staircase, ends 0.2 below the glass plane)
     z_c1 = z_c0 + LIP                                  # chamfer ends (inset = LIP)
@@ -209,7 +215,7 @@ def preview(cfg, out, info=None):
     off = CLR + WALL
     P = lambda x, y: (pad + (x + off) * S, pad + (y + off) * S)
     def rr(x0, y0, x1, y1, r, **k): d.rounded_rectangle((*P(x0, y0), *P(x1, y1)), radius=r * S, **k)
-    rr(-off, -off, B + off, A + off, R + off, fill=(205, 232, 238), outline=(28, 52, 160), width=3)
+    rr(-off, -off, B + off, A + off, R + off + cfg.get("corner_extra", 0.0), fill=(205, 232, 238), outline=(28, 52, 160), width=3)
     rr(-CLR, -CLR, B + CLR, A + CLR, R + CLR, fill=(255, 255, 255), outline=(150, 150, 150), width=2)
     E, F, G, Hh, M = cam["E"], cam["F"], cam["G"], cam["H"], cam["margin"]
     rr(E - M, F - M, E + G + M, F + Hh + M, cam.get("radius", 8), fill=(0, 0, 0))
