@@ -31,8 +31,7 @@
     "above": 1.0
   },
   "round": {
-    "back": 1.2,
-    "top": 1.0
-  },
-  "corner_extra": 1.6
+    "top": 1.2,
+    "inner_top": 0.8
+  }
 }

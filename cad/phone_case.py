@@ -80,16 +80,22 @@ def build(cfg):
 
     # outer body. "round": rounded back edge (stair-stepped, grows outward <= ~0.23 mm per 0.2 mm layer) and rounded front rim edge
     # (steps inward only, so always supported). Without "round" the old 0.6 mm chamfer + square rim.
-    rd = cfg.get("round")
+    rd = cfg.get("round") or {}
     parts = []
     if rd:
-        bh, th = rd.get("back", 1.2), rd.get("top", 1.0)
-        nb, nt = int(round(bh / STEP)), int(round(th / STEP))
-        for k in range(nb):
-            inset = 0.69 * bh * (1 - (k + 0.5) / nb) ** 2
-            parts.append(prism(outer.buffer(-inset), 0 if k == 0 else k * STEP + EPS, (k + 1) * STEP + EPS))
+        th = rd.get("top", 0.0)                     # A: outer top corner radius
+        nt = int(round(th / STEP))
+        if rd.get("back"):
+            bh = rd["back"]; nb = int(round(bh / STEP))
+            for k in range(nb):
+                inset = 0.69 * bh * (1 - (k + 0.5) / nb) ** 2
+                parts.append(prism(outer.buffer(-inset), 0 if k == 0 else k * STEP + EPS, (k + 1) * STEP + EPS))
+        else:                                       # back edge as in v7: 0.6 mm chamfer in 3 steps
+            nb = 3
+            for i, inset in enumerate((0.6, 0.4, 0.2)):
+                parts.append(prism(outer.buffer(-inset), 0 if i == 0 else i * STEP + EPS, (i + 1) * STEP + EPS))
         z_mid = z_top - nt * STEP + EPS
-        parts.append(prism(outer, nb * STEP + EPS, z_mid))
+        parts.append(prism(outer, (nb * STEP + EPS) if rd.get("back") else 0.6 + EPS, z_mid))
         for j in range(nt):
             h = th - (j + 0.5) * STEP                         # depth below the top at the layer centre
             inset = th - (th ** 2 - (th - h) ** 2) ** 0.5     # quarter-circle fillet of radius th
@@ -107,7 +113,17 @@ def build(cfg):
     n = int(round(LIP / STEP))
     for i in range(1, n + 1):
         cav.append(prism(pocket.buffer(-STEP * i), z_c0 + STEP * (i - 1), z_c0 + STEP * i))
-    cav.append(prism(pocket.buffer(-LIP), z_c1, z_top + 1.0))
+    rb = rd.get("inner_top", 0.0)                  # B: inner top corner of the lip
+    nbi = int(round(rb / STEP))
+    if nbi:
+        cav.append(prism(pocket.buffer(-LIP), z_c1, z_top - nbi * STEP + EPS))
+        for j in range(nbi):
+            h = rb - (j + 0.5) * STEP                  # depth below the top at the layer centre
+            off = rb - (rb ** 2 - (rb - h) ** 2) ** 0.5     # the inner face curves outward by this much
+            top_z = z_top - nbi * STEP + (j + 1) * STEP + (EPS if j < nbi - 1 else 1.0)
+            cav.append(prism(pocket.buffer(-(LIP - off)), z_top - nbi * STEP + j * STEP + EPS, top_z))
+    else:
+        cav.append(prism(pocket.buffer(-LIP), z_c1, z_top + 1.0))
     # camera through-hole in the back plate
     E, F, G, H, M = cam["E"], cam["F"], cam["G"], cam["H"], cam["margin"]
     camhole = prism(rrect(E - M, F - M, E + G + M, F + H + M, cam.get("radius", 8.0)), -1.0, TB + 0.01)

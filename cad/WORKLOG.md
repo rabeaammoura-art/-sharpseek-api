@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-30 (cloud) — v10: round the two top corners A and B only (owner's final answer)
+- After several wrong guesses (back edge, plan corners, wall 2.4 = not wanted), the owner circled the profile: A = outer top corner of the wall (R 1.2), B = the other top corner of the same flat top, inner side of the lip (R 0.8). Config `"round": {"top": 1.2, "inner_top": 0.8}` in honor_x6b.json / iphone11pm.json; everything else back to the v7 state (wall 1.6, 0.6 chamfer at the back, outer corner radii concentric, lip 2.0/2.2). `corner_extra`, `wall` keys still exist in the generator, unused; the unapproved v8/v9/v9b configs (`honor_x6b_v9b.json`, `iphone11pm_black_v9b.json`) are experiments.
+- Both roundings print without supports (A steps inward, B opens outward as layers go up). Rounding is stair-stepped at 0.2 mm layers; a variable 0.1 mm layer height for the top 1.2 mm would make it smoother (offered, not done).
+- print_test 0 problems; CLI sizes about equal to v7. Files *_v10_AB. Lesson: do not change anything beyond what he asked; ask first.
+
 ## 2026-11-30 (cloud) — rounder plan corners (owner: "I want the corner round and smooth")
 - Physical limit: outer corner radius is tied to pocket radius + wall; rounder outer corner at the same wall thins the corner wall by 0.414 x the extra radius. New config keys `corner_extra` and `wall` (guard: corner wall >= 0.9 mm, build aborts otherwise).
 - v9 (wall 1.6, extra 1.6): outer R Honor 9.8 -> 11.4, iPhone 12.6 -> 14.2, corner wall 0.94 mm (small visual change). v9b (`honor_x6b_v9b.json`, `iphone11pm_black_v9b.json`: wall 2.4, extra 3.4): Honor R 14.0, iPhone 16.8, corner wall 0.99 mm; case 1.6 mm bigger per axis (iPhone 82.6 x 162.7, Honor 80.6 x 168.6). CLI v9b: iPhone black 1h15m 34.4 g, Honor 1h16m 34.4 g. print_test 0 problems.
