@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-11-30 (cloud) — 3MF projects now open in Bambu Studio with our settings
+- Cause: empty `different_settings_to_system` -> the GUI resets everything to the named system preset. `threemf.mark_user_settings` now fills it (snapshot `cad/config/bambu_system_h2d.json`, regenerate with `cad/bambu_system_snapshot.py`); also applied to `bambu_slice.py` out.3mf. Details + test method in `PRINTING_NOTES.md`.
+- Verified with the CLI `--uptodate` (same reset rule as the GUI): 0.12 / support / raft 3 / brim 10 kept. Left: owner to confirm once on Windows (File > Open Project).
+
 ## 2026-11-29 (cloud) — seasonal crescent lamp: first full print set (files kept private)
 - Built from the owner's Fusion crescent outline + his two traced words: hollow crescent (1.6 mm wall, bottom LED opening, 3 slot pockets), two swappable 5 mm word plates with matching tabs, battery base (tray + lid with lip, M3 screws/nuts). Files sent to the owner only, nothing committed.
 - print_test: words/lid/tray OK; crescent needs build-plate supports at the bottom curve. CLI PLA: crescent 2h54m 96 g, Eid 49m 23 g, Ramadan 37m 16 g, tray 1h09m 49 g, lid 35m 27 g. Price sheet missing in cloud.

@@ -29,3 +29,18 @@
 - Bigger coloured plaques would need: two half-plates joined, or a single-colour print (no tower).
 
 - **100 % infill through the CLI:** `--set sparse_infill_density=100%` alone fails ("Invalid parameter value(s)", 0h00m); add `--set sparse_infill_pattern=zig-zag`.
+
+## Our 3MF projects lost settings when opened in Bambu Studio (fixed 2026-11-30)
+- Cause (Bambu source, `PresetCollection::load_external_preset`): when `print_settings_id` / `printer_settings_id` /
+  `filament_settings_id` names a system preset, Bambu Studio takes that system preset and keeps from the 3MF **only the
+  keys listed in `different_settings_to_system`** (`[process, filament 1..n, printer]`, keys joined by `;`). Ours wrote
+  empty strings, so layer height, supports, raft, brim, support filament ... fell back to "0.20mm Standard @BBL H2D".
+  The same happened to `bambu_slice.py --set/--support` output (the CLI saw the edited profile as "system").
+- Fix: `threemf.mark_user_settings` fills the list by comparing with `cad/config/bambu_system_h2d.json` (system values +
+  which key belongs to process/filament/printer). Both writers and `bambu_slice.py` (out.3mf) use it. A preset not in
+  the snapshot gets all its keys listed (keeps everything). After a Bambu Studio update run
+  `python cad/bambu_system_snapshot.py` (Linux, needs the CLI + internet).
+- Test like the GUI: the CLI keeps everything on a plain `--export-3mf`, so it does NOT show the bug. Use
+  `--uptodate --uptodate-settings "machine.json;process.json" --uptodate-filaments "f.json;..."` (flattened system
+  profiles, see `bambu_slice.flatten`): before the fix 0.12 / support 1 / raft 3 / brim 10 came back 0.2 / 0 / 0 / 5,
+  after the fix they are kept.

@@ -240,6 +240,8 @@ def main():
         if res["return_code"] != 0:
             print(f"{stl.stem}: FAILED - {res['error_string']} (see {part_dir / 'log.txt'})")
             continue
+        from threemf import mark_3mf
+        mark_3mf(part_dir / "out.3mf")      # keep --set / --support values when the GUI opens it
         plate = res["sliced_plates"][0]
         s = int(plate["total_predication"])
         grams = sum(f["total_used_g"] for f in plate["filaments"])
