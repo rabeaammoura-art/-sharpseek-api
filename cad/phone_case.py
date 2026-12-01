@@ -218,12 +218,39 @@ def build(cfg):
         cut = cut + prism(pink_poly, pz0, pz1)                   # pocket = exactly the part volume
         logo["Pink_PETG"] = (prism(pink_poly, pz0, pz1), 4)
 
+    # optional cross-stitch (tatreez) on the back: flush colour inlay in the first layers, same idea as the logo (pocket in the plate,
+    # colour parts of exactly that shape). Every stitch = two crossing strokes with round ends; red = slot 2, green = slot 3.
+    tat = cfg.get("tatreez")
+    tat_polys = None
+    if tat:
+        import shapely
+        from shapely.geometry import LineString
+        from shapely.ops import unary_union
+        data = json.loads((Path(__file__).parent / tat).read_text())
+        per = {}
+        for g in data["groups"]:
+            pp, aa = g["pitch"], g["inset"] * g["pitch"]
+            segs = []
+            for c, r in g["cells"]:
+                x, y = g["x0"] + c * pp, g["y0"] + r * pp
+                segs.append(LineString([(x + aa, y + aa), (x + pp - aa, y + pp - aa)]))
+                segs.append(LineString([(x + pp - aa, y + aa), (x + aa, y + pp - aa)]))
+            per.setdefault(g["colour"], []).append(unary_union(segs).buffer(g["stroke"] / 2, cap_style=1, resolution=8))
+        red_p = unary_union(per["red"])
+        green_p = unary_union(per["green"]).difference(red_p)
+        red_p, green_p = [shapely.set_precision(q.simplify(0.004), 0.001) for q in (red_p, green_p)]
+        foot_t = shapely.set_precision(unary_union([red_p, green_p]), 0.001)
+        cut = cut + prism(foot_t, -1.0, LOGO_T)                    # pocket = exactly the volume of the two colour parts
+        logo["Tat_red"] = (prism(red_p, 0.0, LOGO_T), 2)
+        logo["Tat_green"] = (prism(green_p, 0.0, LOGO_T), 3)
+        tat_polys = (red_p, green_p)
+
     def to_tm(m):
         mesh = m.to_mesh()   # printer frame = outside-view frame (x right, y down, z into the phone): Bambu Studio 'bottom view' (key 2) shows the back exactly like the phone
         return trimesh.Trimesh(np.array(mesh.vert_properties)[:, :3].astype(float), np.array(mesh.tri_verts), process=False)
     tm = to_tm(body - cut)
     extras = [(name, to_tm(m), ext) for name, (m, ext) in logo.items()]
-    return tm, dict(z_top=z_top, z_c0=z_c0, z_c1=z_c1, outer=(ox1 - ox0, oy1 - oy0), logo_polys=logo_polys, pink_poly=pink_poly), extras
+    return tm, dict(z_top=z_top, z_c0=z_c0, z_c1=z_c1, outer=(ox1 - ox0, oy1 - oy0), logo_polys=logo_polys, pink_poly=pink_poly, tat_polys=tat_polys), extras
 
 
 def write_3mf(tm, out, name, extras=(), body_colour=None, logo_colours=None):
@@ -281,6 +308,14 @@ def preview(cfg, out, info=None):
                 d.polygon([P(x, y) for x, y in q.exterior.coords], fill=col)
                 for r in q.interiors:
                     d.polygon([P(x, y) for x, y in r.coords], fill=(250, 214, 228) if pp is not None else (255, 255, 255))
+    tp = (info or {}).get("tat_polys")
+    if tp:
+        for g, col in zip(tp, ((196, 32, 47), (88, 160, 62))):
+            for q in (g.geoms if hasattr(g, "geoms") else [g]):
+                if q.geom_type == "Polygon":
+                    d.polygon([P(x, y) for x, y in q.exterior.coords], fill=col)
+                    for h in q.interiors:
+                        d.polygon([P(x, y) for x, y in h.coords], fill=(255, 255, 255))
     im.save(out)
 
 
@@ -301,7 +336,7 @@ def check_orientation(tm, cfg):
     cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
     ccx, ccy = cam_center(cam)
     dx, dy = ccx - cfg["B"] / 2, ccy - cfg["A"] / 2
-    z = 0.1     # below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
+    z = 0.7 if cfg.get("tatreez") else 0.1     # (tatreez pockets are flush, 0-0.61: test above them)  below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
     from shapely.geometry import Polygon, Point
     sec = tm.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
     region = None
@@ -330,7 +365,7 @@ def main():
     for n, m, e in extras:
         t3 = trimesh.Trimesh(m.vertices, m.faces, process=True)
         print(f"  {n}: slot {e} watertight={t3.is_watertight} volume={t3.volume:.0f} mm3")
-    print("bounds", (t2.bounds[1] - t2.bounds[0]).round(2).tolist(), {k: v for k, v in info.items() if k not in ("logo_polys", "pink_poly")})
+    print("bounds", (t2.bounds[1] - t2.bounds[0]).round(2).tolist(), {k: v for k, v in info.items() if k not in ("logo_polys", "pink_poly", "tat_polys")})
 
 
 if __name__ == "__main__":

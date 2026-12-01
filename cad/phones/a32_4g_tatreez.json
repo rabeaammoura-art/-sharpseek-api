@@ -1,0 +1,7 @@
+{
+  "extends": "a32_4g.json",
+  "name": "Samsung Galaxy A32 4G - tatreez (cross-stitch) back",
+  "tatreez": "phones/a32_4g_tatreez_design.json",
+  "body_colour": "#1A1A1A",
+  "logo_colours": ["#C4202F", "#58A03E"]
+}

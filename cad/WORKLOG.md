@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — A32 4G case with cross-stitch (tatreez) on the back, flush inlay
+- Owner chose: black TPU body, frame band + flower red, qabbeh lattice + stem/leaves/flower centre green (PETG), flat (flush with the back, first 0.61 mm), no raised stitches (those need a printed mandrel inside; discussed, not tried).
+- Design = bookmark pattern (frame + qabbeh, stretched to 35 columns, edge to edge but 3.1 mm inside the outer edge so no PETG sits on the bending wall) + one cross-stitch flower with two leaves right of the camera. `cad/tatreez/a32_design.py` -> `cad/phones/a32_4g_tatreez_design.json`; `phone_case.py` reads `"tatreez"` (X stitches = two crossing strokes, 0.8 mm frame / 1.15 mm flower, pockets + colour parts Tat_red slot 2, Tat_green slot 3); config `a32_4g_tatreez.json`.
+- print_test 0 problems. CLI slice (TPU + 2 PETG, tower x250 y140 w30, nozzle map 2,1,1): 1h39m, 30.8 g (TPU 29.1, PETG 0.9 + 0.9), about 0.38 JOD with the owner's landed prices (no price sheet in the cloud). Owner's Studio time is usually 1.5-1.8x the CLI.
+- Left: the wall is still the generator's standard wall, NOT the smooth barrel wall of the downloaded A32 file (owner said "على ملفه"); camera outline still unchecked against a photo of her phone; her name/word not decided; owner has not said "print" yet.
+
 ## 2026-12-01 (cloud) — Samsung A32 4G (mother's phone): dimensions from a free TPU case, our own design
 - Owner sent the Printables zip "Samsung Galaxy A32 4G a325 case" (tato_713, free, TPU "flex" STLs; the earlier A32 file was the 5G one and the other "export.3mf" an A52 4G, both wrong for her). We take dimensions only, not the mesh.
 - Measured (ray casting + back-face mask, STL rotated so the back is on z min and the camera top-left): pocket width 73.77 at mid height (phone spec 73.6), length about 158.9, corner R about 8.8, wall curved like the phone (barrel), lip overlap 2.0 mm, plate 1.5, total 11.1. Camera cutout is a vertical hexagon-like polygon 23.7 x 39.6 mm at x 6.8..30.5, y 6.3..45.9 from the phone top-left (saved in `cad/phones/a32_4g.json`). Left edge opening 26.2-79.2 mm from the top (power + volume), bottom openings x 6.9-19.4 and 28.4-64.4 (jack + USB-C + speaker), top mic hole x 25.9-30.4, nothing on the right edge.
