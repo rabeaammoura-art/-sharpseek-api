@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — review of the owner's "الله" Kufic wall plaque 3MF + screw spots
+- Measured only (file not committed): word piece 295 x 224 mm, centre piece 83 x 114 mm, both 3 mm thick, single colour, 2 loose parts (centre sits inside the word's arch).
+- Proposed 2 hanging screws: top pair (124,242)/(226,242) or bottom corners (84,102)/(293,103) in plate coords; owner to choose.
+
 ## 2026-11-29 (cloud) — seasonal crescent lamp: first full print set (files kept private)
 - Built from the owner's Fusion crescent outline + his two traced words: hollow crescent (1.6 mm wall, bottom LED opening, 3 slot pockets), two swappable 5 mm word plates with matching tabs, battery base (tray + lid with lip, M3 screws/nuts). Files sent to the owner only, nothing committed.
 - print_test: words/lid/tray OK; crescent needs build-plate supports at the bottom curve. CLI PLA: crescent 2h54m 96 g, Eid 49m 23 g, Ramadan 37m 16 g, tray 1h09m 49 g, lid 35m 27 g. Price sheet missing in cloud.
