@@ -5,6 +5,9 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — Kufic plaque: printed FACE DOWN, 45-degree countersink + snap caps
+- Owner prints face down, so the screw seat is now a 90-degree cone (no bridge): cap pocket 9.6 x 0.8 mm + snap groove, cone down to 5.2 mm at the back. Use M4 countersunk screws (head <= 9.6 mm). Caps 9.4 x 0.8 mm printed face down. File sent to owner only. Not run: /3d-print-test, /3d-cost (setup.sh was stopped).
+
 ## 2026-12-01 (cloud) — Kufic plaque: screw holes + caps (file sent to owner only)
 - Owner's merged one-piece plaque (296 x 301 x 3 mm): 2 screw holes at (100,153)/(233,153), 4.5 mm hole, 9.6 x 2 mm head recess with snap groove, 2 loose caps (9.4 x 0.8 mm) on the plate. Head must be <= 1.2 mm high (floor 1.0, cap 0.8).
 - Not run: /3d-print-test and /3d-cost (owner said leave it, he will decide). Left: owner picks screws / depth.
