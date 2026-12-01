@@ -262,6 +262,15 @@ def build(cfg):
             gv, wd, bt = cfg.get("groove", 0.4), cfg.get("wider", 0.45), cfg.get("band", 0.6)
             red_b = red_p.buffer(wd, join_style=1, resolution=8).difference(green_p.buffer(0.05))
             green_b = green_p.buffer(wd, join_style=1, resolution=8).difference(red_p.buffer(0.05)).difference(red_b)
+            # TPU islands: small face-layer TPU pieces completely enclosed by stitch grooves (the diamonds of a dense lattice) would be
+            # loose dots on the plate (first print: some fell off). Keep the colour band off them so they continue up as TPU into the body.
+            from shapely.geometry import Polygon as _Pg
+            isl = [_Pg(r) for q in getattr(foot_t, "geoms", [foot_t]) if q.geom_type == "Polygon" for r in q.interiors]
+            isl = [h for h in isl if h.area < cfg.get("island_area", 12.0)]
+            if isl:
+                islands = unary_union(isl)
+                isl_g = islands.buffer(0.03, join_style=2)
+                red_b, green_b = red_b.difference(isl_g), green_b.difference(isl_g)
             red_b = shapely.set_precision(red_b.simplify(0.004), 0.001); green_b = shapely.set_precision(green_b.simplify(0.004), 0.001)
             cut = cut + prism(foot_t, -1.0, gv + 0.005)                          # open groove through the face layers
             band_all = shapely.set_precision(unary_union([red_b, green_b]), 0.001)

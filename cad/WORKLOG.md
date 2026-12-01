@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — A32 4G sunken tatreez: FIRST PRINT feedback (owner printed it, looks good)
+- Defect 1: some small black dots at the start of the print came loose = the tiny TPU islands of the face layers (diamonds between crossing stitch strokes, ~0.6 mm wide) enclosed by grooves, covered by the widened colour band so they were not connected to the body. Fix: the colour band keeps off enclosed islands (`island_area` 12 mm2, 0.03 mm margin) so they continue up as TPU into the body. print_test 0 problems, CLI 2h06m (was 1h47m: more, smaller colour pieces), 30.9 g, ~0.40 JOD.
+- Defect 2 (open): corners of the case "do not seat"; owner thinks the lip over the screen is too long. Measured: our lip opening equals the downloaded case's opening within 0.1 mm at every angle (2.0 mm inset on the long sides, 1.85 on the short sides; same corner shape), so the lip is not longer than the reference. Need the symptom (which corners, tight or loose, photo) before changing: options = corner relief of the lip, +0.1 mm pocket clearance at the corners.
+
 ## 2026-12-01 (cloud) — A32 4G: outer wall now follows the downloaded file (barrel), camera outline accepted
 - `phone_case.py` `"barrel": [[z, half width], ...]`: one prism per 0.2 mm layer from a profile measured on the downloaded A32 4G case (outside half width 37.4 at the back edge, 39.09 at about 5.5 mm, back to 37 at the rim); in `a32_4g.json`. Outer size now 78.2 x 163.3 x 11.0 (file: 78.2 wide). Cavity stays straight at the full phone width (the file's inside follows the curved phone edge; the fit is the same). The lip keeps our 45 degree staircase.
 - Sunken tatreez on it: print_test 0 problems, CLI 1h47m, 30.9 g (TPU 27.6, PETG 2.1 + 1.2), ~0.39 JOD. Owner: the camera outline from the file is enough (no ruler photo needed).
