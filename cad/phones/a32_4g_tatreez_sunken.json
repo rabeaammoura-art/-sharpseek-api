@@ -1,0 +1,8 @@
+{
+  "extends": "a32_4g_tatreez.json",
+  "name": "Samsung Galaxy A32 4G - tatreez sunken (coaster method), printed back-down",
+  "tatreez_style": "sunken",
+  "groove": 0.4,
+  "wider": 0.35,
+  "band": 0.6
+}

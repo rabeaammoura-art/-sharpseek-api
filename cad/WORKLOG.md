@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — A32 4G tatreez SUNKEN, printed back-down (coaster method)
+- Owner asked: keep it face-down and make the stitches sunken like the coaster. `phone_case.py` `"tatreez_style": "sunken"`: stitch = groove 0.4 mm straight through the first TPU face layers, colour band above it WIDER than the groove (0.35 mm per side, 0.6 mm thick) so it rests on TPU and only bridges the groove; red/green bands do not overlap. Config `cad/phones/a32_4g_tatreez_sunken.json`. No mandrel, no raised parts.
+- print_test 0 problems 0 notes. CLI slice (TPU + PETG red/green, tower, map 2,1,1): 1h48m, 30.1 g (TPU 26.7, PETG 2.1 + 1.2), ~0.38 JOD, no warnings. Compare: flush 1h39m, raised + mandrel 3h40m.
+- Not tested: PETG band bridging the 0.8-1.15 mm grooves of the stitches (the coaster used 0.8-1.4 mm grooves and worked), and whether merged colour bands under the TPU face stiffen the back. Success estimate ~85% (label: estimate).
+
 ## 2026-12-01 (cloud) — A32 4G tatreez RAISED: printed back-up with an inner ribbed mandrel (what the owner asked for)
 - Owner reminded: agreed to print face up (back up, open end on the bed) with a light bridged inner support, not the flush version. `phone_case.py`: `"print": "face_up"` flips the job 180 deg about x (a rotation, not a mirror), stitches raised 0.6 mm (3 layers, 0.05 mm narrower each) and sunk 0.4 mm into the plate; `"mandrel"` builds a core inside the cavity (0.8 wall, 0.6 skin 0.2 mm under the back plate, ribs every 20 mm, follows the 45 deg lip staircase, slot 4). Config `cad/phones/a32_4g_tatreez_up.json` (`a32_4g_tatreez.json` stays as the flush version).
 - print_test: 0 problems (notes: notch ceilings 1.4-1.7 mm bridge at the bed side, stitch top layer ~0.7 mm). CLI slice (TPU + PETG red/green + PETG mandrel, tower, map 2,1,1,1): 3h40m, 67.3 g (TPU 36.1, PETG 2.6 + 1.5 + mandrel 27.2) ~0.65 JOD; warning "floating cantilever" = most likely the notch ceilings. Without the mandrel: 1h54m. Mandrel in TPU (no nozzle changes): 2h29m but may fuse (not recommended). Flush version: 1h39m, 30.8 g. Owner's Studio time ~1.5-1.8x.

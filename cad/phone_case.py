@@ -244,7 +244,21 @@ def build(cfg):
         green_p = unary_union(per["green"]).difference(red_p)
         red_p, green_p = [shapely.set_precision(q.simplify(0.004), 0.001) for q in (red_p, green_p)]
         foot_t = shapely.set_precision(unary_union([red_p, green_p]), 0.001)
-        if not face_up:
+        if cfg.get("tatreez_style") == "sunken":
+            # SUNKEN (coaster method, case printed back-down): the stitch is a groove straight through the first TPU face layers
+            # (recess of "groove" mm open to the outside), the colour starts above it and is WIDER than the groove ("wider" mm per
+            # side) so it rests on TPU and only bridges the narrow groove. The widened colour band hides under the TPU face.
+            gv, wd, bt = cfg.get("groove", 0.4), cfg.get("wider", 0.45), cfg.get("band", 0.6)
+            red_b = red_p.buffer(wd, join_style=1, resolution=8).difference(green_p.buffer(0.05))
+            green_b = green_p.buffer(wd, join_style=1, resolution=8).difference(red_p.buffer(0.05)).difference(red_b)
+            red_b = shapely.set_precision(red_b.simplify(0.004), 0.001); green_b = shapely.set_precision(green_b.simplify(0.004), 0.001)
+            cut = cut + prism(foot_t, -1.0, gv + 0.005)                          # open groove through the face layers
+            band_all = shapely.set_precision(unary_union([red_b, green_b]), 0.001)
+            cut = cut + prism(band_all, gv, gv + bt)                             # pocket for the two colour bands
+            logo["Tat_red"] = (prism(red_b, gv + 0.005, gv + bt), 2)
+            logo["Tat_green"] = (prism(green_b, gv + 0.005, gv + bt), 3)
+            tat_polys = (red_p, green_p)
+        elif not face_up:
             cut = cut + prism(foot_t, -1.0, LOGO_T)                    # pocket = exactly the volume of the two colour parts
             logo["Tat_red"] = (prism(red_p, 0.0, LOGO_T), 2)
             logo["Tat_green"] = (prism(green_p, 0.0, LOGO_T), 3)
@@ -378,7 +392,7 @@ def check_orientation(tm, cfg):
     cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
     ccx, ccy = cam_center(cam)
     dx, dy = ccx - cfg["B"] / 2, ccy - cfg["A"] / 2
-    z = 0.7 if cfg.get("tatreez") and cfg.get("print") != "face_up" else (0.5 if cfg.get("print") == "face_up" else 0.1)     # (tatreez pockets are flush, 0-0.61: test above them)  below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
+    z = 1.2 if cfg.get("tatreez_style") == "sunken" else 0.7 if cfg.get("tatreez") and cfg.get("print") != "face_up" else (0.5 if cfg.get("print") == "face_up" else 0.1)     # (tatreez pockets are flush, 0-0.61: test above them)  below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
     from shapely.geometry import Polygon, Point
     sec = tm.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
     region = None
