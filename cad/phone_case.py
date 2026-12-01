@@ -218,8 +218,12 @@ def build(cfg):
         cut = cut + prism(pink_poly, pz0, pz1)                   # pocket = exactly the part volume
         logo["Pink_PETG"] = (prism(pink_poly, pz0, pz1), 4)
 
-    # optional cross-stitch (tatreez) on the back: flush colour inlay in the first layers, same idea as the logo (pocket in the plate,
-    # colour parts of exactly that shape). Every stitch = two crossing strokes with round ends; red = slot 2, green = slot 3.
+    # optional cross-stitch (tatreez) on the back. Every stitch = two crossing strokes with round ends; red = slot 2, green = slot 3.
+    #  - flush (default): colour inlay in the first 0.61 mm of the back, same idea as the logo (case printed back-down).
+    #  - "print": "face_up": case printed back-UP (open end on the bed): the stitches are RAISED 0.6 mm (three layers, each a bit
+    #    narrower = rounded thread) and also sunk 0.4 mm into the plate so the TPU holds them; "mandrel" = a light printed core
+    #    (thin skin + ribs) inside the cavity that carries the back plate while it prints (slot 4, pulled out afterwards).
+    face_up = cfg.get("print") == "face_up"
     tat = cfg.get("tatreez")
     tat_polys = None
     if tat:
@@ -240,10 +244,48 @@ def build(cfg):
         green_p = unary_union(per["green"]).difference(red_p)
         red_p, green_p = [shapely.set_precision(q.simplify(0.004), 0.001) for q in (red_p, green_p)]
         foot_t = shapely.set_precision(unary_union([red_p, green_p]), 0.001)
-        cut = cut + prism(foot_t, -1.0, LOGO_T)                    # pocket = exactly the volume of the two colour parts
-        logo["Tat_red"] = (prism(red_p, 0.0, LOGO_T), 2)
-        logo["Tat_green"] = (prism(green_p, 0.0, LOGO_T), 3)
+        if not face_up:
+            cut = cut + prism(foot_t, -1.0, LOGO_T)                    # pocket = exactly the volume of the two colour parts
+            logo["Tat_red"] = (prism(red_p, 0.0, LOGO_T), 2)
+            logo["Tat_green"] = (prism(green_p, 0.0, LOGO_T), 3)
+        else:
+            rl = cfg.get("relief", {})
+            emb, hgt = rl.get("embed", 0.4), rl.get("height", 0.6)
+            cut = cut + prism(foot_t, -1.0, emb)                       # sunk part: pocket open to the outer face
+            nl = int(round(hgt / STEP))
+            for nm, poly, sl in (("Tat_red", red_p, 2), ("Tat_green", green_p, 3)):
+                parts_t = [prism(poly, -STEP + 0.0, emb)]                # embedded part + first raised layer (full width)
+                for k in range(1, nl):                                   # each further layer 0.05 mm narrower per side
+                    q = poly.buffer(-0.05 * k, join_style=1)
+                    if not q.is_empty:
+                        parts_t.append(prism(q, -STEP * (k + 1) + 0.003, -STEP * k + 0.005))
+                m = parts_t[0]
+                for p_ in parts_t[1:]:
+                    m = m + p_
+                logo[nm] = (m, sl)
         tat_polys = (red_p, green_p)
+
+    if face_up and cfg.get("mandrel") is not None:
+        import shapely
+        from shapely.geometry import LineString
+        from shapely.ops import unary_union
+        mc = cfg["mandrel"]
+        gap, sg = mc.get("gap", 0.2), mc.get("side_gap", 0.25)
+        rib, rw, wl, sk = mc.get("rib", 12.0), mc.get("rib_w", 0.8), mc.get("wall", 1.2), mc.get("skin", 0.6)
+        bx0, by0, bx1, by1 = pocket.bounds
+        lines = [LineString([(x, by0 - 1), (x, by1 + 1)]) for x in np.arange(bx0 + rib / 2, bx1, rib)] + \
+                [LineString([(bx0 - 1, y), (bx1 + 1, y)]) for y in np.arange(by0 + rib / 2, by1, rib)]
+        grid = unary_union(lines).buffer(rw / 2, cap_style=2)
+        zones = [(TB + gap, z_c0, pocket.buffer(-sg))]
+        for i in range(1, n + 1):                                          # follows the 45 degree lip staircase of the cavity
+            zones.append((z_c0 + STEP * (i - 1) - (0.0 if i > 1 else 0.0), z_c0 + STEP * i, pocket.buffer(-(STEP * i + sg))))
+        zones.append((z_c1, z_top, pocket.buffer(-(LIP + sg))))
+        mand = prism(zones[0][2], TB + gap, TB + gap + sk)                   # top skin under the back plate (0.2 mm gap)
+        for z0_, z1_, pg in zones:
+            solid = pg.difference(pg.buffer(-wl)).union(pg.intersection(grid))
+            if not solid.is_empty:
+                mand = mand + prism(solid, z0_ - (0.005 if z0_ > TB + gap else 0.0), z1_ + (0.005 if z1_ < z_top else 0.0))
+        logo["Mandrel"] = (mand, mc.get("slot", 4))
 
     def to_tm(m):
         mesh = m.to_mesh()   # printer frame = outside-view frame (x right, y down, z into the phone): Bambu Studio 'bottom view' (key 2) shows the back exactly like the phone
@@ -336,7 +378,7 @@ def check_orientation(tm, cfg):
     cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
     ccx, ccy = cam_center(cam)
     dx, dy = ccx - cfg["B"] / 2, ccy - cfg["A"] / 2
-    z = 0.7 if cfg.get("tatreez") else 0.1     # (tatreez pockets are flush, 0-0.61: test above them)  below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
+    z = 0.7 if cfg.get("tatreez") and cfg.get("print") != "face_up" else (0.5 if cfg.get("print") == "face_up" else 0.1)     # (tatreez pockets are flush, 0-0.61: test above them)  below the colour sheet and the logo pockets (first layer), so the plate is solid except at the camera cutout
     from shapely.geometry import Polygon, Point
     sec = tm.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
     region = None
@@ -354,6 +396,14 @@ def main():
     cfg = load_cfg(cfg_path)
     tm, info, extras = build(cfg)
     check_orientation(tm, cfg)
+    if cfg.get("print") == "face_up":          # turn the whole job over: 180 degrees about x (a rotation, NOT a mirror): back up, open end on the bed
+        def flip(m):
+            m = m.copy(); m.vertices = m.vertices * np.array([1.0, -1.0, -1.0]); return m
+        tm = flip(tm); extras = [(n_, flip(m_), e_) for n_, m_, e_ in extras]
+        dz = -tm.bounds[0][2]
+        tm.apply_translation((0, 0, dz))
+        for _, m_, _ in extras:
+            m_.apply_translation((0, 0, dz))
     stem = cfg_path.stem
     tm.export(out_dir / f"{stem}.stl")
     for n, m, e in extras:

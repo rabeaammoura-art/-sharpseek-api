@@ -1,0 +1,7 @@
+{
+  "extends": "a32_4g_tatreez.json",
+  "name": "Samsung Galaxy A32 4G - tatreez raised, printed back-up with an inner mandrel",
+  "print": "face_up",
+  "relief": {"embed": 0.4, "height": 0.6},
+  "mandrel": {"gap": 0.2, "side_gap": 0.25, "rib": 20.0, "rib_w": 0.8, "wall": 0.8, "skin": 0.6}
+}
