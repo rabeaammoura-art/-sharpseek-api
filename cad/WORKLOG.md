@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — Kufic plaque: screw holes + caps (file sent to owner only)
+- Owner's merged one-piece plaque (296 x 301 x 3 mm): 2 screw holes at (100,153)/(233,153), 4.5 mm hole, 9.6 x 2 mm head recess with snap groove, 2 loose caps (9.4 x 0.8 mm) on the plate. Head must be <= 1.2 mm high (floor 1.0, cap 0.8).
+- Not run: /3d-print-test and /3d-cost (owner said leave it, he will decide). Left: owner picks screws / depth.
+
 ## 2026-12-01 (cloud) — review of the owner's "الله" Kufic wall plaque 3MF + screw spots
 - Measured only (file not committed): word piece 295 x 224 mm, centre piece 83 x 114 mm, both 3 mm thick, single colour, 2 loose parts (centre sits inside the word's arch).
 - Proposed 2 hanging screws: top pair (124,242)/(226,242) or bottom corners (84,102)/(293,103) in plate coords; owner to choose.
