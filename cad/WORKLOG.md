@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-01 (cloud) — A32 4G: outer wall now follows the downloaded file (barrel), camera outline accepted
+- `phone_case.py` `"barrel": [[z, half width], ...]`: one prism per 0.2 mm layer from a profile measured on the downloaded A32 4G case (outside half width 37.4 at the back edge, 39.09 at about 5.5 mm, back to 37 at the rim); in `a32_4g.json`. Outer size now 78.2 x 163.3 x 11.0 (file: 78.2 wide). Cavity stays straight at the full phone width (the file's inside follows the curved phone edge; the fit is the same). The lip keeps our 45 degree staircase.
+- Sunken tatreez on it: print_test 0 problems, CLI 1h47m, 30.9 g (TPU 27.6, PETG 2.1 + 1.2), ~0.39 JOD. Owner: the camera outline from the file is enough (no ruler photo needed).
+- Left: owner has not said "print"; no name/word on the back.
+
 ## 2026-12-01 (cloud) — A32 4G tatreez SUNKEN, printed back-down (coaster method)
 - Owner asked: keep it face-down and make the stitches sunken like the coaster. `phone_case.py` `"tatreez_style": "sunken"`: stitch = groove 0.4 mm straight through the first TPU face layers, colour band above it WIDER than the groove (0.35 mm per side, 0.6 mm thick) so it rests on TPU and only bridges the groove; red/green bands do not overlap. Config `cad/phones/a32_4g_tatreez_sunken.json`. No mandrel, no raised parts.
 - print_test 0 problems 0 notes. CLI slice (TPU + PETG red/green, tower, map 2,1,1): 1h48m, 30.1 g (TPU 26.7, PETG 2.1 + 1.2), ~0.38 JOD, no warnings. Compare: flush 1h39m, raised + mandrel 3h40m.

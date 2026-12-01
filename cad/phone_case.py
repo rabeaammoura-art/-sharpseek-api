@@ -101,7 +101,18 @@ def build(cfg):
     # (steps inward only, so always supported). Without "round" the old 0.6 mm chamfer + square rim.
     rd = cfg.get("round") or {}
     parts = []
-    if rd:
+    bar = cfg.get("barrel")
+    if bar:
+        # "barrel": outer wall profile measured on the owner's downloaded case for this phone: [[z from the back, half width of the
+        # outside at that height], ...]. One prism per 0.2 mm layer; the outside grows <= ~0.13 mm per layer on the way up (no supports).
+        bz, bh = [q[0] for q in bar], [q[1] for q in bar]
+        half0 = (ox1 - ox0) / 2
+        nz = int(round(z_top / STEP))
+        for k in range(nz):
+            delta = float(np.interp((k + 0.5) * STEP, bz, bh)) - half0
+            top_k = z_top if k == nz - 1 else (k + 1) * STEP + EPS
+            parts.append(prism(outer.buffer(delta, join_style=1, resolution=24), 0 if k == 0 else k * STEP + EPS, top_k))
+    elif rd:
         th = rd.get("top", 0.0)                     # A: outer top corner radius
         nt = int(round(th / STEP))
         if rd.get("back"):
