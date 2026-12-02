@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Mercedes keychain: review of the owner's scaled 3MF (keychain12)
+- Owner's file = my 4.4 mm build scaled in Bambu Studio to x/y 69% (60 mm) and z 45% (2.0 mm): silver only 0.36 mm above the body, ring 1.4 mm thick with 3 mm hole, slat gaps ~0.4 mm; his saved flush_volumes_matrix was corrupt (garbage numbers -> 'partial purging volume 0'), prime tower width 60. CLI: his file 24 min 3.7 g.
+- Rebuilt properly: `build_svg.py --width 60 --thin` (2.4 mm: base 0.8, body 1.8, silver/plate 2.2, lamps/star 2.4, ring 2.4 thick, hole 4.4 mm in real mm), clean flush matrix in the 3MF, upper layers shrunk 0.02 mm (no pinch edges). CLI 41 min 6.7 g (CLI flaky/OOM sometimes: re-run). Left: owner test print.
+
 ## 2026-12-02 (cloud) — Mercedes keychain: time cut (owner: 1h21m each in the GUI is too long)
 - `build_svg.py --fast` (flush heights: base 1.0, body 2.6, details 3.0 = 3.0 mm total, same-colour same-height layers merged) and `--copies 3x2` (pieces share every colour change). CLI PLA: 1 piece 56m 10.6 g; 6 on a plate 2h56m 48.3 g (~29 min each); 6 at 0.28 layer 2h21m 52.7 g (~24 min each). CLI results can be flaky (one run gave absurd grams on a pinched mesh) - re-run and trust the GUI. Tower position matters: single (230,40), 6-up (150,40).
 - Left: owner test print of the 6-up plate; number as parameter.

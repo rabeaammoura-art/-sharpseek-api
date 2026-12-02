@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from threemf import build_project_settings, write_bambu_3mf
 ap = argparse.ArgumentParser(); ap.add_argument("svg"); ap.add_argument("out"); ap.add_argument("--width", type=float, default=85.0)
 ap.add_argument("--fast", action="store_true", help="flush, thinner heights (fewer colour-change layers): base 1.0, body 2.6, details 3.0")
+ap.add_argument("--thin", action="store_true", help="2.4 mm total: base 0.8, body 1.8, details 2.2-2.4 (multiples of 0.2)")
 ap.add_argument("--copies", default="1x1", help="COLSxROWS pieces on one plate (they share every colour change)")
 a = ap.parse_args(); out = Path(a.out); (out / "stl").mkdir(parents=True, exist_ok=True)
 txt = open(a.svg, encoding="utf-8").read()
@@ -27,11 +28,13 @@ L = {}
 for m in re.finditer(r'<g id="([^"]*)"[^>]*>(.*?)</g>', txt, re.S):
     gs = [geom_of(d) for d in re.findall(r'<path[^>]*d="([^"]*)"', m.group(2))]
     L[m.group(1)] = unary_union([g for g in gs if g is not None])
-ring = Point(1.9, 19.4).buffer(4.2).difference(Point(1.9, 19.4).buffer(2.2))
+_s = a.width / 85.0; _R = 4.2 / _s; _r = 2.2 / _s          # ring size in real mm (hole 4.4 mm whatever the width)
+ring = Point(6.1 - _R, 19.4).buffer(_R).difference(Point(6.1 - _R, 19.4).buffer(_r))
 base = L["Base_Black"].intersection(box(5.6, -10, 100, 60))      # drop the SVG's small C-ring
 base = base.buffer(0)
 T = dict(plate=3.8, star=4.4, lamp=4.0, silver=3.8, trim=2.2, crease=2.4, body=3.0, ring=3.0, base=1.2)
 if a.fast: T = dict(plate=3.0, star=3.0, lamp=3.0, silver=3.0, trim=2.6, crease=2.6, body=2.6, ring=3.0, base=1.0)
+if a.thin: T = dict(plate=2.2, star=2.4, lamp=2.4, silver=2.2, trim=1.6, crease=1.6, body=1.8, ring=2.4, base=0.8)
 spec = [  # name, geometry, filament, z top (priority: first = on top)
     ("plate_text", L["Plate_Text_10_38709"], "black", T["plate"]),
     ("plate_insert", L["Plate_Insert_White"], "white", T["plate"]),
@@ -59,10 +62,10 @@ def ext(g, z0, z1):
             for m in tri: m.apply_translation([0, 0, z0]); ms.append(m)
     return ms
 parts = {k: [] for k in ("black", "green", "silver", "white")}
-parts["black"] += ext(base.difference(ring), 0, BASE_T) + ext(ring, 0, T['ring'])
+parts["black"] += ext(base.union(ring).buffer(0), 0, BASE_T) + ext(ring, BASE_T, T['ring'])
 grp = {}
 for name, g, fil, zt in layers: grp.setdefault((fil, zt), []).append(g)      # same colour + same height -> one solid (no pinch edges)
-for (fil, zt), gs in grp.items(): parts[fil] += ext(unary_union(gs).buffer(0), BASE_T, zt)
+for (fil, zt), gs in grp.items(): parts[fil] += ext(unary_union(gs).buffer(-0.02), BASE_T, zt)
 s = a.width / 85.0; cx, cy = 42.5, 19.4
 def finish(ms):
     for q in ms:
@@ -77,15 +80,19 @@ b = trimesh.util.concatenate(list(meshes.values())).bounds; print("size mm", (b[
 mid = ((b[0][0]+b[1][0])/2, (b[0][1]+b[1][1])/2)
 for m in meshes.values(): m.apply_translation([-mid[0], -mid[1], 0])
 tpl = (Path(__file__).resolve().parents[1] / "config" / "bambu_project_4fil_pla.config").read_bytes()
+import json
+def fixed_settings(txt, n=4):
+    cfg = json.loads(txt); one = [('0' if i == j else '280') for i in range(n) for j in range(n)]
+    cfg['flush_volumes_matrix'] = one * 2; cfg['flush_volumes_vector'] = ['1', '1'] * n; return json.dumps(cfg, indent=4)
 cols = ["#1A1A1A", "#6B7B58", "#CBD5E1", "#FFFFFF"]
 plist = [(k, meshes[k], i+1) for i, k in enumerate(("black", "green", "silver", "white"))]
 nc, nr = map(int, a.copies.lower().split("x")); pw, ph = a.width + 8, 36.0 * s + 8
 if nc * nr == 1:
-    write_bambu_3mf(str(out / "mercedes_keychain.3mf"), plist, center=(110, 110), name="mercedes_keychain", project_settings=build_project_settings(tpl, cols, (230, 40, 30)))
+    write_bambu_3mf(str(out / "mercedes_keychain.3mf"), plist, center=(110, 110), name="mercedes_keychain", project_settings=fixed_settings(build_project_settings(tpl, cols, (230, 40, 30))))
 else:
     from threemf import write_bambu_3mf_multi
     objs = [(f"keychain_{r}_{c}", plist, (150 + (c - (nc-1)/2) * pw, 130 + (r - (nr-1)/2) * ph)) for r in range(nr) for c in range(nc)]
-    write_bambu_3mf_multi(str(out / "mercedes_keychain.3mf"), objs, build_project_settings(tpl, cols, (150, 40, 30)))
+    write_bambu_3mf_multi(str(out / "mercedes_keychain.3mf"), objs, fixed_settings(build_project_settings(tpl, cols, (150, 40, 30))))
 # shaded relief (10 px/mm)
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
