@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Mercedes keychain: body + plate split (time test only)
+- Owner: each piece has its own plate number (6 identical copies make no sense; batching works only with different numbers). Idea: print the car without the plate (open window), press-fit the plate later. `build_svg.py --mode body|plate` (60 mm, --thin, green ring). CLI: body only 37-38 min 6.6 g (full piece 41 min), plate only 15 min 2.1 g (2 colours; one flaky run said 35 min). Saves customer wait (~15 min per order) but not machine time per piece unless bodies are batched. No window taper/flange/crush ribs built yet; plan = fit-test coupon first.
+- Left: owner decision, fit coupon, number as JSON parameter.
+
 ## 2026-12-02 (cloud) — Mercedes keychain: review of the owner's scaled 3MF (keychain12)
 - Owner's file = my 4.4 mm build scaled in Bambu Studio to x/y 69% (60 mm) and z 45% (2.0 mm): silver only 0.36 mm above the body, ring 1.4 mm thick with 3 mm hole, slat gaps ~0.4 mm; his saved flush_volumes_matrix was corrupt (garbage numbers -> 'partial purging volume 0'), prime tower width 60. CLI: his file 24 min 3.7 g.
 - Rebuilt properly: `build_svg.py --width 60 --thin` (2.4 mm: base 0.8, body 1.8, silver/plate 2.2, lamps/star 2.4, ring 2.4 thick, hole 4.4 mm in real mm), clean flush matrix in the 3MF, upper layers shrunk 0.02 mm (no pinch edges). CLI 41 min 6.7 g (CLI flaky/OOM sometimes: re-run). Left: owner test print.

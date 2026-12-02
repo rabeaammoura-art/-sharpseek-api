@@ -13,6 +13,7 @@ from threemf import build_project_settings, write_bambu_3mf
 ap = argparse.ArgumentParser(); ap.add_argument("svg"); ap.add_argument("out"); ap.add_argument("--width", type=float, default=85.0)
 ap.add_argument("--fast", action="store_true", help="flush, thinner heights (fewer colour-change layers): base 1.0, body 2.6, details 3.0")
 ap.add_argument("--thin", action="store_true", help="2.4 mm total: base 0.8, body 1.8, details 2.2-2.4 (multiples of 0.2)")
+ap.add_argument("--mode", default="full", choices=("full", "body", "plate"), help="body = no plate (window left open), plate = only the plate insert (white + black text/border)")
 ap.add_argument("--copies", default="1x1", help="COLSxROWS pieces on one plate (they share every colour change)")
 a = ap.parse_args(); out = Path(a.out); (out / "stl").mkdir(parents=True, exist_ok=True)
 txt = open(a.svg, encoding="utf-8").read()
@@ -62,10 +63,20 @@ def ext(g, z0, z1):
             for m in tri: m.apply_translation([0, 0, z0]); ms.append(m)
     return ms
 parts = {k: [] for k in ("black", "green", "silver", "white")}
-if a.thin:      # key ring in the body colour (green): black then only reaches the trim height, except the plate
+if a.mode == "plate": pass
+elif a.thin:      # key ring in the body colour (green): black then only reaches the trim height, except the plate
     parts["black"] += ext(base.difference(ring).buffer(0), 0, BASE_T); parts["green"] += ext(ring, 0, T['ring'])
 else:
     parts["black"] += ext(base.union(ring).buffer(0), 0, BASE_T) + ext(ring, BASE_T, T['ring'])
+PL = ("plate_text", "plate_insert", "plate_border")
+if a.mode == "body":
+    plate_all = unary_union([g for n, g, f, z in layers if n in PL])
+    layers = [x for x in layers if x[0] not in PL]
+    base = base.difference(plate_all.buffer(0.0)).buffer(0)
+if a.mode == "plate":
+    d = {n: g for n, g, f, z in layers if n in PL}
+    layers = [("plate_text", d["plate_text"], "black", T["plate"]), ("plate_border", d["plate_border"], "black", T["plate"]), ("plate_insert", d["plate_insert"], "white", T["plate"])]
+    base = Polygon(); BASE_T = 0.0
 grp = {}
 for name, g, fil, zt in layers: grp.setdefault((fil, zt), []).append(g)      # same colour + same height -> one solid (no pinch edges)
 for (fil, zt), gs in grp.items(): parts[fil] += ext(unary_union(gs).buffer(-0.02), BASE_T, zt)
@@ -77,7 +88,7 @@ def finish(ms):
     if bad: print("dropping", len(bad), "non-volume pieces", [(round(q.area, 2), q.bounds[:, :2].round(1).tolist()) for q in bad])
     ms = [q for q in ms if q.is_volume]
     m = trimesh.boolean.union(ms, engine="manifold"); m.merge_vertices(); return m
-meshes = {k: finish(v) for k, v in parts.items()}
+meshes = {k: finish(v) for k, v in parts.items() if v}
 for k, m in meshes.items(): m.export(out / "stl" / f"mercedes__{k}.stl"); print(k, m.is_watertight, round(m.volume, 1))
 b = trimesh.util.concatenate(list(meshes.values())).bounds; print("size mm", (b[1]-b[0]).round(1).tolist())
 mid = ((b[0][0]+b[1][0])/2, (b[0][1]+b[1][1])/2)
@@ -88,7 +99,7 @@ def fixed_settings(txt, n=4):
     cfg = json.loads(txt); one = [('0' if i == j else '280') for i in range(n) for j in range(n)]
     cfg['flush_volumes_matrix'] = one * 2; cfg['flush_volumes_vector'] = ['1', '1'] * n; return json.dumps(cfg, indent=4)
 cols = ["#1A1A1A", "#6B7B58", "#CBD5E1", "#FFFFFF"]
-plist = [(k, meshes[k], i+1) for i, k in enumerate(("black", "green", "silver", "white"))]
+plist = [(k, meshes[k], i+1) for i, k in enumerate(("black", "green", "silver", "white")) if k in meshes]
 nc, nr = map(int, a.copies.lower().split("x")); pw, ph = a.width + 8, 36.0 * s + 8
 if nc * nr == 1:
     write_bambu_3mf(str(out / "mercedes_keychain.3mf"), plist, center=(110, 110), name="mercedes_keychain", project_settings=fixed_settings(build_project_settings(tpl, cols, (230, 40, 30))))
