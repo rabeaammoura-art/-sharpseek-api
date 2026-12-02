@@ -73,16 +73,30 @@ holes = unary_union(keep + hl(slots))
 loop_h = unary_union([q for q in keep if is_loop(q)])                 # the key-ring hole goes through the black backing too; the headlight holes show the black backing
 # grey areas: thin ones (the star ring, thin rims) are widened a little so they print as a visible groove
 zone_poly = box(sb_[0] * W * mm, (H - sb_[3] * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm)          # the star emblem area
-ring_poly = box(sb_[0] * W * mm, (H - 0.30 * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm)               # the ring + arms only (not the stem and base: their thin black outline must stay)
+ring_poly = unary_union([box(sb_[0] * W * mm, (H - 0.30 * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm),
+                          box(W * mm / 2 - 1.4, (H - 0.33 * H) * mm, W * mm / 2 + 1.4, (H - 0.28 * H) * mm)])        # ring + arms + the stem are widened; the base and its black outline are not
 thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)).intersection(ring_poly)                    # only there the thin ring is widened
-grey_w = unary_union([grey_all, thin.buffer(0.3)] + [q.buffer(0.3) for q in hl(grey_all) if q.buffer(-0.5).is_empty and not q.intersects(zone_poly)])
-recess = grey_w.difference(unary_union([hole_all.buffer(0.05), window.buffer(1.0)])).buffer(-0.1)
+stem_box = box(W * mm / 2 - 1.4, (H - 0.33 * H) * mm, W * mm / 2 + 1.4, (H - 0.28 * H) * mm)
+grey_w = unary_union([grey_all, thin.difference(stem_box).buffer(0.3), thin.intersection(stem_box).buffer(0.13)] + [q.buffer(0.3) for q in hl(grey_all) if q.buffer(-0.5).is_empty and not q.intersects(zone_poly)])
+pre = grey_w.difference(unary_union([hole_all.buffer(0.05), window.buffer(1.0)]))
+recess = pre.buffer(-0.1)
+recess = unary_union([recess.difference(zone_poly), pre.intersection(zone_poly)])       # no shrinking in the star area
 recess_raw = recess
 parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars get a strong smoothing, but NOT in the star area: its black outline around the stem base must stay open
 recess_s = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
 recess = unary_union([recess_s.difference(zone_poly), recess_raw.intersection(zone_poly)])
 recess = unary_union([q for q in hl(recess) if not q.is_empty and q.area > 0.6])
 outline = sil2
+# the black bands of the bumper (between the two silver bars): printed with the BLACK filament like in the reference picture
+bands = []
+for q in hl(grey_all):
+    bb = q.bounds
+    if (bb[2] - bb[0]) > 20 and (bb[3] - bb[1]) < 5.5 and bb[3] < sb[1] + 0.3 * (sb[3] - sb[1]):             # a lower bumper bar (long, thin, near the bottom)
+        reg = box(bb[0], bb[3], bb[2], bb[3] + 7.0).difference(grey_all.buffer(0.1)).difference(hole_all.buffer(0.1)).intersection(sil.buffer(-0.5))
+        reg = unary_union([p for p in hl(reg) if p.area > 5 and p.bounds[1] < bb[3] + 0.6])
+        bands.append(reg.buffer(-0.15).buffer(0.15))
+bands = unary_union(bands).difference(window.buffer(1.0)) if bands else Polygon()
+print('black bumper bands: %.0f mm2' % bands.area)
 body2d = outline.difference(holes) if GLUE else outline.difference(holes).difference(window)
 def ext(g, z0, z1):
     ms = []
@@ -95,7 +109,7 @@ if GLUE:
     PD, PCK = 1.2, window.buffer(0.2, join_style=2)                    # glue mode: pocket 1.2 mm deep, 0.2 mm bigger than the plate, floor in the car colour
     black = ext(outline.difference(loop_h), 0, zs_g := 0.86)
     low = ext(body2d, 0.86, 1.5)
-    mid = ext(body2d, 1.5, T - PD); mid_b = ext(body2d.difference(PCK), T - PD, T - REC); top = ext(body2d.difference(recess).difference(PCK), T - REC, T)
+    mid = ext(body2d, 1.5, T - PD); mid_b = ext(body2d.difference(PCK), T - PD, T - REC); top = ext(body2d.difference(recess).difference(bands).difference(PCK), T - REC, T)
     body = trimesh.boolean.union([low, mid, mid_b, top], engine='manifold')
 else:
     pocket = window.buffer(FL + C, join_style=2)
@@ -109,13 +123,15 @@ else:
     if RAISE:
         mid = ext(body2d, 1.5, T); top = ext(recess.intersection(body2d), T - 0.2, T + REC)
     else:
-        mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess), T - REC, T)
+        mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess).difference(bands), T - REC, T)
     body = trimesh.boolean.union([low, mid, top], engine='manifold')
 RIM_COLOUR = os.environ.get('RIM_COLOUR', '#C0C0C0')                  # silver chrome: the grooves are filled with this filament (3 top layers only)
 rim = ext(recess.intersection(body2d).difference(PCK if GLUE else window), T - REC, T) if not RAISE else None
 cc = black.bounds.mean(axis=0)
 for m_ in (body, black): m_.apply_translation([-cc[0], -cc[1], 0])
-parts = [('backing_black', black, 1), ('body', body, 3)]       # slot order matters for the slicer: black 1, silver 2, body colour 3
+parts = [('backing_black', black, 1), ('body', body, 3)]
+if not bands.is_empty:
+    bl = ext(bands.intersection(body2d), T - REC, T); bl.apply_translation([-cc[0], -cc[1], 0]); parts.append(('black_bumper', bl, 1)); bl.export(os.path.join(OUT, 'keychain_black_bumper.stl'))       # slot order matters for the slicer: black 1, silver 2, body colour 3
 if rim is not None: rim.apply_translation([-cc[0], -cc[1], 0]); parts.append(('silver_rims', rim, 2)); rim.export(os.path.join(OUT, 'keychain_rims.stl'))
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
 ps = json.loads(build_project_settings(tpl, ['#101010', RIM_COLOUR, BODY_COLOUR, '#101010'], (200.0, 120, 14))); ps['detect_thin_wall'] = '1'
@@ -152,6 +168,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(11, 5.6)); ax.set_facecolor('#222')
 for q in (body2d.geoms if hasattr(body2d, 'geoms') else [body2d]): ax.fill(*q.exterior.xy, color=BODY_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
 for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color=RIM_COLOUR); [ax.fill(*i.xy, color=BODY_COLOUR) for i in q.interiors]
+for q in hl(bands): ax.fill(*q.exterior.xy, color='#111')
 for q in (window.geoms if hasattr(window, 'geoms') else [window]): ax.fill(*q.exterior.xy, color='#fff')
 if digits is not None:
     for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111'); [ax.fill(*i.xy, color='#fff') for i in q.interiors]
