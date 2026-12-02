@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — old green Mercedes keychain: traced layers -> layered 3D (files not committed)
+- Owner wants the Mercedes front from his single picture EXACTLY (rejected my polygon redraws twice: "like a first-grader's drawing"; the raw colour-trace was the version he liked). Wanted a keychain like a seller's video (front of a car + plate, name/number changes per customer).
+- Pipeline in `cad/mercedes/`: `trace_mercedes.py` (4 colour layers from the photo) -> `clean_light.py` (only shadow/specks removed, shapes stay as traced) -> `build3d.py` (green base 3.0 + green 3.6, black 3.2-4.0, silver 4.4, white/plate digits 4.6; own 4 mm key-ring; 3MF + STL) + `render_relief.py`. Traces/3MF kept local (picture of unknown origin, repo is public). `flat_preview*.py` = my rejected polygon drawings, obsolete.
+- 60 mm wide (65.5 with ring) x 29.5 x 4.6 mm. print_test: 0 problems (note: grille gaps/hair details < 0.7 mm). CLI PLA 4 slots + tower: 1h04m, 13.3 g (use `--filament "Bambu PLA Basic @BBL H2D"` x4, else "Flush volumes matrix" error).
+- Left: owner marks on the relief render; test print; number-as-parameter for other plates; several pieces per plate.
+
 ## 2026-12-02 (cloud) — iris medallion: 3 colours like the owner's reference (file not committed)
 - Time options (CLI, single colour): 0.28 layer 3h42m; 0.20 + infill 8% + 3 top layers 3h55m; 0.24 + same 3h35m (recommended); 150 mm only 3h12m (height, not area, drives time). Owner GUI said 4h50m for the default 0.2 file.
 - Owner picked: brown frame, green leaves, whole flower purple (reference picture). Flower/leaves split from the frame with hand-tuned polygons on the height map (owner marked the bad spots once, fixed). Colour starts above the 2 mm back (back all brown).
