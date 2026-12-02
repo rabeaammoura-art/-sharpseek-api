@@ -11,6 +11,8 @@ from shapely import affinity
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from threemf import build_project_settings, write_bambu_3mf
 ap = argparse.ArgumentParser(); ap.add_argument("svg"); ap.add_argument("out"); ap.add_argument("--width", type=float, default=85.0)
+ap.add_argument("--fast", action="store_true", help="flush, thinner heights (fewer colour-change layers): base 1.0, body 2.6, details 3.0")
+ap.add_argument("--copies", default="1x1", help="COLSxROWS pieces on one plate (they share every colour change)")
 a = ap.parse_args(); out = Path(a.out); (out / "stl").mkdir(parents=True, exist_ok=True)
 txt = open(a.svg, encoding="utf-8").read()
 def geom_of(d):                                   # evenodd: XOR of all sub-paths
@@ -28,17 +30,19 @@ for m in re.finditer(r'<g id="([^"]*)"[^>]*>(.*?)</g>', txt, re.S):
 ring = Point(1.9, 19.4).buffer(4.2).difference(Point(1.9, 19.4).buffer(2.2))
 base = L["Base_Black"].intersection(box(5.6, -10, 100, 60))      # drop the SVG's small C-ring
 base = base.buffer(0)
+T = dict(plate=3.8, star=4.4, lamp=4.0, silver=3.8, trim=2.2, crease=2.4, body=3.0, ring=3.0, base=1.2)
+if a.fast: T = dict(plate=3.0, star=3.0, lamp=3.0, silver=3.0, trim=2.6, crease=2.6, body=2.6, ring=3.0, base=1.0)
 spec = [  # name, geometry, filament, z top (priority: first = on top)
-    ("plate_text", L["Plate_Text_10_38709"], "black", 3.8),
-    ("plate_insert", L["Plate_Insert_White"], "white", 3.8),
-    ("plate_border", L["Plate_Border_Black"], "black", 3.8),
-    ("star", L["Mercedes_Star_Raised"], "white", 4.4),
-    ("headlights", L["Headlights_White_Inner"], "white", 4.0),
-    ("silver", L["Silver_Grille_Lights_Bumper"], "silver", 3.8),
-    ("black_trim", L["Black_Recessed_Trim_Creases"], "black", 2.2),
-    ("creases", L["Hood_Creases_Recessed_BodyColor"], "green", 2.4),
-    ("body", L["Car_Body_Variable"], "green", 3.0)]
-BASE_T = 1.2
+    ("plate_text", L["Plate_Text_10_38709"], "black", T["plate"]),
+    ("plate_insert", L["Plate_Insert_White"], "white", T["plate"]),
+    ("plate_border", L["Plate_Border_Black"], "black", T["plate"]),
+    ("star", L["Mercedes_Star_Raised"], "white", T["star"]),
+    ("headlights", L["Headlights_White_Inner"], "white", T["lamp"]),
+    ("silver", L["Silver_Grille_Lights_Bumper"], "silver", T["silver"]),
+    ("black_trim", L["Black_Recessed_Trim_Creases"], "black", T["trim"]),
+    ("creases", L["Hood_Creases_Recessed_BodyColor"], "green", T["crease"]),
+    ("body", L["Car_Body_Variable"], "green", T["body"])]
+BASE_T = T['base']
 taken = ring; layers = []
 for name, g, fil, zt in spec:
     ex = g.difference(taken).buffer(0)
@@ -55,8 +59,10 @@ def ext(g, z0, z1):
             for m in tri: m.apply_translation([0, 0, z0]); ms.append(m)
     return ms
 parts = {k: [] for k in ("black", "green", "silver", "white")}
-parts["black"] += ext(base.difference(ring), 0, BASE_T) + ext(ring, 0, 3.0)
-for name, g, fil, zt in layers: parts[fil] += ext(g, BASE_T, zt)
+parts["black"] += ext(base.difference(ring), 0, BASE_T) + ext(ring, 0, T['ring'])
+grp = {}
+for name, g, fil, zt in layers: grp.setdefault((fil, zt), []).append(g)      # same colour + same height -> one solid (no pinch edges)
+for (fil, zt), gs in grp.items(): parts[fil] += ext(unary_union(gs).buffer(0), BASE_T, zt)
 s = a.width / 85.0; cx, cy = 42.5, 19.4
 def finish(ms):
     for q in ms:
@@ -72,8 +78,14 @@ mid = ((b[0][0]+b[1][0])/2, (b[0][1]+b[1][1])/2)
 for m in meshes.values(): m.apply_translation([-mid[0], -mid[1], 0])
 tpl = (Path(__file__).resolve().parents[1] / "config" / "bambu_project_4fil_pla.config").read_bytes()
 cols = ["#1A1A1A", "#6B7B58", "#CBD5E1", "#FFFFFF"]
-write_bambu_3mf(str(out / "mercedes_keychain.3mf"), [(k, meshes[k], i+1) for i, k in enumerate(("black", "green", "silver", "white"))],
-                center=(110, 110), name="mercedes_keychain", project_settings=build_project_settings(tpl, cols, (230, 40, 30)))
+plist = [(k, meshes[k], i+1) for i, k in enumerate(("black", "green", "silver", "white"))]
+nc, nr = map(int, a.copies.lower().split("x")); pw, ph = a.width + 8, 36.0 * s + 8
+if nc * nr == 1:
+    write_bambu_3mf(str(out / "mercedes_keychain.3mf"), plist, center=(110, 110), name="mercedes_keychain", project_settings=build_project_settings(tpl, cols, (230, 40, 30)))
+else:
+    from threemf import write_bambu_3mf_multi
+    objs = [(f"keychain_{r}_{c}", plist, (150 + (c - (nc-1)/2) * pw, 130 + (r - (nr-1)/2) * ph)) for r in range(nr) for c in range(nc)]
+    write_bambu_3mf_multi(str(out / "mercedes_keychain.3mf"), objs, build_project_settings(tpl, cols, (150, 40, 30)))
 # shaded relief (10 px/mm)
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
@@ -88,7 +100,7 @@ def paint(g, zt, c):
         ImageDraw.Draw(ci).polygon(tr(p.exterior.coords), fill=255)
         for h in p.interiors: ImageDraw.Draw(ci).polygon(tr(h.coords), fill=0)
     m = np.array(ci) > 0; z[m] = zt; col[m] = c
-paint(base.difference(ring), BASE_T, cmap["black"]); paint(ring, 3.0, cmap["black"])
+paint(base.difference(ring), BASE_T, cmap["black"]); paint(ring, T['ring'], cmap["black"])
 for name, g, fil, zt in layers[::-1]: paint(g, zt, cmap[fil])
 zs = ndi.gaussian_filter(z, 1.0); gy, gx = np.gradient(zs, 1/R)
 n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)

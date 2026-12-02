@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Mercedes keychain: time cut (owner: 1h21m each in the GUI is too long)
+- `build_svg.py --fast` (flush heights: base 1.0, body 2.6, details 3.0 = 3.0 mm total, same-colour same-height layers merged) and `--copies 3x2` (pieces share every colour change). CLI PLA: 1 piece 56m 10.6 g; 6 on a plate 2h56m 48.3 g (~29 min each); 6 at 0.28 layer 2h21m 52.7 g (~24 min each). CLI results can be flaky (one run gave absurd grams on a pinched mesh) - re-run and trust the GUI. Tower position matters: single (230,40), 6-up (150,40).
+- Left: owner test print of the 6-up plate; number as parameter.
+
 ## 2026-12-02 (cloud) — Mercedes keychain from the owner's layered SVG (GPT icon)
 - Owner dropped the photo-trace approach ("many defects"); got a clean layered SVG (85 x 38.9 mm, 10 groups) from GPT. `cad/mercedes/build_svg.py`: layers -> heights (base black 1.2, body 3.0, creases 2.4, black trim 2.2, silver 3.8, headlights 4.0, star 4.4, plate flat 3.8), exclusive partition by priority, own 4.4 mm key ring, 4 filaments (black/green/silver/white), 3MF + STL + relief render. SVG/3MF kept local.
 - 87 x 38.3 x 4.4 mm; print_test 0 problems (tiny 1.3 mm overhangs at the lamp, thin features); CLI PLA + tower 1h26m 15.8 g. Left: owner check, test print, number as parameter, optional 60-70 mm version.
