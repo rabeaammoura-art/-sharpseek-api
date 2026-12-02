@@ -21,13 +21,22 @@ GLUE = os.environ.get('PLATE_MODE', 'glue') == 'glue'                # glue: no 
 T, C, FL, BAR = 3.5, 0.10, 0.7, 0.35                              # thickness, clearance, flange, erosion of thin slots (bars get 0.7 mm thicker)
 
 img = cv2.imread(a.picture, cv2.IMREAD_GRAYSCALE); H, W = img.shape; mm = a.width / W
-white = img > 215; black = img < 80
+hsv = cv2.cvtColor(cv2.imread(a.picture), cv2.COLOR_BGR2HSV).astype(int); Sx, Vx = hsv[:, :, 1], hsv[:, :, 2]
+COLOUR = ((hsv[:, :, 0] >= 30) & (hsv[:, :, 0] <= 90) & (Sx > 60) & (Vx > 40)).mean() > 0.03       # a 4-colour picture: green body, grey = silver, black = black filament, white = holes
 k3 = np.ones((3, 3), np.uint8)
-grey = cv2.morphologyEx(((img >= 125) & (img <= 205)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0          # flat grey only: the 2-3 px anti-alias bands between black and white are not grey areas
+if COLOUR:
+    white = (Vx >= 215) & (Sx < 40); black = Vx < 45
+    grey = cv2.morphologyEx(((Sx < 45) & (Vx >= 110) & (Vx < 205)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0
+    gm = (hsv[:, :, 0] >= 30) & (hsv[:, :, 0] <= 90) & (Sx > 60) & (Vx > 40)
+    if 'BODY_COLOUR' not in os.environ:
+        r_, g_, b_ = [int(np.median(cv2.imread(a.picture)[:, :, i][gm])) for i in (2, 1, 0)]; BODY_COLOUR = '#%02X%02X%02X' % (r_, g_, b_)
+else:
+    white = img > 215; black = img < 80
+    grey = cv2.morphologyEx(((img >= 125) & (img <= 205)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0          # flat grey only: the 2-3 px anti-alias bands between black and white are not grey areas
 # smooth the noisy edges of the grey areas (the picture has jpeg-like ripples) but leave the small star emblem as drawn
 sb_ = [float(v) for v in os.environ.get('STAR_BOX', '0.44,0.10,0.56,0.38').split(',')]
 zone = np.zeros_like(grey); zone[int(sb_[1] * H):int(sb_[3] * H), int(sb_[0] * W):int(sb_[2] * W)] = True
-grey_s = cv2.medianBlur(grey.astype(np.uint8) * 255, 13) > 127
+grey_s = cv2.medianBlur(grey.astype(np.uint8) * 255, 7 if COLOUR else 13) > 127          # the 4-colour picture has thin slats: a lighter smoothing
 grey = np.where(zone, grey, grey_s)
 ff = (white.astype(np.uint8) * 255).copy(); mask = np.zeros((H + 2, W + 2), np.uint8); cv2.floodFill(ff, mask, (0, 0), 128)
 bg = ff == 128                                                      # white connected to the corner = background
@@ -110,6 +119,11 @@ for q in hl(grey_all):
         cap = cap_box.difference(grey_all.buffer(0.1)).difference(hole_all.buffer(0.1)).intersection(sil)
         bands.append(unary_union([p for p in hl(cap) if p.area > 3]).buffer(-0.1).buffer(0.1))
 bands = unary_union(bands).difference(window.buffer(1.0)) if bands else Polygon()
+if COLOUR:                                                           # 4-colour picture: the black parts of the picture ARE the black filament
+    bk = cv2.morphologyEx((black & body_px).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0
+    bk = cv2.medianBlur(bk.astype(np.uint8) * 255, 7) > 127
+    bands = polys(bk, 0.3).intersection(sil)
+    bands = unary_union([q for q in hl(bands) if not q.is_empty and q.area > 0.3])
 print('black bumper bands: %.0f mm2' % bands.area)
 body2d = outline.difference(holes) if GLUE else outline.difference(holes).difference(window)
 def ext(g, z0, z1):
@@ -179,12 +193,15 @@ if not GLUE:
     white_m.export(os.path.join(OUT, 'insert_white.stl')); ink.export(os.path.join(OUT, 'insert_digits.stl'))
 digits = None if GLUE else digits
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+from matplotlib.path import Path as MPath
+from matplotlib.patches import PathPatch
 fig, ax = plt.subplots(figsize=(11, 5.6)); ax.set_facecolor('#222')
-for q in (body2d.geoms if hasattr(body2d, 'geoms') else [body2d]): ax.fill(*q.exterior.xy, color=BODY_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
-for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color=RIM_COLOUR); [ax.fill(*i.xy, color=BODY_COLOUR) for i in q.interiors]
-for q in hl(bands): ax.fill(*q.exterior.xy, color='#111')
-for q in (window.geoms if hasattr(window, 'geoms') else [window]): ax.fill(*q.exterior.xy, color='#fff')
-if digits is not None:
-    for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111'); [ax.fill(*i.xy, color='#fff') for i in q.interiors]
-ax.set_aspect('equal'); ax.axis('off'); plt.savefig(os.path.join(OUT, 'preview.png'), dpi=90, facecolor='#222')
+def draw(g, color):                                                   # polygons WITH their holes (even-odd)
+    for q in hl(g):
+        if q.is_empty: continue
+        rings = [q.exterior] + list(q.interiors); verts = np.concatenate([np.asarray(r.coords) for r in rings]); codes = np.concatenate([[MPath.MOVETO] + [MPath.LINETO] * (len(r.coords) - 2) + [MPath.CLOSEPOLY] for r in rings])
+        ax.add_patch(PathPatch(MPath(verts, codes), facecolor=color, edgecolor='none'))
+draw(body2d, BODY_COLOUR); draw(recess.intersection(body2d), RIM_COLOUR); draw(bands, '#111'); draw(window, '#fff')
+if digits is not None: draw(digits, '#111')
+ax.autoscale_view(); ax.set_aspect('equal'); ax.axis('off'); plt.savefig(os.path.join(OUT, 'preview.png'), dpi=90, facecolor='#222')
 print('body', body.extents.round(1), 'plate window %.1f x %.1f' % (PW, PH), 'holes', len(holes.geoms) if hasattr(holes, 'geoms') else 1, 'recess parts', len(recess.geoms) if hasattr(recess, 'geoms') else 1)

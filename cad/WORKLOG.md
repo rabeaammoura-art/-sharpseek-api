@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Keychain converter now reads a 4-colour Gemini picture
+- `keychain/image_to_keychain.py` (+ `plate_font.py`, `make_*` older generators): picture colours -> parts: green = car-colour body, grey = silver inlay (0.6 mm), black = black filament inlay (grille gaps/outline, bumper band + caps, plate frame), white inside = hole (headlights show the 0.86 mm black backing; plate pocket 1.2 mm deep to glue a plate; key-ring hole through everything), outside white = background. Filament slots: 1 black, 2 silver, 3 body colour (slot 3 on a small first part is merged by the CLI: keep this order). Star ring rebuilt as a perfect circle, stem widened 0.13 mm only, black outline around the stem base kept. Loop stays where the picture draws it. No plate is generated (PLATE_MODE=glue; `insert` brings back the face-down insert). Preview png now draws polygons with holes.
+- W115 result (picture 12): 88.9 x 41.8 mm, CLI PLA ~24 min 8.1 g (black 2.9, silver 0.7, body 4.5), print_test clean.
+- Left: owner prints and judges; plate for the glue pocket not made yet.
+
 ## 2026-12-02 (cloud) — Keychain from a Gemini picture (W115 front)
 - Owner generated a 3-tone front picture of a W115 with Gemini (black body, white = cut-outs, grey = chrome rims, empty plate rectangle) from a clear reference photo. `keychain/image_to_keychain.py PICTURE FONT_3MF [NUMBER] [--width 90]` converts it: white holes -> through cut-outs (eroded 0.35 mm so bars stay >= 1.4 mm), grey -> 1.2 mm recess, plate rectangle -> window (>= 27 x 6.4 mm) with a separate insert (flange, black digits, original digit style), picture's own loop cut off and a centred ear added, 3-pointed star drawn over the hood.
 - W115 result: 87 x 43 mm, 1 colour body PLA ~20 min 7 g, insert 3 min 1 g (CLI), print_test clean. Small bump left at the top-left of the hood (stub of the picture's loop). BODY_COLOUR / PLATE_NUMBER / ORIGINAL_NUMBER env; real numbers never stored.
