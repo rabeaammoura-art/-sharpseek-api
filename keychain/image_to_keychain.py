@@ -93,10 +93,14 @@ if RAISE:
 else:
     mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess), T - REC, T)
 body = trimesh.boolean.union([low, mid, top], engine='manifold')
+RIM_COLOUR = os.environ.get('RIM_COLOUR', '#C0C0C0')                  # silver chrome: the grooves are filled with this filament (3 top layers only)
+rim = ext(recess.intersection(body2d), T - REC, T) if not RAISE else None
 cc = body.bounds.mean(axis=0); body.apply_translation([-cc[0], -cc[1], 0])
+parts = [('body', body, 1)]
+if rim is not None: rim.apply_translation([-cc[0], -cc[1], 0]); parts.append(('silver_rims', rim, 2)); rim.export(os.path.join(OUT, 'keychain_rims.stl'))
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
-ps = json.loads(build_project_settings(tpl, [BODY_COLOUR, '#FFFFFF', '#101010', '#101010'], None)); ps['detect_thin_wall'] = '1'
-write_bambu_3mf(os.path.join(OUT, 'keychain_body.3mf'), [('body', body, 1)], center=(140.0, 160.0), name='keychain_body', project_settings=json.dumps(ps)); body.export(os.path.join(OUT, 'keychain_body.stl'))
+ps = json.loads(build_project_settings(tpl, [BODY_COLOUR, RIM_COLOUR, '#101010', '#101010'], (200.0, 120, 14) if rim is not None else None)); ps['detect_thin_wall'] = '1'
+write_bambu_3mf(os.path.join(OUT, 'keychain_body.3mf'), parts, center=(140.0, 160.0), name='keychain_body', project_settings=json.dumps(ps)); body.export(os.path.join(OUT, 'keychain_body.stl'))
 # plate insert
 G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
 label, glyphs, gh, x0, yb = pf.original_glyphs(G[TEXT], ORIGINAL)
@@ -119,7 +123,7 @@ white_m.export(os.path.join(OUT, 'insert_white.stl')); ink.export(os.path.join(O
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(11, 5.6)); ax.set_facecolor('#222')
 for q in (body2d.geoms if hasattr(body2d, 'geoms') else [body2d]): ax.fill(*q.exterior.xy, color=BODY_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
-for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color='#8fa6c2'); [ax.fill(*i.xy, color='#222') for i in q.interiors]
+for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color=RIM_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
 for q in (window.geoms if hasattr(window, 'geoms') else [window]): ax.fill(*q.exterior.xy, color='#fff')
 for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111'); [ax.fill(*i.xy, color='#fff') for i in q.interiors]
 ax.set_aspect('equal'); ax.axis('off'); plt.savefig(os.path.join(OUT, 'preview.png'), dpi=90, facecolor='#222')
