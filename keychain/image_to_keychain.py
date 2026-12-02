@@ -125,10 +125,6 @@ if COLOUR:                                                           # 4-colour 
     bk = cv2.medianBlur(bk.astype(np.uint8) * 255, 7) > 127
     bands = polys(bk, 0.3).intersection(sil)
     bands = unary_union([q for q in hl(bands) if not q.is_empty and q.area > 0.3])
-    if base_poly is not None and not base_poly.is_empty:                       # the groove around the stem base (inside the silver frame) is BLACK, not car colour
-        bpb = base_poly.bounds; ell = base_poly.intersection(box(bpb[0], bpb[1], bpb[2], bpb[1] + 0.55 * (bpb[3] - bpb[1])))          # the oval base (without the stem)
-        outl = ell.buffer(0.85).difference(base_poly).intersection(grey_all.buffer(1.0).buffer(-1.0)).intersection(box(-1e3, -1e3, 1e3, ell.centroid.y + 0.25)).difference(grey_all.buffer(0.03))
-        bands = unary_union([bands, outl.buffer(-0.05).buffer(0.05)])
 print('black bumper bands: %.0f mm2' % bands.area)
 body2d = outline.difference(holes) if GLUE else outline.difference(holes).difference(window)
 def ext(g, z0, z1):
