@@ -89,7 +89,11 @@ def ext(g, z0, z1):
 pocket = window.buffer(FL + C, join_style=2)
 NS = 7                                                              # the pocket for the insert's flange is a cone (narrow at the front, wide at the back): no overhang for either part
 zs = [i * 1.5 / NS for i in range(NS + 1)]
-low = trimesh.boolean.union([ext(body2d.difference(window.buffer(FL * (1 - (zs[i] + zs[i + 1]) / 3.0) + C, join_style=2)), zs[i], zs[i + 1]) for i in range(NS)], engine='manifold')
+KB = 4                                                              # the first 4 steps (0.86 mm) are the BLACK backing under the whole car: the cut-outs show black, not the table
+pk = lambda i: window.buffer(FL * (1 - (zs[i] + zs[i + 1]) / 3.0) + C, join_style=2)
+black = trimesh.boolean.union([ext(outline.difference(pk(i)), zs[i], zs[i + 1]) for i in range(KB)], engine='manifold')
+low = trimesh.boolean.union([ext(body2d.difference(pk(i)), zs[i], zs[i + 1]) for i in range(KB, NS)], engine='manifold')
+z_b = zs[KB]
 if RAISE:
     mid = ext(body2d, 1.5, T); top = ext(recess.intersection(body2d), T - 0.2, T + REC)
 else:
@@ -97,12 +101,13 @@ else:
 body = trimesh.boolean.union([low, mid, top], engine='manifold')
 RIM_COLOUR = os.environ.get('RIM_COLOUR', '#C0C0C0')                  # silver chrome: the grooves are filled with this filament (3 top layers only)
 rim = ext(recess.intersection(body2d), T - REC, T) if not RAISE else None
-cc = body.bounds.mean(axis=0); body.apply_translation([-cc[0], -cc[1], 0])
-parts = [('body', body, 1)]
+cc = black.bounds.mean(axis=0)
+for m_ in (body, black): m_.apply_translation([-cc[0], -cc[1], 0])
+parts = [('backing_black', black, 1), ('body', body, 3)]       # slot order matters for the slicer: black 1, silver 2, body colour 3
 if rim is not None: rim.apply_translation([-cc[0], -cc[1], 0]); parts.append(('silver_rims', rim, 2)); rim.export(os.path.join(OUT, 'keychain_rims.stl'))
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
-ps = json.loads(build_project_settings(tpl, [BODY_COLOUR, RIM_COLOUR, '#101010', '#101010'], (200.0, 120, 14) if rim is not None else None)); ps['detect_thin_wall'] = '1'
-write_bambu_3mf(os.path.join(OUT, 'keychain_body.3mf'), parts, center=(140.0, 160.0), name='keychain_body', project_settings=json.dumps(ps)); body.export(os.path.join(OUT, 'keychain_body.stl'))
+ps = json.loads(build_project_settings(tpl, ['#101010', RIM_COLOUR, BODY_COLOUR, '#101010'], (200.0, 120, 14))); ps['detect_thin_wall'] = '1'
+write_bambu_3mf(os.path.join(OUT, 'keychain_body.3mf'), parts, center=(140.0, 160.0), name='keychain_body', project_settings=json.dumps(ps)); body.export(os.path.join(OUT, 'keychain_body.stl')); black.export(os.path.join(OUT, 'keychain_backing.stl'))
 # plate insert
 G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
 label, glyphs, gh, x0, yb = pf.original_glyphs(G[TEXT], ORIGINAL)
