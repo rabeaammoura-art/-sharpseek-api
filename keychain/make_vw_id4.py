@@ -1,7 +1,7 @@
 """VW ID.4 keychain: takes the owner's multi-part 3MF, rebuilds it print-ready.
-  python keychain/make_vw_id4.py PATH_TO_vw_id4_exact_keychain.3mf [PLATE_NUMBER]     (number also from env PLATE_NUMBER; default is a dummy)
+  ORIGINAL_NUMBER=<number on the input plate> python keychain/make_vw_id4.py PATH_TO_vw_id4_exact_keychain.3mf [PLATE_NUMBER]     (new number also from env PLATE_NUMBER; default is a dummy)
 Changes: (1) open mesh of Black_Recessed_Trim rebuilt from its footprint, (2) bigger key-ring ear on top (hole 4.6 mm, wall 2.7 mm, 3 mm thick),
-(3) the old small hole is filled, (4) plate number is generated text (any number), 0.4 mm black ink on the white insert.
+(3) the old small hole is filled, (4) plate number = the original's digit style (keychain/plate_font.py), the Arabic / JORDAN label kept.
 Output: keychain/out/ (git-ignored): vw_id4_keychain.3mf (black / white / body colour, PETG, prime tower) + STL parts.
 The input 3MF and the outputs are NOT committed (they carry a real plate number)."""
 import os, sys, json, numpy as np, trimesh
@@ -53,16 +53,19 @@ base2d = unary_union([solid, ear]).difference(hole).buffer(0.03, join_style=2).b
 ear_zone = unary_union([ear, Point(cx, b[3] - 1).buffer(6.0)]).intersection(base2d.buffer(-0.25, join_style=2))   # inset, so no edge is shared with the outline       # ear + root, thicker (3 mm)
 P['Base_Black'] = trimesh.boolean.union([ext(base2d, 0, 2.0), ext(ear_zone, 0, 3.0)], engine='manifold')
 
-# (4) plate number as generated text (same box as the original text)
-tb = P['Plate_Text_Original'].bounds; ib = P['Plate_Insert_White'].bounds
-tp = TextPath((0, 0), NUMBER, size=10, prop=FontProperties(fname=os.path.join(ROOT, 'cad', 'fonts', 'NotoSans-Bold.ttf'))); g = None
-for ring in tp.to_polygons(closed_only=True):
-    pg = Polygon(ring).buffer(0); g = pg if g is None else g.symmetric_difference(pg)
-gb = g.bounds; h = tb[1][1] - tb[0][1]; w = min(tb[1][0] - tb[0][0], (ib[1][0] - ib[0][0]) - 1.6)
-s = min(h / (gb[3] - gb[1]), w / (gb[2] - gb[0])); g = affinity.scale(g, s, s, origin=(gb[0], gb[1])); gb = g.bounds
-g = affinity.translate(g, (ib[0][0] + ib[1][0]) / 2 - (gb[0] + gb[2]) / 2, (ib[0][1] + ib[1][1]) / 2 - (gb[1] + gb[3]) / 2)
-P['Plate_Text_Original'] = ext(g, tb[0][2], tb[1][2])
-print('text height %.2f mm, width %.2f mm' % (gb[3] - gb[1], gb[2] - gb[0]))
+# (4) plate number: the original's own digit style (narrow, 0.53 mm strokes) + its small Arabic / JORDAN label kept as is
+sys.path.insert(0, HERE); import plate_font as pf
+ORIGINAL = os.environ.get('ORIGINAL_NUMBER')            # the number written in the input file's plate (kept out of the repo)
+if not ORIGINAL: sys.exit('set ORIGINAL_NUMBER to the number on the plate of the input 3MF (it is only used to cut its digits into a font)')
+label, glyphs, gh, x0 = pf.original_glyphs(P['Plate_Text_Original'], ORIGINAL)
+tb = P['Plate_Text_Original'].bounds; ybase = min(q.bounds[1] for q in label + []) if False else tb[0][1]
+digits, xe = pf.number_polygon(glyphs, gh, NUMBER, x0, tb[0][1] + 0.0)
+room = tb[1][0] - x0
+if xe - x0 > room + 0.05:                                  # a longer number than the original: squeeze it to the same room
+    k = room / (xe - x0); digits = affinity.scale(digits, k, 1.0, origin=(x0, 0))
+ink = unary_union([digits] + label).buffer(0)
+P['Plate_Text_Original'] = ext(ink, tb[0][2], tb[1][2])
+print('digits %.2f..%.2f mm wide (room %.2f), height %.2f' % (x0, min(xe, x0 + room), room, gh))
 
 slots = {'Base_Black': 1, 'Black_Recessed_Trim': 1, 'Plate_Border_Black': 1, 'Plate_Text_Original': 1,
          'Car_Body_Variable': 3, 'Lights_White_Raised': 2, 'VW_Logo_Raised': 2, 'Plate_Insert_White': 2}
