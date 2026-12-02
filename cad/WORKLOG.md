@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — W115 keychain: first print failed, new simple 2-colour design
+- Owner's print of `make_w115.py` (3 colours, PETG, details < 1 mm) failed: strings everywhere, blobby white lights, unreadable plate. I had said "ready to print" from geometry checks only: not a real test. Lesson: tiny multi-colour details + PETG do not work; judge by a print, not by print_test.
+- New: `keychain/make_w115_simple.py` (reference = Pixely keychain video idea): black base 2 mm, big white raised details (headlights, grille bars, bumper, plate) 1.2 mm, black digits (original digit style, 4.4 mm) 0.4 mm on the plate, PLA. Only 2 colour changes. print_test clean, CLI ~26 min, 10 g. Small bump of the old side ear still visible at the left edge.
+- Left: owner prints and judges; if good, same recipe for other cars/numbers (ORIGINAL_NUMBER/PLATE_NUMBER env, never in the repo).
+
 ## 2026-12-02 (cloud) — W115 keychain (owner's 3MF) + original-style plate digits
 - `keychain/make_w115.py` (+ `keychain/plate_font.py`, shared with `make_vw_id4.py`): repairs the open meshes part by part (volumes kept), key-ring ear on top, white/black pedestals under the chrome and the plate (they floated 0.4-0.6 mm over the base), plate number in the owner's digit style (traced from the original glyphs, missing digits built to match; Arabic/JORDAN label and frame kept). The real numbers are passed by env/argv, never stored; outputs in git-ignored `keychain/out*/`.
 - W115: 84.5x46.4x4.2 mm, print_test 0 problems, CLI PETG 3 colours + tower ~58 min, 13.1 g. Slicer still prints a "floating regions" warning (small details, not located).
