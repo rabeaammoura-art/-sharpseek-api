@@ -1,0 +1,97 @@
+"""Layered 3D keychain from the owner's layered SVG (clean vector layers, mm units, y down).
+usage: python build_svg.py LAYERED.svg OUT_DIR [--width 85]  -> OUT_DIR/stl/*.stl, mercedes_keychain.3mf, relief.png
+Heights (mm): base black 1.2 | body green 3.0 | creases 2.4 | black trim 2.2 | silver 3.8 | headlight white 4.0 | star 4.4 | plate (border+white+text) 3.8
+Own key ring (hole 4.4 mm) replaces the SVG's small C-ring."""
+import argparse, re, sys
+from pathlib import Path
+import numpy as np, trimesh
+from shapely.geometry import Polygon, Point, box
+from shapely.ops import unary_union
+from shapely import affinity
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from threemf import build_project_settings, write_bambu_3mf
+ap = argparse.ArgumentParser(); ap.add_argument("svg"); ap.add_argument("out"); ap.add_argument("--width", type=float, default=85.0)
+a = ap.parse_args(); out = Path(a.out); (out / "stl").mkdir(parents=True, exist_ok=True)
+txt = open(a.svg, encoding="utf-8").read()
+def geom_of(d):                                   # evenodd: XOR of all sub-paths
+    g = None
+    for sp in re.findall(r"M[^M]*", d):
+        pts = [tuple(map(float, m)) for m in re.findall(r"(-?\d+\.?\d*),(-?\d+\.?\d*)", sp)]
+        if len(pts) < 3: continue
+        p = Polygon(pts).buffer(0)
+        g = p if g is None else g.symmetric_difference(p)
+    return g
+L = {}
+for m in re.finditer(r'<g id="([^"]*)"[^>]*>(.*?)</g>', txt, re.S):
+    gs = [geom_of(d) for d in re.findall(r'<path[^>]*d="([^"]*)"', m.group(2))]
+    L[m.group(1)] = unary_union([g for g in gs if g is not None])
+ring = Point(1.9, 19.4).buffer(4.2).difference(Point(1.9, 19.4).buffer(2.2))
+base = L["Base_Black"].intersection(box(5.6, -10, 100, 60))      # drop the SVG's small C-ring
+base = base.buffer(0)
+spec = [  # name, geometry, filament, z top (priority: first = on top)
+    ("plate_text", L["Plate_Text_10_38709"], "black", 3.8),
+    ("plate_insert", L["Plate_Insert_White"], "white", 3.8),
+    ("plate_border", L["Plate_Border_Black"], "black", 3.8),
+    ("star", L["Mercedes_Star_Raised"], "white", 4.4),
+    ("headlights", L["Headlights_White_Inner"], "white", 4.0),
+    ("silver", L["Silver_Grille_Lights_Bumper"], "silver", 3.8),
+    ("black_trim", L["Black_Recessed_Trim_Creases"], "black", 2.2),
+    ("creases", L["Hood_Creases_Recessed_BodyColor"], "green", 2.4),
+    ("body", L["Car_Body_Variable"], "green", 3.0)]
+BASE_T = 1.2
+taken = ring; layers = []
+for name, g, fil, zt in spec:
+    ex = g.difference(taken).buffer(0)
+    taken = taken.union(g).buffer(0)
+    layers.append((name, ex, fil, zt))
+def ext(g, z0, z1):
+    ms = []
+    for p in (g.geoms if hasattr(g, "geoms") else [g]):
+        if isinstance(p, Polygon) and p.area > 0.002:
+            for q in (p.simplify(0.02), p.buffer(0.03).buffer(-0.03).simplify(0.03), p.buffer(-0.03).buffer(0.03).simplify(0.05)):
+                qs = [r for r in (q.geoms if hasattr(q, "geoms") else [q]) if isinstance(r, Polygon) and r.area > 0.002]
+                tri = [trimesh.creation.extrude_polygon(r, z1 - z0) for r in qs]
+                if tri and all(t.is_watertight for t in tri): break
+            for m in tri: m.apply_translation([0, 0, z0]); ms.append(m)
+    return ms
+parts = {k: [] for k in ("black", "green", "silver", "white")}
+parts["black"] += ext(base.difference(ring), 0, BASE_T) + ext(ring, 0, 3.0)
+for name, g, fil, zt in layers: parts[fil] += ext(g, BASE_T, zt)
+s = a.width / 85.0; cx, cy = 42.5, 19.4
+def finish(ms):
+    for q in ms:
+        q.vertices = np.c_[(q.vertices[:, 0]-cx)*s, -(q.vertices[:, 1]-cy)*s, q.vertices[:, 2]]; q.invert()
+    bad = [q for q in ms if not q.is_volume]
+    if bad: print("dropping", len(bad), "non-volume pieces", [(round(q.area, 2), q.bounds[:, :2].round(1).tolist()) for q in bad])
+    ms = [q for q in ms if q.is_volume]
+    m = trimesh.boolean.union(ms, engine="manifold"); m.merge_vertices(); return m
+meshes = {k: finish(v) for k, v in parts.items()}
+for k, m in meshes.items(): m.export(out / "stl" / f"mercedes__{k}.stl"); print(k, m.is_watertight, round(m.volume, 1))
+b = trimesh.util.concatenate(list(meshes.values())).bounds; print("size mm", (b[1]-b[0]).round(1).tolist())
+mid = ((b[0][0]+b[1][0])/2, (b[0][1]+b[1][1])/2)
+for m in meshes.values(): m.apply_translation([-mid[0], -mid[1], 0])
+tpl = (Path(__file__).resolve().parents[1] / "config" / "bambu_project_4fil_pla.config").read_bytes()
+cols = ["#1A1A1A", "#6B7B58", "#CBD5E1", "#FFFFFF"]
+write_bambu_3mf(str(out / "mercedes_keychain.3mf"), [(k, meshes[k], i+1) for i, k in enumerate(("black", "green", "silver", "white"))],
+                center=(110, 110), name="mercedes_keychain", project_settings=build_project_settings(tpl, cols, (230, 40, 30)))
+# shaded relief (10 px/mm)
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+R = 14; x0, y0 = -5.5, -1; Wp, Hp = int(95*R), int(43*R)
+z = np.zeros((Hp, Wp)); col = np.full((Hp, Wp, 3), 255, np.uint8)
+cmap = {"black": (30, 30, 30), "green": (107, 123, 88), "silver": (203, 213, 225), "white": (255, 255, 255)}
+def paint(g, zt, c):
+    zi = Image.new("F", (Wp, Hp), 0); ci = Image.new("L", (Wp, Hp), 0)
+    for p in (g.geoms if hasattr(g, "geoms") else [g]):
+        if not isinstance(p, Polygon) or p.is_empty: continue
+        tr = lambda pts: [((x-x0)*R, (y-y0)*R) for x, y in pts]
+        ImageDraw.Draw(ci).polygon(tr(p.exterior.coords), fill=255)
+        for h in p.interiors: ImageDraw.Draw(ci).polygon(tr(h.coords), fill=0)
+    m = np.array(ci) > 0; z[m] = zt; col[m] = c
+paint(base.difference(ring), BASE_T, cmap["black"]); paint(ring, 3.0, cmap["black"])
+for name, g, fil, zt in layers[::-1]: paint(g, zt, cmap[fil])
+zs = ndi.gaussian_filter(z, 1.0); gy, gx = np.gradient(zs, 1/R)
+n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
+sh = 0.5 + 0.7*np.clip(n @ np.array([-0.5, -0.6, 0.62]), 0, 1)
+img = np.clip(col*sh[..., None], 0, 255).astype(np.uint8); img[z == 0] = 255
+Image.fromarray(img).save(out / "relief.png"); print("ok")

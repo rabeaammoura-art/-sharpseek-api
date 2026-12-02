@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Mercedes keychain from the owner's layered SVG (GPT icon)
+- Owner dropped the photo-trace approach ("many defects"); got a clean layered SVG (85 x 38.9 mm, 10 groups) from GPT. `cad/mercedes/build_svg.py`: layers -> heights (base black 1.2, body 3.0, creases 2.4, black trim 2.2, silver 3.8, headlights 4.0, star 4.4, plate flat 3.8), exclusive partition by priority, own 4.4 mm key ring, 4 filaments (black/green/silver/white), 3MF + STL + relief render. SVG/3MF kept local.
+- 87 x 38.3 x 4.4 mm; print_test 0 problems (tiny 1.3 mm overhangs at the lamp, thin features); CLI PLA + tower 1h26m 15.8 g. Left: owner check, test print, number as parameter, optional 60-70 mm version.
+
 ## 2026-12-02 (cloud) — Mercedes keychain v3: smooth edges
 - Owner: edges still jagged. `build3d.py` now blurs the class probabilities at 3x resolution + argmax (smooth sub-pixel outlines, simplify 0.12 px); green top shrunk 0.4 px to avoid a pinch edge. print_test 0 problems, CLI 0h58m 12.6 g. Left: owner check, test print.
 
