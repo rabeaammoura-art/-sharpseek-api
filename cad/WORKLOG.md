@@ -8,6 +8,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-12-02 (cloud) — iris medallion: 3 colours like the owner's reference (file not committed)
 - Time options (CLI, single colour): 0.28 layer 3h42m; 0.20 + infill 8% + 3 top layers 3h55m; 0.24 + same 3h35m (recommended); 150 mm only 3h12m (height, not area, drives time). Owner GUI said 4h50m for the default 0.2 file.
 - Owner picked: brown frame, green leaves, whole flower purple (reference picture). Flower/leaves split from the frame with hand-tuned polygons on the height map (owner marked the bad spots once, fixed). Colour starts above the 2 mm back (back all brown).
+- FIX: first 3-colour 3MF was mirrored top-to-bottom (flower upside down, caught in the owner's plate preview); v2 fixed + fast settings and nozzle map saved in the file. Owner's saved copy had all colours on nozzle 1, 0.2/15%/5 top.
 - 3MF: 4 parts (frame + base brown on nozzle 1, leaves + iris on nozzle 2), tower x270 y230. CLI 0.24/8%/3 top: 4h29m 75.6 g (brown 58.7, green 5.6, purple 11.2). Left: owner test print.
 
 ## 2026-12-02 (cloud) — iris medallion: owner's MakerLab relief -> openwork (file not committed)
