@@ -1,7 +1,7 @@
 """Flat 2/3-tone car-front picture  ->  keychain in the Pixely style (1 colour slab with cut-outs + separate plate insert).
   ORIGINAL_NUMBER=<number on the plate of FONT_3MF> python keychain/image_to_keychain.py PICTURE FONT_3MF [PLATE_NUMBER] [--width 90]
 Picture rules: BLACK = body, WHITE inside the body = cut-out (through), GREY = recessed 1.2 mm (chrome rims), an empty white rectangle at the bottom
-centre = the plate window, white outside = background.  The hanging loop is replaced by a centred ear; a 3-pointed star is drawn over the hood.
+centre = the plate window, white outside = background.  The picture's own hanging loop, star emblem and rims are kept as drawn (nothing is moved or redrawn); the plate is the original Jordanian plate (frame, Arabic/English label, digits).
 FONT_3MF = a keychain 3MF whose plate text gives the digit style (see plate_font.py).  Output: keychain/out_image/ (git-ignored)."""
 import os, sys, json, argparse, numpy as np, cv2, trimesh
 from shapely.geometry import Polygon, Point, box
@@ -15,12 +15,14 @@ ap = argparse.ArgumentParser(); ap.add_argument('picture'); ap.add_argument('fon
 ap.add_argument('--width', type=float, default=90.0); a = ap.parse_args()
 ORIGINAL = os.environ.get('ORIGINAL_NUMBER') or sys.exit('set ORIGINAL_NUMBER')
 BODY_COLOUR = os.environ.get('BODY_COLOUR', '#2F4F73')
-T, C, FL, BAR, REC = 3.5, 0.10, 0.7, 0.35, 1.2     # thickness, clearance, flange, hole erosion (bars get 0.7 mm thicker), recess depth
+REC = float(os.environ.get('RIM_DEPTH', '0.6'))                     # grey areas are cut this deep (mm); RIM_MODE=raise makes them stand up instead
+RAISE = os.environ.get('RIM_MODE', 'recess') == 'raise'
+T, C, FL, BAR = 3.5, 0.10, 0.7, 0.35                              # thickness, clearance, flange, erosion of thin slots (bars get 0.7 mm thicker)
 
 img = cv2.imread(a.picture, cv2.IMREAD_GRAYSCALE); H, W = img.shape; mm = a.width / W
 white = img > 215; black = img < 80
 k3 = np.ones((3, 3), np.uint8)
-grey = cv2.morphologyEx(((img >= 80) & (img <= 215)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)) > 0          # thin anti-alias lines are not grey areas
+grey = cv2.morphologyEx(((img >= 125) & (img <= 205)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0          # flat grey only: the 2-3 px anti-alias bands between black and white are not grey areas
 ff = (white.astype(np.uint8) * 255).copy(); mask = np.zeros((H + 2, W + 2), np.uint8); cv2.floodFill(ff, mask, (0, 0), 128)
 bg = ff == 128                                                      # white connected to the corner = background
 body_px = ~bg; holes_px = white & body_px
@@ -39,16 +41,10 @@ def polys(mask_px, minarea_mm2=0.5):
     return unary_union(out)
 sil = polys(body_px).buffer(0.05)
 sil = Polygon(max((sil.geoms if hasattr(sil, 'geoms') else [sil]), key=lambda q: q.area).exterior)
-sb0 = sil.bounds; tops = []
-for xx in np.linspace(sb0[0] + 0.3 * (sb0[2] - sb0[0]), sb0[0] + 0.7 * (sb0[2] - sb0[0]), 9):
-    ln = sil.intersection(box(xx - 0.05, -1e3, xx + 0.05, 1e3)); tops.append(ln.bounds[3])
-sil = sil.intersection(box(-1e3, -1e3, 1e3, float(np.median(tops)) - 0.4))      # cut the picture's own hanging loop above the hood line
 hole_all = polys(holes_px, 0.3)
 grey_all = polys(grey, 1.0)
 sb = sil.bounds; cx = (sb[0] + sb[2]) / 2
-# drop the picture's own loop: opening removes it, then add a centred ear
-sil2 = sil.buffer(-2.0).buffer(2.0)
-b2 = sil2.bounds
+sil2 = sil.buffer(-0.3).buffer(0.3)                                   # the picture's own loop stays exactly where it is drawn
 print('picture %dx%d px -> %.1f x %.1f mm' % (W, H, sb[2] - sb[0], sb[3] - sb[1]))
 # plate window: the white hole at the bottom centre with a plate-like aspect
 cands = []
@@ -59,18 +55,22 @@ assert cands, 'no plate-like white rectangle at the bottom centre'
 pl = max(cands, key=lambda q: q.area); pb = pl.bounds
 PW, PH = max(pb[2] - pb[0], 27.0), max(pb[3] - pb[1], 6.4); pcx, pcy = (pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2
 window = box(pcx - PW / 2, pcy - PH / 2, pcx + PW / 2, pcy + PH / 2).buffer(0.8, join_style=1).buffer(-0.8, join_style=1)
-# star: remove the picture's tiny holes near the top centre and draw a clean 3-pointed star
-ring = [q for q in (hole_all.geoms if hasattr(hole_all, 'geoms') else [hole_all]) if q.area < 25 and abs(q.centroid.x - cx) < 0.06 * (sb[2] - sb[0]) and q.centroid.y > sb[1] + 0.62 * (sb[3] - sb[1])]
-sx, sy = (unary_union(ring).centroid.x, unary_union(ring).centroid.y) if ring else (cx, sb[1] + 0.8 * (sb[3] - sb[1]))
-ang = [90, 210, 330]; R, wd = 3.6, 1.0
-star = unary_union([Polygon([(sx + wd * np.cos(np.radians(t + 90)), sy + wd * np.sin(np.radians(t + 90))), (sx + R * np.cos(np.radians(t)), sy + R * np.sin(np.radians(t))), (sx + wd * np.cos(np.radians(t - 90)), sy + wd * np.sin(np.radians(t - 90)))]) for t in ang] + [Point(sx, sy).buffer(wd)])
-holes = [q for q in (hole_all.geoms if hasattr(hole_all, 'geoms') else [hole_all]) if q is not pl and q not in ring and q.area > 8.0]
-holes = unary_union([q.buffer(-BAR, join_style=1) for q in holes]); holes = unary_union([q for q in (holes.geoms if hasattr(holes, 'geoms') else [holes]) if not q.is_empty and q.area > 3.0])
-holes = unary_union([holes, star]).intersection(sil2.buffer(-1.2))
-recess = grey_all.difference(unary_union([hole_all.buffer(0.1), window.buffer(1.0)])).intersection(sil2.buffer(-0.8)).buffer(-0.15)
-recess = unary_union([q for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]) if not q.is_empty and q.area > 2.0])
-ear = Point(cx, b2[3] + 1.8).buffer(5.0, 48); eh = Point(cx, b2[3] + 2.3).buffer(2.3, 48)
-outline = unary_union([sil2, ear]).difference(eh).buffer(0.03, join_style=2).buffer(-0.03, join_style=2)
+hl = lambda g: list(g.geoms) if hasattr(g, 'geoms') else [g]
+def is_loop(q):  return q.centroid.y > sb[3] - 0.22 * (sb[3] - sb[1]) and q.area < 30 and (q.centroid.x < sb[0] + 0.25 * (sb[2] - sb[0]) or q.centroid.x > sb[2] - 0.25 * (sb[2] - sb[0]))
+keep, slots = [], []
+for q in hl(hole_all):
+    if q is pl or q.area < 3.0: continue
+    bb = q.bounds; asp = (bb[2] - bb[0]) / max(bb[3] - bb[1], 1e-6)
+    (slots if (asp > 3.0 and q.area < 80) else keep).append(q)
+slots = unary_union([q.buffer(-BAR, join_style=1) for q in slots]); slots = unary_union([q for q in hl(slots) if not q.is_empty and q.area > 3.0])
+holes = unary_union(keep + hl(slots))
+# grey areas: thin ones (the star ring, thin rims) are widened a little so they print as a visible groove
+thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)); grey_w = unary_union([grey_all, thin.buffer(0.3)])
+recess = grey_w.difference(unary_union([hole_all.buffer(0.05), window.buffer(1.0)])).buffer(-0.1)
+parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars get a strong smoothing; small ones (the star emblem) stay as drawn
+recess = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
+recess = unary_union([q for q in hl(recess) if not q.is_empty and q.area > 0.6])
+outline = sil2
 body2d = outline.difference(holes).difference(window)
 def ext(g, z0, z1):
     ms = []
@@ -80,7 +80,11 @@ def ext(g, z0, z1):
         if m.is_volume: ms.append(m)
     m = trimesh.boolean.union(ms, engine='manifold') if len(ms) > 1 else ms[0]; m.apply_translation([0, 0, z0]); return m
 pocket = window.buffer(FL + C, join_style=2)
-low = ext(body2d.difference(pocket), 0, 1.5); mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess), T - REC, T)
+low = ext(body2d.difference(pocket), 0, 1.5)
+if RAISE:
+    mid = ext(body2d, 1.5, T); top = ext(recess.intersection(body2d), T - 0.2, T + REC)
+else:
+    mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess), T - REC, T)
 body = trimesh.boolean.union([low, mid, top], engine='manifold')
 cc = body.bounds.mean(axis=0); body.apply_translation([-cc[0], -cc[1], 0])
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
@@ -91,9 +95,15 @@ G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.st
 label, glyphs, gh, x0, yb = pf.original_glyphs(G[TEXT], ORIGINAL)
 ins_w = window.buffer(-C, join_style=2)
 white_m = trimesh.boolean.union([ext(ins_w, 0, T - 0.5), ext(window.buffer(FL, join_style=2), 0, 1.5)], engine='manifold')
-digits, xe = pf.number_polygon(glyphs, gh, a.number, 0.0, 0.0); kk = min((PH - 2.2) / gh, 4.4 / gh); digits = affinity.scale(digits, kk, kk, origin=(0, 0)); w = digits.bounds[2] - digits.bounds[0]
-if w > PW - 3.0: digits = affinity.scale(digits, (PW - 3.0) / w, 1.0, origin=(0, 0)); w = PW - 3.0
-hh = digits.bounds[3] - digits.bounds[1]; digits = affinity.translate(digits, pcx - w / 2 - digits.bounds[0], pcy - hh / 2 - digits.bounds[1]).buffer(0.1)
+digits, xe = pf.number_polygon(glyphs, gh, a.number, x0, yb)
+frame_r = max((q.bounds[2] for q in label if q.bounds[2] - q.bounds[0] > 10), default=None)            # the plate's own frame: the digits must stay inside it
+if frame_r is not None and xe > frame_r - 0.9:
+    digits = affinity.scale(digits, (frame_r - 0.9 - x0) / (xe - x0), 1.0, origin=(x0, 0))
+art = unary_union(label + [digits]).buffer(0)                    # frame + Arabic/English label + digits, in the original 1:1 layout
+ab = art.bounds; sc_ = min((PW - 1.6) / (ab[2] - ab[0]), (PH - 1.0) / (ab[3] - ab[1]), 1.0)
+art = affinity.scale(art, sc_, sc_, origin=((ab[0] + ab[2]) / 2, (ab[1] + ab[3]) / 2)); ab = art.bounds
+digits = affinity.translate(art, pcx - (ab[0] + ab[2]) / 2, pcy - (ab[1] + ab[3]) / 2)
+digits = digits.buffer(0.0)
 ink = ext(digits, T - 0.7, T - 0.1); c2 = white_m.bounds.mean(axis=0)
 for m in (white_m, ink): m.apply_translation([-c2[0], -c2[1], 0])
 p2 = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); p2['detect_thin_wall'] = '1'
@@ -102,8 +112,8 @@ white_m.export(os.path.join(OUT, 'insert_white.stl')); ink.export(os.path.join(O
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(11, 5.6)); ax.set_facecolor('#222')
 for q in (body2d.geoms if hasattr(body2d, 'geoms') else [body2d]): ax.fill(*q.exterior.xy, color=BODY_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
-for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color='#7d94b0'); [ax.fill(*i.xy, color='#222') for i in q.interiors]
+for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color='#8fa6c2'); [ax.fill(*i.xy, color='#222') for i in q.interiors]
 for q in (window.geoms if hasattr(window, 'geoms') else [window]): ax.fill(*q.exterior.xy, color='#fff')
-for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111')
+for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111'); [ax.fill(*i.xy, color='#fff') for i in q.interiors]
 ax.set_aspect('equal'); ax.axis('off'); plt.savefig(os.path.join(OUT, 'preview.png'), dpi=90, facecolor='#222')
 print('body', body.extents.round(1), 'plate window %.1f x %.1f' % (PW, PH), 'holes', len(holes.geoms) if hasattr(holes, 'geoms') else 1, 'recess parts', len(recess.geoms) if hasattr(recess, 'geoms') else 1)
