@@ -34,7 +34,7 @@ base = L["Base_Black"].intersection(box(5.6, -10, 100, 60))      # drop the SVG'
 base = base.buffer(0)
 T = dict(plate=3.8, star=4.4, lamp=4.0, silver=3.8, trim=2.2, crease=2.4, body=3.0, ring=3.0, base=1.2)
 if a.fast: T = dict(plate=3.0, star=3.0, lamp=3.0, silver=3.0, trim=2.6, crease=2.6, body=2.6, ring=3.0, base=1.0)
-if a.thin: T = dict(plate=2.2, star=2.4, lamp=2.4, silver=2.2, trim=1.0, crease=1.6, body=1.8, ring=2.4, base=0.4)
+if a.thin: T = dict(plate=2.2, star=2.4, lamp=2.4, silver=2.2, trim=1.6, crease=1.6, body=1.8, ring=2.4, base=0.8)
 spec = [  # name, geometry, filament, z top (priority: first = on top)
     ("plate_text", L["Plate_Text_10_38709"], "black", T["plate"]),
     ("plate_insert", L["Plate_Insert_White"], "white", T["plate"]),
@@ -62,7 +62,10 @@ def ext(g, z0, z1):
             for m in tri: m.apply_translation([0, 0, z0]); ms.append(m)
     return ms
 parts = {k: [] for k in ("black", "green", "silver", "white")}
-parts["black"] += ext(base.union(ring).buffer(0), 0, BASE_T) + ext(ring, BASE_T, T['ring'])
+if a.thin:      # key ring in the body colour (green): black then only reaches the trim height, except the plate
+    parts["black"] += ext(base.difference(ring).buffer(0), 0, BASE_T); parts["green"] += ext(ring, 0, T['ring'])
+else:
+    parts["black"] += ext(base.union(ring).buffer(0), 0, BASE_T) + ext(ring, BASE_T, T['ring'])
 grp = {}
 for name, g, fil, zt in layers: grp.setdefault((fil, zt), []).append(g)      # same colour + same height -> one solid (no pinch edges)
 for (fil, zt), gs in grp.items(): parts[fil] += ext(unary_union(gs).buffer(-0.02), BASE_T, zt)
@@ -107,7 +110,7 @@ def paint(g, zt, c):
         ImageDraw.Draw(ci).polygon(tr(p.exterior.coords), fill=255)
         for h in p.interiors: ImageDraw.Draw(ci).polygon(tr(h.coords), fill=0)
     m = np.array(ci) > 0; z[m] = zt; col[m] = c
-paint(base.difference(ring), BASE_T, cmap["black"]); paint(ring, T['ring'], cmap["black"])
+paint(base.difference(ring), BASE_T, cmap["black"]); paint(ring, T['ring'], cmap["green" if a.thin else "black"])
 for name, g, fil, zt in layers[::-1]: paint(g, zt, cmap[fil])
 zs = ndi.gaussian_filter(z, 1.0); gy, gx = np.gradient(zs, 1/R)
 n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
