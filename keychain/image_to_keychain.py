@@ -14,7 +14,7 @@ import plate_font as pf
 ap = argparse.ArgumentParser(); ap.add_argument('picture'); ap.add_argument('font3mf'); ap.add_argument('number', nargs='?', default=os.environ.get('PLATE_NUMBER', '00-00000'))
 ap.add_argument('--width', type=float, default=90.0); a = ap.parse_args()
 ORIGINAL = os.environ.get('ORIGINAL_NUMBER') or sys.exit('set ORIGINAL_NUMBER')
-BODY_COLOUR = os.environ.get('BODY_COLOUR', '#2F4F73')
+BODY_COLOUR = os.environ.get('BODY_COLOUR', '#4E6B3C')
 REC = float(os.environ.get('RIM_DEPTH', '0.6'))                     # grey areas are cut this deep (mm); RIM_MODE=raise makes them stand up instead
 RAISE = os.environ.get('RIM_MODE', 'recess') == 'raise'
 T, C, FL, BAR = 3.5, 0.10, 0.7, 0.35                              # thickness, clearance, flange, erosion of thin slots (bars get 0.7 mm thicker)
@@ -69,6 +69,7 @@ for q in hl(hole_all):
     (slots if (asp > 3.0 and q.area < 80) else keep).append(q)
 slots = unary_union([q.buffer(-BAR, join_style=1) for q in slots]); slots = unary_union([q for q in hl(slots) if not q.is_empty and q.area > 3.0])
 holes = unary_union(keep + hl(slots))
+loop_h = unary_union([q for q in keep if is_loop(q)])                 # the key-ring hole goes through the black backing too; the headlight holes show the black backing
 # grey areas: thin ones (the star ring, thin rims) are widened a little so they print as a visible groove
 zone_poly = box(sb_[0] * W * mm, (H - sb_[3] * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm)          # the star emblem area
 thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)).intersection(zone_poly)                    # only there the thin ring is widened
@@ -91,7 +92,7 @@ NS = 7                                                              # the pocket
 zs = [i * 1.5 / NS for i in range(NS + 1)]
 KB = 4                                                              # the first 4 steps (0.86 mm) are the BLACK backing under the whole car: the cut-outs show black, not the table
 pk = lambda i: window.buffer(FL * (1 - (zs[i] + zs[i + 1]) / 3.0) + C, join_style=2)
-black = trimesh.boolean.union([ext(outline.difference(pk(i)), zs[i], zs[i + 1]) for i in range(KB)], engine='manifold')
+black = trimesh.boolean.union([ext(outline.difference(pk(i)).difference(loop_h), zs[i], zs[i + 1]) for i in range(KB)], engine='manifold')
 low = trimesh.boolean.union([ext(body2d.difference(pk(i)), zs[i], zs[i + 1]) for i in range(KB, NS)], engine='manifold')
 z_b = zs[KB]
 if RAISE:
