@@ -1,4 +1,4 @@
-"""W115 keychain, simple bold version (like the keychains in the Pixely reference video): ONE flat black base 2 mm, a few big white raised details
+"""W115 keychain, simple bold version (like the keychains in the Pixely reference video): ONE flat base 2 mm in the customer's car colour (BODY_COLOUR), a few big white raised details
 (headlights, grille bars, bumper, plate), black digits on the white plate.  Only 2 colour changes while printing (no black/white alternation).
   ORIGINAL_NUMBER=<number on the input plate> python keychain/make_w115_simple.py PATH_TO_w115_exact_keychain.3mf [PLATE_NUMBER]
 The input is the owner's 3MF: its silhouette and its details are only used as a guide (simplified to strokes >= 1.2 mm).
@@ -14,6 +14,8 @@ import plate_font as pf
 SRC = sys.argv[1]; NUMBER = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('PLATE_NUMBER', '00-00000')
 ORIGINAL = os.environ.get('ORIGINAL_NUMBER') or sys.exit('set ORIGINAL_NUMBER = the number written on the input 3MF plate')
 BASE_T, DETAIL_T, INK_T = 2.0, 1.2, 0.4
+BODY_COLOUR = os.environ.get('BODY_COLOUR', '#B7C28F')        # the customer's car colour (the spool you load in slot 1)
+DETAIL_COLOUR = os.environ.get('DETAIL_COLOUR', '#FFFFFF')    # white on dark / mid bodies; use a dark colour on very light bodies
 sc = trimesh.load(SRC); G = dict(sc.geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
 
 def section(m, z):
@@ -61,15 +63,15 @@ det = ext(white, BASE_T - 0.2, BASE_T + DETAIL_T)                      # overlap
 ink = ext(digits, BASE_T + DETAIL_T - 0.2, BASE_T + DETAIL_T + INK_T)  # overlaps the white plate by 0.2 mm
 allb = trimesh.util.concatenate([base, det, ink]).bounds; c = (allb[0] + allb[1]) / 2
 parts = []
-for n, m, s in (('Base_Black', base, 1), ('White_Details', det, 2), ('Plate_Digits', ink, 1)):
+for n, m, s in (('Body', base, 1), ('Details', det, 2), ('Plate_Digits', ink, 3)):
     m = m.copy(); m.apply_translation([-c[0], -c[1], 0]); m.export(os.path.join(OUT, n + '.stl')); parts.append((n, m, s))
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
-ps = json.loads(build_project_settings(tpl, ['#101010', '#FFFFFF', '#101010', '#101010'], (200.0, 120, 14))); ps['detect_thin_wall'] = '1'
+ps = json.loads(build_project_settings(tpl, [BODY_COLOUR, DETAIL_COLOUR, '#101010', '#101010'], (200.0, 120, 14))); ps['detect_thin_wall'] = '1'
 write_bambu_3mf(os.path.join(OUT, 'w115_simple_keychain.3mf'), parts, center=(140.0, 160.0), name='W115_simple_keychain', project_settings=json.dumps(ps))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, a = plt.subplots(figsize=(10, 5))
-for g, col in ((base2d, '#1c1c1c'), (white, '#f0f0f0'), (digits, '#111')):
+for g, col in ((base2d, BODY_COLOUR), (white, DETAIL_COLOUR), (digits, '#111')):
     for q in (g.geoms if hasattr(g, 'geoms') else [g]):
-        a.fill(*q.exterior.xy, color=col); [a.fill(*i.xy, color='#fff' if col != '#1c1c1c' else '#fff') for i in q.interiors]
+        a.fill(*q.exterior.xy, color=col); [a.fill(*i.xy, color='#fff') for i in q.interiors]
 a.set_aspect('equal'); a.axis('off'); plt.savefig(os.path.join(OUT, 'preview.png'), dpi=90)
 print('size', (allb[1] - allb[0]).round(1), 'white area %.0f mm2' % white.area)
