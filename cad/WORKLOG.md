@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Keychain from a Gemini picture (W115 front)
+- Owner generated a 3-tone front picture of a W115 with Gemini (black body, white = cut-outs, grey = chrome rims, empty plate rectangle) from a clear reference photo. `keychain/image_to_keychain.py PICTURE FONT_3MF [NUMBER] [--width 90]` converts it: white holes -> through cut-outs (eroded 0.35 mm so bars stay >= 1.4 mm), grey -> 1.2 mm recess, plate rectangle -> window (>= 27 x 6.4 mm) with a separate insert (flange, black digits, original digit style), picture's own loop cut off and a centred ear added, 3-pointed star drawn over the hood.
+- W115 result: 87 x 43 mm, 1 colour body PLA ~20 min 7 g, insert 3 min 1 g (CLI), print_test clean. Small bump left at the top-left of the hood (stub of the picture's loop). BODY_COLOUR / PLATE_NUMBER / ORIGINAL_NUMBER env; real numbers never stored.
+- Left: owner prints and judges; next customers = Gemini prompt (in the chat) + this script.
+
 ## 2026-12-02 (cloud) — Keychain redone from scratch the way the Pixely video makes it
 - Frames of the reference video show: ONE slab in the customer's car colour (about 3.5 mm), details CUT OUT (headlights, grille slots, air intakes), hanging ear, white plate with black digits. No raised multi-colour details.
 - `keychain/make_w115_pixely.py`: body = silhouette with cut-outs + a plate window (1 colour, PLA, no colour change, CLI 13 min 6 g); plate = separate white insert with black digits (0.4 mm), flange 0.7 mm drops in from the back (3 min). print_test clean on both. `BODY_COLOUR`/`PLATE_NUMBER`/`ORIGINAL_NUMBER` env, never stored.
