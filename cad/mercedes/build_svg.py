@@ -34,7 +34,7 @@ base = L["Base_Black"].intersection(box(5.6, -10, 100, 60))      # drop the SVG'
 base = base.buffer(0)
 T = dict(plate=3.8, star=4.4, lamp=4.0, silver=3.8, trim=2.2, crease=2.4, body=3.0, ring=3.0, base=1.2)
 if a.fast: T = dict(plate=3.0, star=3.0, lamp=3.0, silver=3.0, trim=2.6, crease=2.6, body=2.6, ring=3.0, base=1.0)
-if a.thin: T = dict(plate=2.2, star=2.4, lamp=2.4, silver=2.2, trim=1.6, crease=1.6, body=1.8, ring=2.4, base=0.8)
+if a.thin: T = dict(plate=2.2, star=2.4, lamp=2.4, silver=2.2, trim=1.0, crease=1.6, body=1.8, ring=2.4, base=0.4)
 spec = [  # name, geometry, filament, z top (priority: first = on top)
     ("plate_text", L["Plate_Text_10_38709"], "black", T["plate"]),
     ("plate_insert", L["Plate_Insert_White"], "white", T["plate"]),
