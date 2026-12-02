@@ -17,6 +17,7 @@ ORIGINAL = os.environ.get('ORIGINAL_NUMBER') or sys.exit('set ORIGINAL_NUMBER')
 BODY_COLOUR = os.environ.get('BODY_COLOUR', '#4E6B3C')
 REC = float(os.environ.get('RIM_DEPTH', '0.6'))                     # grey areas are cut this deep (mm); RIM_MODE=raise makes them stand up instead
 RAISE = os.environ.get('RIM_MODE', 'recess') == 'raise'
+GLUE = os.environ.get('PLATE_MODE', 'glue') == 'glue'                # glue: no plate and no window, only a shallow pocket to stick the plate in later; insert: the old drop-in insert
 T, C, FL, BAR = 3.5, 0.10, 0.7, 0.35                              # thickness, clearance, flange, erosion of thin slots (bars get 0.7 mm thicker)
 
 img = cv2.imread(a.picture, cv2.IMREAD_GRAYSCALE); H, W = img.shape; mm = a.width / W
@@ -72,14 +73,17 @@ holes = unary_union(keep + hl(slots))
 loop_h = unary_union([q for q in keep if is_loop(q)])                 # the key-ring hole goes through the black backing too; the headlight holes show the black backing
 # grey areas: thin ones (the star ring, thin rims) are widened a little so they print as a visible groove
 zone_poly = box(sb_[0] * W * mm, (H - sb_[3] * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm)          # the star emblem area
-thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)).intersection(zone_poly)                    # only there the thin ring is widened
+ring_poly = box(sb_[0] * W * mm, (H - 0.30 * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm)               # the ring + arms only (not the stem and base: their thin black outline must stay)
+thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)).intersection(ring_poly)                    # only there the thin ring is widened
 grey_w = unary_union([grey_all, thin.buffer(0.3)] + [q.buffer(0.3) for q in hl(grey_all) if q.buffer(-0.5).is_empty and not q.intersects(zone_poly)])
 recess = grey_w.difference(unary_union([hole_all.buffer(0.05), window.buffer(1.0)])).buffer(-0.1)
-parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars get a strong smoothing; small ones (the star emblem) stay as drawn
-recess = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
+recess_raw = recess
+parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars get a strong smoothing, but NOT in the star area: its black outline around the stem base must stay open
+recess_s = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
+recess = unary_union([recess_s.difference(zone_poly), recess_raw.intersection(zone_poly)])
 recess = unary_union([q for q in hl(recess) if not q.is_empty and q.area > 0.6])
 outline = sil2
-body2d = outline.difference(holes).difference(window)
+body2d = outline.difference(holes) if GLUE else outline.difference(holes).difference(window)
 def ext(g, z0, z1):
     ms = []
     for q in (g.geoms if hasattr(g, 'geoms') else [g]):
@@ -87,21 +91,28 @@ def ext(g, z0, z1):
         m = trimesh.creation.extrude_polygon(q.simplify(0.01), z1 - z0)
         if m.is_volume: ms.append(m)
     m = trimesh.boolean.union(ms, engine='manifold') if len(ms) > 1 else ms[0]; m.apply_translation([0, 0, z0]); return m
-pocket = window.buffer(FL + C, join_style=2)
-NS = 7                                                              # the pocket for the insert's flange is a cone (narrow at the front, wide at the back): no overhang for either part
-zs = [i * 1.5 / NS for i in range(NS + 1)]
-KB = 4                                                              # the first 4 steps (0.86 mm) are the BLACK backing under the whole car: the cut-outs show black, not the table
-pk = lambda i: window.buffer(FL * (1 - (zs[i] + zs[i + 1]) / 3.0) + C, join_style=2)
-black = trimesh.boolean.union([ext(outline.difference(pk(i)).difference(loop_h), zs[i], zs[i + 1]) for i in range(KB)], engine='manifold')
-low = trimesh.boolean.union([ext(body2d.difference(pk(i)), zs[i], zs[i + 1]) for i in range(KB, NS)], engine='manifold')
-z_b = zs[KB]
-if RAISE:
-    mid = ext(body2d, 1.5, T); top = ext(recess.intersection(body2d), T - 0.2, T + REC)
+if GLUE:
+    PD, PCK = 1.2, window.buffer(0.2, join_style=2)                    # glue mode: pocket 1.2 mm deep, 0.2 mm bigger than the plate, floor in the car colour
+    black = ext(outline.difference(loop_h), 0, zs_g := 0.86)
+    low = ext(body2d, 0.86, 1.5)
+    mid = ext(body2d, 1.5, T - PD); mid_b = ext(body2d.difference(PCK), T - PD, T - REC); top = ext(body2d.difference(recess).difference(PCK), T - REC, T)
+    body = trimesh.boolean.union([low, mid, mid_b, top], engine='manifold')
 else:
-    mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess), T - REC, T)
-body = trimesh.boolean.union([low, mid, top], engine='manifold')
+    pocket = window.buffer(FL + C, join_style=2)
+    NS = 7                                                              # the pocket for the insert's flange is a cone (narrow at the front, wide at the back): no overhang for either part
+    zs = [i * 1.5 / NS for i in range(NS + 1)]
+    KB = 4                                                              # the first 4 steps (0.86 mm) are the BLACK backing under the whole car: the cut-outs show black, not the table
+    pk = lambda i: window.buffer(FL * (1 - (zs[i] + zs[i + 1]) / 3.0) + C, join_style=2)
+    black = trimesh.boolean.union([ext(outline.difference(pk(i)).difference(loop_h), zs[i], zs[i + 1]) for i in range(KB)], engine='manifold')
+    low = trimesh.boolean.union([ext(body2d.difference(pk(i)), zs[i], zs[i + 1]) for i in range(KB, NS)], engine='manifold')
+    z_b = zs[KB]
+    if RAISE:
+        mid = ext(body2d, 1.5, T); top = ext(recess.intersection(body2d), T - 0.2, T + REC)
+    else:
+        mid = ext(body2d, 1.5, T - REC); top = ext(body2d.difference(recess), T - REC, T)
+    body = trimesh.boolean.union([low, mid, top], engine='manifold')
 RIM_COLOUR = os.environ.get('RIM_COLOUR', '#C0C0C0')                  # silver chrome: the grooves are filled with this filament (3 top layers only)
-rim = ext(recess.intersection(body2d), T - REC, T) if not RAISE else None
+rim = ext(recess.intersection(body2d).difference(PCK if GLUE else window), T - REC, T) if not RAISE else None
 cc = black.bounds.mean(axis=0)
 for m_ in (body, black): m_.apply_translation([-cc[0], -cc[1], 0])
 parts = [('backing_black', black, 1), ('body', body, 3)]       # slot order matters for the slicer: black 1, silver 2, body colour 3
@@ -109,37 +120,40 @@ if rim is not None: rim.apply_translation([-cc[0], -cc[1], 0]); parts.append(('s
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
 ps = json.loads(build_project_settings(tpl, ['#101010', RIM_COLOUR, BODY_COLOUR, '#101010'], (200.0, 120, 14))); ps['detect_thin_wall'] = '1'
 write_bambu_3mf(os.path.join(OUT, 'keychain_body.3mf'), parts, center=(140.0, 160.0), name='keychain_body', project_settings=json.dumps(ps)); body.export(os.path.join(OUT, 'keychain_body.stl')); black.export(os.path.join(OUT, 'keychain_backing.stl'))
-# plate insert
-G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
-label, glyphs, gh, x0, yb = pf.original_glyphs(G[TEXT], ORIGINAL)
-ins_w = window.buffer(-C, join_style=2)
-digits, xe = pf.number_polygon(glyphs, gh, a.number, x0, yb)
-frame_r = max((q.bounds[2] for q in label if q.bounds[2] - q.bounds[0] > 10), default=None)            # the plate's own frame: the digits must stay inside it
-if frame_r is not None and xe > frame_r - 0.9:
-    digits = affinity.scale(digits, (frame_r - 0.9 - x0) / (xe - x0), 1.0, origin=(x0, 0))
-art = unary_union(label + [digits]).buffer(0)                    # frame + Arabic/English label + digits, in the original 1:1 layout
-ab = art.bounds; sc_ = min((PW - 1.6) / (ab[2] - ab[0]), (PH - 1.0) / (ab[3] - ab[1]), 1.0)
-art = affinity.scale(art, sc_, sc_, origin=((ab[0] + ab[2]) / 2, (ab[1] + ab[3]) / 2)); ab = art.bounds
-digits = affinity.translate(art, pcx - (ab[0] + ab[2]) / 2, pcy - (ab[1] + ab[3]) / 2)
-digits = digits.buffer(0.0)
-# the insert is printed FACE DOWN on the bed: the black text is the first 0.4 mm (flush, glossy, crisp like a decal), white above; the back flange is chamfered
-INK_T, TH = 0.4, T - 0.5
-art_b = digits.buffer(0.05)                                       # a little bolder, like the real plate
-cxm = (window.bounds[0] + window.bounds[2]) / 2
-ink_poly = affinity.scale(art_b, -1, 1, origin=(cxm, 0)).intersection(ins_w.buffer(-0.2))          # mirrored: it reads correctly from the bed side
-white_parts = [ext(ins_w.difference(ink_poly), 0, INK_T), ext(ins_w, INK_T, TH)]
-zs_ = [i * 1.5 / 7 for i in range(8)]
-for i in range(7): white_parts.append(ext(window.buffer(FL * (1 - (zs_[i] + zs_[i + 1]) / 3.0), join_style=2), TH - 1.5 + 0 if False else 3.0 - zs_[i + 1], 3.0 - zs_[i]))   # flange: wide at the back (top while printing), narrow at the front
-white_m = trimesh.boolean.union(white_parts, engine='manifold'); ink = ext(ink_poly, 0, INK_T); c2 = white_m.bounds.mean(axis=0)
-for m in (white_m, ink): m.apply_translation([-c2[0], -c2[1], 0])
-p2 = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); p2['detect_thin_wall'] = '1'
-write_bambu_3mf(os.path.join(OUT, 'plate_insert.3mf'), [('insert_white', white_m, 1), ('text_black', ink, 2)], center=(140.0, 160.0), name='plate_insert_face_down', project_settings=json.dumps(p2))
-white_m.export(os.path.join(OUT, 'insert_white.stl')); ink.export(os.path.join(OUT, 'insert_digits.stl'))
+if not GLUE:
+    # plate insert
+    G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
+    label, glyphs, gh, x0, yb = pf.original_glyphs(G[TEXT], ORIGINAL)
+    ins_w = window.buffer(-C, join_style=2)
+    digits, xe = pf.number_polygon(glyphs, gh, a.number, x0, yb)
+    frame_r = max((q.bounds[2] for q in label if q.bounds[2] - q.bounds[0] > 10), default=None)            # the plate's own frame: the digits must stay inside it
+    if frame_r is not None and xe > frame_r - 0.9:
+        digits = affinity.scale(digits, (frame_r - 0.9 - x0) / (xe - x0), 1.0, origin=(x0, 0))
+    art = unary_union(label + [digits]).buffer(0)                    # frame + Arabic/English label + digits, in the original 1:1 layout
+    ab = art.bounds; sc_ = min((PW - 1.6) / (ab[2] - ab[0]), (PH - 1.0) / (ab[3] - ab[1]), 1.0)
+    art = affinity.scale(art, sc_, sc_, origin=((ab[0] + ab[2]) / 2, (ab[1] + ab[3]) / 2)); ab = art.bounds
+    digits = affinity.translate(art, pcx - (ab[0] + ab[2]) / 2, pcy - (ab[1] + ab[3]) / 2)
+    digits = digits.buffer(0.0)
+    # the insert is printed FACE DOWN on the bed: the black text is the first 0.4 mm (flush, glossy, crisp like a decal), white above; the back flange is chamfered
+    INK_T, TH = 0.4, T - 0.5
+    art_b = digits.buffer(0.05)                                       # a little bolder, like the real plate
+    cxm = (window.bounds[0] + window.bounds[2]) / 2
+    ink_poly = affinity.scale(art_b, -1, 1, origin=(cxm, 0)).intersection(ins_w.buffer(-0.2))          # mirrored: it reads correctly from the bed side
+    white_parts = [ext(ins_w.difference(ink_poly), 0, INK_T), ext(ins_w, INK_T, TH)]
+    zs_ = [i * 1.5 / 7 for i in range(8)]
+    for i in range(7): white_parts.append(ext(window.buffer(FL * (1 - (zs_[i] + zs_[i + 1]) / 3.0), join_style=2), TH - 1.5 + 0 if False else 3.0 - zs_[i + 1], 3.0 - zs_[i]))   # flange: wide at the back (top while printing), narrow at the front
+    white_m = trimesh.boolean.union(white_parts, engine='manifold'); ink = ext(ink_poly, 0, INK_T); c2 = white_m.bounds.mean(axis=0)
+    for m in (white_m, ink): m.apply_translation([-c2[0], -c2[1], 0])
+    p2 = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); p2['detect_thin_wall'] = '1'
+    write_bambu_3mf(os.path.join(OUT, 'plate_insert.3mf'), [('insert_white', white_m, 1), ('text_black', ink, 2)], center=(140.0, 160.0), name='plate_insert_face_down', project_settings=json.dumps(p2))
+    white_m.export(os.path.join(OUT, 'insert_white.stl')); ink.export(os.path.join(OUT, 'insert_digits.stl'))
+digits = None if GLUE else digits
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(11, 5.6)); ax.set_facecolor('#222')
 for q in (body2d.geoms if hasattr(body2d, 'geoms') else [body2d]): ax.fill(*q.exterior.xy, color=BODY_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
-for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color=RIM_COLOUR); [ax.fill(*i.xy, color='#222') for i in q.interiors]
+for q in (recess.geoms if hasattr(recess, 'geoms') else [recess]): ax.fill(*q.exterior.xy, color=RIM_COLOUR); [ax.fill(*i.xy, color=BODY_COLOUR) for i in q.interiors]
 for q in (window.geoms if hasattr(window, 'geoms') else [window]): ax.fill(*q.exterior.xy, color='#fff')
-for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111'); [ax.fill(*i.xy, color='#fff') for i in q.interiors]
+if digits is not None:
+    for q in (digits.geoms if hasattr(digits, 'geoms') else [digits]): ax.fill(*q.exterior.xy, color='#111'); [ax.fill(*i.xy, color='#fff') for i in q.interiors]
 ax.set_aspect('equal'); ax.axis('off'); plt.savefig(os.path.join(OUT, 'preview.png'), dpi=90, facecolor='#222')
 print('body', body.extents.round(1), 'plate window %.1f x %.1f' % (PW, PH), 'holes', len(holes.geoms) if hasattr(holes, 'geoms') else 1, 'recess parts', len(recess.geoms) if hasattr(recess, 'geoms') else 1)
