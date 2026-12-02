@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — iris medallion: owner's MakerLab relief -> openwork (file not committed)
+- Owner's Relief Sculpture Maker 3MF: closed mesh, but a full 200x200 square slab, 10 mm solid base + 6 mm relief, standing upright, background flat (no openings).
+- Rebuilt from its height map: kept only relief > 0.4 mm (one connected piece, background cut out), back 2 mm + relief 6 mm = 8 mm, flat on the bed, ~190x197 mm. print_test: 0 problems (some edges < 0.7 mm at Z 0.1).
+- CLI PLA: 0.20 layer 4h23m 78.7 g; 0.16 layer 5h12m 80.5 g (CLI under-estimates vs GUI). Left: owner test print, wood-look PLA choice, wall hanger on the back.
+
 ## 2026-12-02 (cloud) — print test: owner's mountain-cabin relief 3MF (file not committed)
 - Round 180 mm disc, base 2.2 mm + relief to 3.35 mm. Mesh: relief is an open sheet laid on the base (948 open edges at the outer rim), not a closed solid.
 - print_test flagged islands/overhangs at Z 2.6-3.0, but the relief has no downward faces (pure height field) -> artifacts of the open mesh. Bambu CLI sliced it with no warnings: 2h15m, 67.8 g (default PLA). The 3MF itself fails to slice because the part sits at x/y 0,0 (off the plate); STL copy works.
