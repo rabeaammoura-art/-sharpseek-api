@@ -87,7 +87,9 @@ def ext(g, z0, z1):
         if m.is_volume: ms.append(m)
     m = trimesh.boolean.union(ms, engine='manifold') if len(ms) > 1 else ms[0]; m.apply_translation([0, 0, z0]); return m
 pocket = window.buffer(FL + C, join_style=2)
-low = ext(body2d.difference(pocket), 0, 1.5)
+NS = 7                                                              # the pocket for the insert's flange is a cone (narrow at the front, wide at the back): no overhang for either part
+zs = [i * 1.5 / NS for i in range(NS + 1)]
+low = trimesh.boolean.union([ext(body2d.difference(window.buffer(FL * (1 - (zs[i] + zs[i + 1]) / 3.0) + C, join_style=2)), zs[i], zs[i + 1]) for i in range(NS)], engine='manifold')
 if RAISE:
     mid = ext(body2d, 1.5, T); top = ext(recess.intersection(body2d), T - 0.2, T + REC)
 else:
@@ -105,7 +107,6 @@ write_bambu_3mf(os.path.join(OUT, 'keychain_body.3mf'), parts, center=(140.0, 16
 G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
 label, glyphs, gh, x0, yb = pf.original_glyphs(G[TEXT], ORIGINAL)
 ins_w = window.buffer(-C, join_style=2)
-white_m = trimesh.boolean.union([ext(ins_w, 0, T - 0.5), ext(window.buffer(FL, join_style=2), 0, 1.5)], engine='manifold')
 digits, xe = pf.number_polygon(glyphs, gh, a.number, x0, yb)
 frame_r = max((q.bounds[2] for q in label if q.bounds[2] - q.bounds[0] > 10), default=None)            # the plate's own frame: the digits must stay inside it
 if frame_r is not None and xe > frame_r - 0.9:
@@ -115,10 +116,18 @@ ab = art.bounds; sc_ = min((PW - 1.6) / (ab[2] - ab[0]), (PH - 1.0) / (ab[3] - a
 art = affinity.scale(art, sc_, sc_, origin=((ab[0] + ab[2]) / 2, (ab[1] + ab[3]) / 2)); ab = art.bounds
 digits = affinity.translate(art, pcx - (ab[0] + ab[2]) / 2, pcy - (ab[1] + ab[3]) / 2)
 digits = digits.buffer(0.0)
-ink = ext(digits, T - 0.7, T - 0.1); c2 = white_m.bounds.mean(axis=0)
+# the insert is printed FACE DOWN on the bed: the black text is the first 0.4 mm (flush, glossy, crisp like a decal), white above; the back flange is chamfered
+INK_T, TH = 0.4, T - 0.5
+art_b = digits.buffer(0.05)                                       # a little bolder, like the real plate
+cxm = (window.bounds[0] + window.bounds[2]) / 2
+ink_poly = affinity.scale(art_b, -1, 1, origin=(cxm, 0)).intersection(ins_w.buffer(-0.2))          # mirrored: it reads correctly from the bed side
+white_parts = [ext(ins_w.difference(ink_poly), 0, INK_T), ext(ins_w, INK_T, TH)]
+zs_ = [i * 1.5 / 7 for i in range(8)]
+for i in range(7): white_parts.append(ext(window.buffer(FL * (1 - (zs_[i] + zs_[i + 1]) / 3.0), join_style=2), TH - 1.5 + 0 if False else 3.0 - zs_[i + 1], 3.0 - zs_[i]))   # flange: wide at the back (top while printing), narrow at the front
+white_m = trimesh.boolean.union(white_parts, engine='manifold'); ink = ext(ink_poly, 0, INK_T); c2 = white_m.bounds.mean(axis=0)
 for m in (white_m, ink): m.apply_translation([-c2[0], -c2[1], 0])
 p2 = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); p2['detect_thin_wall'] = '1'
-write_bambu_3mf(os.path.join(OUT, 'plate_insert.3mf'), [('insert_white', white_m, 1), ('digits_black', ink, 2)], center=(140.0, 160.0), name='plate_insert', project_settings=json.dumps(p2))
+write_bambu_3mf(os.path.join(OUT, 'plate_insert.3mf'), [('insert_white', white_m, 1), ('text_black', ink, 2)], center=(140.0, 160.0), name='plate_insert_face_down', project_settings=json.dumps(p2))
 white_m.export(os.path.join(OUT, 'insert_white.stl')); ink.export(os.path.join(OUT, 'insert_digits.stl'))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(11, 5.6)); ax.set_facecolor('#222')
