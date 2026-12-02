@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Keychain redone from scratch the way the Pixely video makes it
+- Frames of the reference video show: ONE slab in the customer's car colour (about 3.5 mm), details CUT OUT (headlights, grille slots, air intakes), hanging ear, white plate with black digits. No raised multi-colour details.
+- `keychain/make_w115_pixely.py`: body = silhouette with cut-outs + a plate window (1 colour, PLA, no colour change, CLI 13 min 6 g); plate = separate white insert with black digits (0.4 mm), flange 0.7 mm drops in from the back (3 min). print_test clean on both. `BODY_COLOUR`/`PLATE_NUMBER`/`ORIGINAL_NUMBER` env, never stored.
+- Next for a new customer car: need its silhouette + where the details are (AI 2-tone front image from Gemini, black body / white details, then convert); the W115 uses the owner's 3MF as a guide.
+- Left: owner prints and judges.
+
 ## 2026-12-02 (cloud) — W115 keychain: first print failed, new simple 2-colour design
 - Owner's print of `make_w115.py` (3 colours, PETG, details < 1 mm) failed: strings everywhere, blobby white lights, unreadable plate. I had said "ready to print" from geometry checks only: not a real test. Lesson: tiny multi-colour details + PETG do not work; judge by a print, not by print_test.
 - New: `keychain/make_w115_simple.py` (reference = Pixely keychain video idea): black base 2 mm, big white raised details (headlights, grille bars, bumper, plate) 1.2 mm, black digits (original digit style, 4.4 mm) 0.4 mm on the plate, PLA. Only 2 colour changes. print_test clean, CLI ~26 min, 10 g. Small bump of the old side ear still visible at the left edge.
