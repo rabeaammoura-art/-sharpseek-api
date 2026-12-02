@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — print test: owner's mountain-cabin relief 3MF (file not committed)
+- Round 180 mm disc, base 2.2 mm + relief to 3.35 mm. Mesh: relief is an open sheet laid on the base (948 open edges at the outer rim), not a closed solid.
+- print_test flagged islands/overhangs at Z 2.6-3.0, but the relief has no downward faces (pure height field) -> artifacts of the open mesh. Bambu CLI sliced it with no warnings: 2h15m, 67.8 g (default PLA). The 3MF itself fails to slice because the part sits at x/y 0,0 (off the plate); STL copy works.
+- Left: owner to confirm filament/colours; optional clean rebuild as a closed solid if the rim prints badly. Price sheet missing in cloud.
+
 ## 2026-11-29 (cloud) — seasonal crescent lamp: first full print set (files kept private)
 - Built from the owner's Fusion crescent outline + his two traced words: hollow crescent (1.6 mm wall, bottom LED opening, 3 slot pockets), two swappable 5 mm word plates with matching tabs, battery base (tray + lid with lip, M3 screws/nuts). Files sent to the owner only, nothing committed.
 - print_test: words/lid/tray OK; crescent needs build-plate supports at the bottom curve. CLI PLA: crescent 2h54m 96 g, Eid 49m 23 g, Ramadan 37m 16 g, tray 1h09m 49 g, lid 35m 27 g. Price sheet missing in cloud.
