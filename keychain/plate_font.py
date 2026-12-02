@@ -8,37 +8,43 @@ from shapely import affinity
 CELL, GAP, STROKE = 2.1, 0.53, 0.53
 
 def original_glyphs(text_mesh, original):
-    """-> (label polygons left of the digits, {char: polygon moved to origin}, height)"""
+    """-> (label/frame polygons kept as they are, {char: polygon moved to origin}, height, x of the first digit, baseline y)"""
     z = (text_mesh.bounds[0][2] + text_mesh.bounds[1][2]) / 2
     s = text_mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
     p, _ = s.to_2D(to_2D=np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -z], [0, 0, 0, 1]]))
-    polys = sorted(p.polygons_full, key=lambda q: q.bounds[0])
-    digits = [q for q in polys if q.bounds[3] - q.bounds[1] > 3.0 or (q.bounds[2] - q.bounds[0] > 0.6 and q.bounds[0] > 43 and q.bounds[0] < 44)]
-    digits = sorted(digits, key=lambda q: q.bounds[0])
-    assert len(digits) == len(original), (len(digits), [q.bounds for q in digits])
-    x0 = digits[0].bounds[0]
-    label = [q for q in polys if q.bounds[2] < x0 - 0.3]
-    glyphs, base = {}, min(q.bounds[1] for q in digits if q.bounds[3] - q.bounds[1] > 3.0)
+    allp = sorted(p.polygons_full, key=lambda q: q.bounds[0])
+    totw = max(q.bounds[2] for q in allp) - min(q.bounds[0] for q in allp)
+    frames = [q for q in allp if q.bounds[2] - q.bounds[0] > 0.6 * totw]               # a frame around the text is kept as it is
+    polys = [q for q in allp if q not in frames]
+    maxh = max(q.bounds[3] - q.bounds[1] for q in polys)
+    x0 = min(q.bounds[0] for q in polys if q.bounds[3] - q.bounds[1] > 0.7 * maxh)          # first full-height glyph = first digit
+    digits = [q for q in polys if q.bounds[0] >= x0 - 1e-6 and q.area > 0.05]
+    label = frames + [q for q in polys if q.bounds[2] < x0 - 0.3]
+    assert len(digits) == len(original), (len(digits), len(original))
+    base = min(q.bounds[1] for q in digits if q.bounds[3] - q.bounds[1] > 0.7 * maxh)
+    glyphs = {}
     for ch, q in zip(original, digits):
-        b = q.bounds; glyphs.setdefault(ch, affinity.translate(q, -b[0], -(base if ch != '-' else b[1])))
-        if ch == '-': glyphs[ch] = affinity.translate(q, -b[0], -base)      # keep its height above the baseline
+        b = q.bounds; glyphs.setdefault(ch, affinity.translate(q, -b[0], -base))        # keeps the height above the baseline ('-' stays in the middle)
     h = max(g.bounds[3] for k, g in glyphs.items() if k != '-')
-    # ---- synthesised digits (same cell, stroke, height) ----
-    W, H, k = CELL, h, STROKE
-    eight = glyphs['8']; ex = eight.exterior
-    holes = [Polygon(i) for i in eight.interiors]
-    # 0: the outline of the 8 with one tall hole
-    glyphs['0'] = Polygon(ex, [unary_union(holes).convex_hull.exterior.coords])
-    # 6: the 8 without the right wall of its upper loop; 9 = the 6 turned by 180 degrees
-    up = holes[0] if holes[0].centroid.y > holes[1].centroid.y else holes[1]
-    six = Polygon(ex, [h_.exterior.coords for h_ in holes]).difference(box(up.bounds[2], up.bounds[1], W + 5, H + 1)).difference(box(W * 0.78, up.bounds[3] - 0.01, W + 5, H + 1)).buffer(0)   # open upper right, shorter top bar
-    glyphs['6'] = six
-    glyphs['9'] = affinity.rotate(six, 180, origin=((six.bounds[0] + six.bounds[2]) / 2, H / 2))
-    four = unary_union([LineString([(W * 0.7, 0), (W * 0.7, H)]).buffer(k / 2, cap_style=2, join_style=2),
-                        LineString([(W * 0.7, H), (0, H * 0.3)]).buffer(k / 2, cap_style=2, join_style=2),
-                        LineString([(0, H * 0.3), (W, H * 0.3)]).buffer(k / 2, cap_style=2, join_style=2)]).buffer(0)
-    glyphs['4'] = four
-    return label, glyphs, h, x0
+    W = max(g.bounds[2] - g.bounds[0] for k, g in glyphs.items() if k not in '-1'); k = min(g.bounds[2] - g.bounds[0] for kk, g in glyphs.items() for k in [0] if kk == '1') if '1' in glyphs else STROKE
+    # ---- digits the original does not contain: built in the same style ----
+    if '8' in glyphs and ('0' not in glyphs or '6' not in glyphs or '9' not in glyphs):
+        eight = glyphs['8']; ex = eight.exterior; holes = [Polygon(i) for i in eight.interiors]
+        up = holes[0] if holes[0].centroid.y > holes[1].centroid.y else holes[1]
+        if '0' not in glyphs: glyphs['0'] = Polygon(ex, [unary_union(holes).convex_hull.exterior.coords])
+        six = Polygon(ex, [h_.exterior.coords for h_ in holes]).difference(box(up.bounds[2], up.bounds[1], W + 5, h + 1)).difference(box(W * 0.78, up.bounds[3] - 0.01, W + 5, h + 1)).buffer(0)
+        if '6' not in glyphs: glyphs['6'] = six
+        if '9' not in glyphs: glyphs['9'] = affinity.rotate(six, 180, origin=((six.bounds[0] + six.bounds[2]) / 2, h / 2))
+    if '4' not in glyphs:
+        ln = lambda a, b_: LineString([a, b_]).buffer(k / 2, cap_style=2, join_style=2)
+        glyphs['4'] = unary_union([ln((W * 0.7, 0), (W * 0.7, h)), ln((W * 0.7, h), (0, h * 0.3)), ln((0, h * 0.3), (W, h * 0.3))]).buffer(0)
+    if '5' not in glyphs:
+        five = unary_union([box(0, h - k, W, h), box(0, h * 0.5, k, h), box(0, h * 0.5 - k / 2, W, h * 0.5 + k / 2), box(W - k, 0, W, h * 0.5), box(0, 0, W, k)]).buffer(0)
+        glyphs['5'] = five
+    if '2' not in glyphs and '5' in glyphs:
+        f = glyphs['5']; glyphs['2'] = affinity.scale(f, -1, 1, origin=((f.bounds[0] + f.bounds[2]) / 2, 0))
+        # a real 2 has its bar at the bottom and the stem on the upper right / lower left: mirrored 5 already is that
+    return label, glyphs, h, x0, base
 
 def number_polygon(glyphs, h, number, x0, y0):
     """lay the digits out like the original: cell 2.1 mm per digit (glyph centred in it), 0.53 mm gap, '-' narrow"""

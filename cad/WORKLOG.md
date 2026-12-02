@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — W115 keychain (owner's 3MF) + original-style plate digits
+- `keychain/make_w115.py` (+ `keychain/plate_font.py`, shared with `make_vw_id4.py`): repairs the open meshes part by part (volumes kept), key-ring ear on top, white/black pedestals under the chrome and the plate (they floated 0.4-0.6 mm over the base), plate number in the owner's digit style (traced from the original glyphs, missing digits built to match; Arabic/JORDAN label and frame kept). The real numbers are passed by env/argv, never stored; outputs in git-ignored `keychain/out*/`.
+- W115: 84.5x46.4x4.2 mm, print_test 0 problems, CLI PETG 3 colours + tower ~58 min, 13.1 g. Slicer still prints a "floating regions" warning (small details, not located).
+- Left: owner prints and checks the plate digits (0, 4, 5, 6, 2, 9 may be synthesized), size vs the ~60 mm estimate.
+
 ## 2026-12-02 (cloud) — VW ID.4 keychain (owner's 3MF) made print-ready
 - Input: owner's `vw_id4_exact_keychain.3mf` (8 parts, 84x41x4.2 mm; NOT stored in the repo). `keychain/make_vw_id4.py FILE [NUMBER]` rebuilds it (output in git-ignored `keychain/out/`): trim mesh rebuilt from its footprint (it was open), white pedestal under the lights (0.6 mm of air under them), key-ring ear on top (hole 4.6 mm, 3 mm thick; the old 3.6x4.2 hole at the side filled), plate number = generated text (NotoSans-Bold 3.7 mm high, stroke ~0.75 mm, one black layer 0.2 mm above the white insert) from argv/env.
 - print_test 0 problems; CLI estimate PETG, 3 colours + tower: ~47 min, 12.6 g (black 6.5, white 1.7, body 4.4). The slicer still prints a "floating regions" warning (not located; check the layer preview in the GUI). VW logo is raised in the owner's file (trademark: decide if we sell).

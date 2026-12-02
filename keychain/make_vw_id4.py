@@ -57,9 +57,9 @@ P['Base_Black'] = trimesh.boolean.union([ext(base2d, 0, 2.0), ext(ear_zone, 0, 3
 sys.path.insert(0, HERE); import plate_font as pf
 ORIGINAL = os.environ.get('ORIGINAL_NUMBER')            # the number written in the input file's plate (kept out of the repo)
 if not ORIGINAL: sys.exit('set ORIGINAL_NUMBER to the number on the plate of the input 3MF (it is only used to cut its digits into a font)')
-label, glyphs, gh, x0 = pf.original_glyphs(P['Plate_Text_Original'], ORIGINAL)
+label, glyphs, gh, x0, ybase = pf.original_glyphs(P['Plate_Text_Original'], ORIGINAL)
 tb = P['Plate_Text_Original'].bounds; ybase = min(q.bounds[1] for q in label + []) if False else tb[0][1]
-digits, xe = pf.number_polygon(glyphs, gh, NUMBER, x0, tb[0][1] + 0.0)
+digits, xe = pf.number_polygon(glyphs, gh, NUMBER, x0, ybase)
 room = tb[1][0] - x0
 if xe - x0 > room + 0.05:                                  # a longer number than the original: squeeze it to the same room
     k = room / (xe - x0); digits = affinity.scale(digits, k, 1.0, origin=(x0, 0))
