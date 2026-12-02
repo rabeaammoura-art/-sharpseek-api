@@ -6,22 +6,29 @@ import numpy as np, trimesh
 from scipy import ndimage as ndi
 from shapely.geometry import Point, box, MultiPolygon, Polygon
 from shapely.ops import unary_union
+from shapely import affinity
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from trace_layers import polys_from_mask
 from threemf import build_project_settings, write_bambu_3mf
 ap = argparse.ArgumentParser(); ap.add_argument("layers"); ap.add_argument("out"); ap.add_argument("--width", type=float, default=60.0)
 a = ap.parse_args(); out = Path(a.out); (out / "stl").mkdir(parents=True, exist_ok=True)
-cls = np.load(a.layers); H, W = cls.shape
+cls0 = np.load(a.layers)
 BG, GR, SI, WH, BK = range(5)
-yy, xx = np.mgrid[0:H, 0:W]
+F = 3                                                # smooth edges: blur the class probabilities at 3x resolution, then argmax
+stack = np.stack([ndi.gaussian_filter(ndi.zoom((cls0 == k).astype(float), F, order=1), 3.2) for k in range(5)])
+cls = stack.argmax(0); H, W = cls.shape
+np.save(out / "cls3.npy", cls)
+yy, xx = np.mgrid[0:H, 0:W]; yy = (yy + 0.5) / F - 0.5; xx = (xx + 0.5) / F - 0.5   # back to picture-pixel coordinates
 keep = xx >= 214                                     # drop the old traced ring, own ring below
 S = ndi.binary_fill_holes((cls != BG) & keep)
+S = S.astype(bool)
 sc = a.width / 995.0                                 # mm per picture pixel (car body 195..1190 px)
 BASE, T_GR, T_SI, T_WH = 3.0, 3.6, 4.4, 4.6
 ring = Point(165, 380).buffer(60).difference(Point(165, 380).buffer(33))   # hole ~4 mm: a real key ring fits
 def polys(mask):
-    g = polys_from_mask(mask, 6)
-    return g.simplify(0.5).buffer(0).difference(ring)
+    g = polys_from_mask(mask, 6 * F * F)
+    g = affinity.scale(g, 1 / F, 1 / F, origin=(0, 0))
+    return g.simplify(0.12).buffer(0).difference(ring)
 def biggest(g):
     return max(g.geoms, key=lambda q: q.area) if hasattr(g, "geoms") else g
 def ext(g, z0, z1):
@@ -44,7 +51,7 @@ def finish(ms):
     m = trimesh.boolean.union(ms, engine="manifold") if len(ms) > 1 else ms[0]
     m.merge_vertices(); return m
 gr = {n: [] for n in ("green", "black", "silver", "white")}
-gr["green"] += ext(biggest(polys(S).buffer(2).buffer(-2).buffer(-2.5).buffer(2.5)), 0, BASE) + ext(polys((cls == GR) & keep), BASE, T_GR)
+gr["green"] += ext(biggest(polys(S).buffer(2).buffer(-2).buffer(-2.5).buffer(2.5)), 0, BASE) + ext(polys((cls == GR) & keep).buffer(-0.4), BASE, T_GR)
 gr["silver"] += ext(polys((cls == SI) & keep), BASE, T_SI)
 gr["white"] += ext(polys((cls == WH) & keep), BASE, T_WH)
 bk = (cls == BK) & keep

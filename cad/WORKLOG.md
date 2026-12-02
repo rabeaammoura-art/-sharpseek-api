@@ -5,6 +5,9 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-02 (cloud) — Mercedes keychain v3: smooth edges
+- Owner: edges still jagged. `build3d.py` now blurs the class probabilities at 3x resolution + argmax (smooth sub-pixel outlines, simplify 0.12 px); green top shrunk 0.4 px to avoid a pinch edge. print_test 0 problems, CLI 0h58m 12.6 g. Left: owner check, test print.
+
 ## 2026-12-02 (cloud) — Mercedes keychain v2: owner circled fringe lines
 - Owner circled thin silver/white fringe lines (hood top + corners, beside lamps, beside grille, above bumper). `cad/mercedes/clean_edges.py` opens SI/WH only in those boxes + white specks on bumper -> silver. Rebuilt: print_test 0 problems, CLI PLA 4 slots + tower 1h01m 12.6 g. Left: owner check + test print.
 
