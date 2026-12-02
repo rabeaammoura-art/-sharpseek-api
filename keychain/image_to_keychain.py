@@ -85,6 +85,16 @@ recess_raw = recess
 parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars get a strong smoothing, but NOT in the star area: its black outline around the stem base must stay open
 recess_s = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
 recess = unary_union([recess_s.difference(zone_poly), recess_raw.intersection(zone_poly)])
+# the star ring is rebuilt as a perfect circle (the picture's ring is slightly uneven)
+emb = [q for q in hl(recess) if q.intersects(zone_poly) and q.bounds[0] > zone_poly.bounds[0] - 5 and q.bounds[2] < zone_poly.bounds[2] + 5 and q.area < 120 and q.bounds[1] > zone_poly.bounds[1] - 6]
+if emb:
+    em = max(emb, key=lambda q: q.area); eb = em.bounds
+    Rr = (eb[2] - eb[0]) / 2; ccx = (eb[0] + eb[2]) / 2; ccy = eb[3] - Rr; tt = 1.0
+    circ = Point(ccx, ccy)
+    ring_new = circ.buffer(Rr, 96).difference(circ.buffer(Rr - tt, 96))
+    inner_part = em.intersection(circ.buffer(Rr - tt + 0.25, 96)); outer_part = em.difference(circ.buffer(Rr + 0.35, 96))
+    em_new = unary_union([ring_new, inner_part, outer_part]).buffer(0)
+    recess = unary_union([q for q in hl(recess) if q is not em] + [em_new])
 recess = unary_union([q for q in hl(recess) if not q.is_empty and q.area > 0.6])
 outline = sil2
 # the black bands of the bumper (between the two silver bars): printed with the BLACK filament like in the reference picture
@@ -95,6 +105,10 @@ for q in hl(grey_all):
         reg = box(bb[0], bb[3], bb[2], bb[3] + 7.0).difference(grey_all.buffer(0.1)).difference(hole_all.buffer(0.1)).intersection(sil.buffer(-0.5))
         reg = unary_union([p for p in hl(reg) if p.area > 5 and p.bounds[1] < bb[3] + 0.6])
         bands.append(reg.buffer(-0.15).buffer(0.15))
+        left_side = (bb[0] + bb[2]) / 2 < cx
+        cap_box = box(sb[0], bb[1] - 0.5, bb[0] + 1.8, bb[3] + 6.5) if left_side else box(bb[2] - 1.8, bb[1] - 0.5, sb[2], bb[3] + 6.5)       # the black end cap of the bumper (reference: the bumper ends are black)
+        cap = cap_box.difference(grey_all.buffer(0.1)).difference(hole_all.buffer(0.1)).intersection(sil)
+        bands.append(unary_union([p for p in hl(cap) if p.area > 3]).buffer(-0.1).buffer(0.1))
 bands = unary_union(bands).difference(window.buffer(1.0)) if bands else Polygon()
 print('black bumper bands: %.0f mm2' % bands.area)
 body2d = outline.difference(holes) if GLUE else outline.difference(holes).difference(window)
