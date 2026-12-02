@@ -86,7 +86,7 @@ ring_poly = unary_union([box(sb_[0] * W * mm, (H - 0.30 * H) * mm, sb_[2] * W * 
                           box(W * mm / 2 - 1.4, (H - 0.33 * H) * mm, W * mm / 2 + 1.4, (H - 0.28 * H) * mm)])        # ring + arms + the stem are widened; the base and its black outline are not
 thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)).intersection(ring_poly)                    # only there the thin ring is widened
 stem_box = box(W * mm / 2 - 1.4, (H - 0.33 * H) * mm, W * mm / 2 + 1.4, (H - 0.28 * H) * mm)
-grey_w = unary_union([grey_all, thin.difference(stem_box).buffer(0.3), thin.intersection(stem_box).buffer(0.13)] + [q.buffer(0.3) for q in hl(grey_all) if q.buffer(-0.5).is_empty and not q.intersects(zone_poly)])
+grey_w = unary_union([grey_all, thin.difference(stem_box).buffer(0.06), thin.intersection(stem_box).buffer(0.06)] + [q.buffer(0.3) for q in hl(grey_all) if q.buffer(-0.5).is_empty and not q.intersects(zone_poly)])
 pre = grey_w.difference(unary_union([hole_all.buffer(0.05), window.buffer(1.0)]))
 recess = pre.buffer(-0.1)
 recess = unary_union([recess.difference(zone_poly), pre.intersection(zone_poly)])       # no shrinking in the star area
@@ -95,14 +95,15 @@ parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars g
 recess_s = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
 recess = unary_union([recess_s.difference(zone_poly), recess_raw.intersection(zone_poly)])
 # the star ring is rebuilt as a perfect circle (the picture's ring is slightly uneven)
+base_poly = None
 emb = [q for q in hl(recess) if q.intersects(zone_poly) and q.bounds[0] > zone_poly.bounds[0] - 5 and q.bounds[2] < zone_poly.bounds[2] + 5 and q.area < 120 and q.bounds[1] > zone_poly.bounds[1] - 6]
 if emb:
     em = max(emb, key=lambda q: q.area); eb = em.bounds
-    Rr = (eb[2] - eb[0]) / 2; ccx = (eb[0] + eb[2]) / 2; ccy = eb[3] - Rr; tt = 1.0
+    Rr = (eb[2] - eb[0]) / 2; ccx = (eb[0] + eb[2]) / 2; ccy = eb[3] - Rr; tt = 0.6
     circ = Point(ccx, ccy)
     ring_new = circ.buffer(Rr, 96).difference(circ.buffer(Rr - tt, 96))
-    inner_part = em.intersection(circ.buffer(Rr - tt + 0.25, 96)); outer_part = em.difference(circ.buffer(Rr + 0.35, 96))
-    em_new = unary_union([ring_new, inner_part, outer_part]).buffer(0)
+    inner_part = em.intersection(circ.buffer(Rr - tt + 0.25, 96)); outer_part = em.difference(circ.buffer(Rr, 96))
+    em_new = unary_union([ring_new, inner_part, outer_part.buffer(0.08)]).buffer(0); base_poly = outer_part
     recess = unary_union([q for q in hl(recess) if q is not em] + [em_new])
 recess = unary_union([q for q in hl(recess) if not q.is_empty and q.area > 0.6])
 outline = sil2
@@ -124,6 +125,10 @@ if COLOUR:                                                           # 4-colour 
     bk = cv2.medianBlur(bk.astype(np.uint8) * 255, 7) > 127
     bands = polys(bk, 0.3).intersection(sil)
     bands = unary_union([q for q in hl(bands) if not q.is_empty and q.area > 0.3])
+    if base_poly is not None and not base_poly.is_empty:                       # the groove around the stem base (inside the silver frame) is BLACK, not car colour
+        bpb = base_poly.bounds; ell = base_poly.intersection(box(bpb[0], bpb[1], bpb[2], bpb[1] + 0.55 * (bpb[3] - bpb[1])))          # the oval base (without the stem)
+        outl = ell.buffer(0.85).difference(base_poly).intersection(grey_all.buffer(1.0).buffer(-1.0)).intersection(box(-1e3, -1e3, 1e3, ell.centroid.y + 0.25)).difference(grey_all.buffer(0.03))
+        bands = unary_union([bands, outl.buffer(-0.05).buffer(0.05)])
 print('black bumper bands: %.0f mm2' % bands.area)
 body2d = outline.difference(holes) if GLUE else outline.difference(holes).difference(window)
 def ext(g, z0, z1):
