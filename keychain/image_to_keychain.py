@@ -23,6 +23,11 @@ img = cv2.imread(a.picture, cv2.IMREAD_GRAYSCALE); H, W = img.shape; mm = a.widt
 white = img > 215; black = img < 80
 k3 = np.ones((3, 3), np.uint8)
 grey = cv2.morphologyEx(((img >= 125) & (img <= 205)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) > 0          # flat grey only: the 2-3 px anti-alias bands between black and white are not grey areas
+# smooth the noisy edges of the grey areas (the picture has jpeg-like ripples) but leave the small star emblem as drawn
+sb_ = [float(v) for v in os.environ.get('STAR_BOX', '0.44,0.10,0.56,0.38').split(',')]
+zone = np.zeros_like(grey); zone[int(sb_[1] * H):int(sb_[3] * H), int(sb_[0] * W):int(sb_[2] * W)] = True
+grey_s = cv2.medianBlur(grey.astype(np.uint8) * 255, 13) > 127
+grey = np.where(zone, grey, grey_s)
 ff = (white.astype(np.uint8) * 255).copy(); mask = np.zeros((H + 2, W + 2), np.uint8); cv2.floodFill(ff, mask, (0, 0), 128)
 bg = ff == 128                                                      # white connected to the corner = background
 body_px = ~bg; holes_px = white & body_px
@@ -65,7 +70,9 @@ for q in hl(hole_all):
 slots = unary_union([q.buffer(-BAR, join_style=1) for q in slots]); slots = unary_union([q for q in hl(slots) if not q.is_empty and q.area > 3.0])
 holes = unary_union(keep + hl(slots))
 # grey areas: thin ones (the star ring, thin rims) are widened a little so they print as a visible groove
-thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)); grey_w = unary_union([grey_all, thin.buffer(0.3)])
+zone_poly = box(sb_[0] * W * mm, (H - sb_[3] * H) * mm, sb_[2] * W * mm, (H - sb_[1] * H) * mm)          # the star emblem area
+thin = grey_all.difference(grey_all.buffer(-0.5).buffer(0.5)).intersection(zone_poly)                    # only there the thin ring is widened
+grey_w = unary_union([grey_all, thin.buffer(0.3)] + [q.buffer(0.3) for q in hl(grey_all) if q.buffer(-0.5).is_empty and not q.intersects(zone_poly)])
 recess = grey_w.difference(unary_union([hole_all.buffer(0.05), window.buffer(1.0)])).buffer(-0.1)
 parts_r = [q for q in hl(recess) if not q.is_empty]            # big rims/bars get a strong smoothing; small ones (the star emblem) stay as drawn
 recess = unary_union([q.buffer(0.45).buffer(-0.45).buffer(-0.15).buffer(0.15) if q.area > 40 else q for q in parts_r])
