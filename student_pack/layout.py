@@ -236,14 +236,14 @@ def normalise(ops, silhouette, holes, tunnel=None):
 
 
 # ------------------------------------------------------------------ pieces
-def _tag(theme, name, kind, width, cap_h):
+def _tag(theme, name, kind, width, cap_h, wide=None):
     th = THEMES[theme]
     m = load_motifs(theme)[kind]
     cb = unary_union(list(m["layers"].values())).bounds                  # artwork extents inside the crop
     ms = width / (cb[2] - cb[0])
     rings = th["text_rings"]
     R = sum(w for _, w in rings)
-    nops, letters, R, notes = name_block(theme, name, cap_h, width - 2 * R - 0.5)
+    nops, letters, R, notes = name_block(theme, name, cap_h, max(width, wide or 0) - 2 * R - 0.5)   # wide: a long name widens its own base instead of changing the whole tag
     lb = letters.bounds
     lw = lb[2] - lb[0]
     nops = [(c, affinity.translate(g, (width - lw) / 2 - R, 0), e) for c, g, e in nops]
@@ -308,10 +308,12 @@ def tag(theme, name):
     fit = THEMES[theme].get("tag_fit")
     if not fit:
         return _tag(theme, name, "tag", 70.0, 13.0)
-    # keep every tag close in size: width 70 mm by default; too tall (> hmax) -> narrower, too short (< hmin) -> wider (up to wmax)
+    # every tag of a theme has the SAME artwork size (decided once, from a reference name), whatever the name:
+    # a long name widens its own base (the pill) instead of resizing the tag.  Height kept between hmin and hmax, width up to wmax.
+    ref = fit.get("ref_name", "NAME")
     w = 70.0
     for _ in range(5):
-        p = _tag(theme, name, "tag", w, 13.0)
+        p = _tag(theme, ref, "tag", w, 13.0)
         h = p.size[1]
         if h > fit["hmax"]:
             nw = w * fit["hmax"] / h
@@ -322,7 +324,7 @@ def tag(theme, name):
         if abs(nw - w) < 0.2:
             break
         w = nw
-    return _tag(theme, name, "tag", w, 13.0)
+    return _tag(theme, name, "tag", w, 13.0, wide=fit.get("name_max_w", 92.0))
 
 
 def bottle(theme, name):
