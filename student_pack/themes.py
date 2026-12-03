@@ -585,13 +585,15 @@ THEMES["football"] = dict(
         "tag": dict(box=(120, 4, 530, 207), bg="flood", seal=["bottom"], scale=70 / 396, tab_x_px=330,
                     recolour_dark=[(408, 110, 454, 164, (30, 130, 60))],
                     erase=[(122, 96, 216, 182), (214, 128, 236, 176)],                                  # the old flag
-                    insert=[("art/jordan_flag.png", 122, 102, 226, 170)]),        # the exact flag the owner chose (seven-pointed star, wavy), ringed by flag_rings
+                    insert=[("art/jordan_flag.png", 122, 102, 226, 170)],
+                    paint_poly=[("red", [(154, 141), (153, 145), (151, 149), (147, 151), (143, 152), (139, 151), (135, 149), (133, 145), (132, 141), (133, 137), (135, 133), (139, 131), (143, 130), (147, 131), (151, 133), (153, 137)]), ("white", [(143, 132), (145, 137), (150, 135), (147, 140), (152, 143), (147, 144), (147, 149), (143, 146), (139, 149), (139, 144), (134, 143), (139, 140), (136, 135), (141, 137)])]),        # the exact flag the owner chose (seven-pointed star, wavy), ringed by flag_rings
         "bottle": dict(box=(608, 34, 920, 232), bg="flood", seal=["bottom"], scale=48 / 312, tab_x_px=760),
         "pencil_l": dict(box=(418, 30, 494, 110), bg="flood", scale=0.14),   # the ball replaces the whistle
         "pencil_r": dict(box=(796, 436, 914, 538), bg="flood", scale=0.10),
         "ruler_l": dict(box=(124, 436, 262, 548), bg="flood", scale=0.20),
         "ruler_r": dict(box=(890, 388, 1018, 538), bg="flood", scale=0.20, erase=[(890, 386, 1018, 545)],
-                        insert=[("art/jordan_flag.png", 906, 400, 1000, 462)]),
+                        insert=[("art/jordan_flag.png", 906, 400, 1000, 462)],
+                        paint_poly=[("red", [(932, 437), (931, 441), (929, 444), (926, 446), (922, 447), (918, 446), (915, 444), (913, 441), (912, 437), (913, 433), (915, 430), (918, 428), (922, 427), (926, 428), (929, 430), (931, 433)]), ("white", [(922, 429), (924, 433), (928, 432), (926, 436), (930, 439), (925, 440), (925, 444), (922, 441), (919, 444), (919, 440), (914, 439), (918, 436), (916, 432), (920, 433)])]),
     },
 )
 THEMES["football"]["flag_rings"] = [dict(motif="tag", box=(1.0, 3.0, 17.0, 19.0), gap=0.0, width=1.0, colour="white", max_area=400),

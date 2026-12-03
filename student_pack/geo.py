@@ -84,7 +84,7 @@ def load_motifs(theme):
                         parts.append(p.intersection(zone))
                     elif zone.contains(p.centroid) and p.area < z.get("max_area", 400):
                         parts.append(p)
-            body = unary_union([p for p in parts if not p.is_empty]).buffer(1.2, join_style=1).buffer(-1.2, join_style=1)
+            body = unary_union([p for p in parts if not p.is_empty]).buffer(2.5, join_style=1).buffer(-2.5, join_style=1).buffer(-1.0, join_style=1).buffer(1.0, join_style=1)
             inner = body.buffer(z["gap"], join_style=1)
             ring = body.buffer(z["gap"] + z["width"], join_style=1).difference(inner)
             ring = ring.buffer(-0.25, join_style=1).buffer(0.25, join_style=1)
