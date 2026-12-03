@@ -584,19 +584,17 @@ THEMES["football"] = dict(
     motifs={
         "tag": dict(box=(120, 4, 530, 207), bg="flood", seal=["bottom"], scale=70 / 396, tab_x_px=330,
                     recolour_dark=[(408, 110, 454, 164, (30, 130, 60))],
-                    erase=[(122, 96, 205, 182)],                                  # the old flag
-                    insert=[("art/jordan_flag.png", 122, 102, 226, 170)],
-                    paint_poly=[("white", _star7(140, 144, 8.5, 4.2))]),        # the exact flag the owner chose (seven-pointed star, wavy), ringed by flag_rings
+                    erase=[(122, 96, 216, 182), (214, 128, 236, 176)],                                  # the old flag
+                    insert=[("art/jordan_flag.png", 122, 102, 226, 170)]),        # the exact flag the owner chose (seven-pointed star, wavy), ringed by flag_rings
         "bottle": dict(box=(608, 34, 920, 232), bg="flood", seal=["bottom"], scale=48 / 312, tab_x_px=760),
         "pencil_l": dict(box=(418, 30, 494, 110), bg="flood", scale=0.14),   # the ball replaces the whistle
         "pencil_r": dict(box=(796, 436, 914, 538), bg="flood", scale=0.10),
         "ruler_l": dict(box=(124, 436, 262, 548), bg="flood", scale=0.20),
         "ruler_r": dict(box=(890, 388, 1018, 538), bg="flood", scale=0.20, erase=[(890, 386, 1018, 545)],
-                        insert=[("art/jordan_flag.png", 906, 400, 1000, 462)],
-                        paint_poly=[("white", _star7(922, 438, 8, 4))]),
+                        insert=[("art/jordan_flag.png", 906, 400, 1000, 462)]),
     },
 )
-THEMES["football"]["flag_rings"] = [dict(motif="tag", box=(1.0, 3.0, 20.5, 19.0), gap=0.0, width=1.0, colour="white", max_area=400),
+THEMES["football"]["flag_rings"] = [dict(motif="tag", box=(1.0, 3.0, 17.0, 19.0), gap=0.0, width=1.0, colour="white", max_area=400),
                                    dict(motif="ruler_r", box=(1.0, 8.0, 26.0, 30.0), gap=0.0, width=1.0, colour="white", max_area=400)]
 THEMES["football"].update(tab_under_art=False, sil_close=9.0, tag_fit=dict(hmin=62.0, hmax=76.0, wmax=76.0))
 
