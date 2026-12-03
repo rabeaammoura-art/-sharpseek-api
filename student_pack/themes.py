@@ -585,7 +585,7 @@ THEMES["football"] = dict(
         "tag": dict(box=(120, 4, 530, 207), bg="flood", seal=["bottom"], scale=70 / 396, tab_x_px=330,
                     recolour_dark=[(408, 110, 454, 164, (30, 130, 60))],
                     erase=[(122, 96, 216, 182), (214, 128, 236, 176)],                                  # the old flag
-                    insert=[("art/jordan_flag.png", 122, 102, 226, 170)],
+                    insert=[("art/jordan_flag.png", 120, 100, 246, 184)],
                     ),        # the exact flag the owner chose (seven-pointed star, wavy), ringed by flag_rings
         "bottle": dict(box=(608, 34, 920, 232), bg="flood", seal=["bottom"], scale=48 / 312, tab_x_px=760),
         "pencil_l": dict(box=(418, 30, 494, 110), bg="flood", scale=0.14),   # the ball replaces the whistle
@@ -596,7 +596,7 @@ THEMES["football"] = dict(
                         ),
     },
 )
-THEMES["football"]["flag_rings"] = [dict(motif="tag", box=(1.0, 3.0, 17.0, 19.0), gap=0.0, width=1.0, colour="white", max_area=400),
+THEMES["football"]["flag_rings"] = [dict(motif="tag", box=(0.0, 2.0, 17.5, 21.0), gap=0.8, width=1.0, colour="white", max_area=400),
                                    dict(motif="ruler_r", box=(1.0, 8.0, 26.0, 30.0), gap=0.0, width=1.0, colour="white", max_area=400)]
 THEMES["football"].update(tab_under_art=False, sil_close=9.0, tag_fit=dict(hmin=62.0, hmax=76.0, wmax=76.0))
 
