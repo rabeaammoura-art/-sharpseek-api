@@ -39,8 +39,8 @@ for i, d in enumerate(a.d):
 W = trimesh.util.concatenate(whites); K = trimesh.util.concatenate(inks); c = W.bounds.mean(axis=0)
 for m in (W, K): m.apply_translation([-c[0], -c[1], 0])
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
-ps = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); ps.update(detect_thin_wall='1', wall_generator='arachne', initial_layer_line_width='0.32', initial_layer_infill_line_width='0.32',
-          initial_layer_speed='20', initial_layer_infill_speed='20', elefant_foot_compensation='0')        # settings that matter for text in the first 2 layers
+ps = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); ps.update(detect_thin_wall='1', wall_generator='arachne', initial_layer_speed='20', initial_layer_infill_speed='20', elefant_foot_compensation='0')
+# NOTE: do NOT set initial_layer_line_width: with it the slicer prints the first layer in the first filament only and the black text of layer 1 disappears (measured)
 write_bambu_3mf(os.path.join(OUT, 'plate_test.3mf'), [('plates_white', W, 1), ('text_black', K, 2)], center=(140.0, 160.0), name='plate_test', project_settings=json.dumps(ps))
 W.export(os.path.join(OUT, 'plates_white.stl')); K.export(os.path.join(OUT, 'plates_text.stl'))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
