@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, 'cad')); sys.path.insert(0, HERE)
 from threemf import build_project_settings, write_bambu_3mf
 import plate_font as pf
 ap = argparse.ArgumentParser(); ap.add_argument('font3mf'); ap.add_argument('number', nargs='?', default=os.environ.get('PLATE_NUMBER', '00-00000')); ap.add_argument('--w', type=float, default=19.0); ap.add_argument('--h', type=float, default=3.6)
+ap.add_argument('--t', type=float, default=0.8, help='plate thickness (mm)')
 ap.add_argument('--d', type=float, nargs='+', default=[0.0, 0.05, 0.10], help='stroke widening per side for each variant (mm)'); a = ap.parse_args()
 ORIGINAL = os.environ.get('ORIGINAL_NUMBER') or sys.exit('set ORIGINAL_NUMBER')
 G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
@@ -32,13 +33,14 @@ for i, d in enumerate(a.d):
     art = art0.buffer(d, join_style=1) if d else art0
     ink = affinity.scale(art, -1, 1, origin=(a.w / 2, 0)).intersection(plate.buffer(-0.1))          # mirrored: printed face down, reads right from the bed side
     ox = i * (a.w + 4.0)
-    w = trimesh.boolean.union([ext(plate.difference(ink), 0, 0.4), ext(plate, 0.4, 0.8)], engine='manifold'); k = ext(ink, 0, 0.4)
+    w = trimesh.boolean.union([ext(plate.difference(ink), 0, 0.4), ext(plate, 0.4, a.t)], engine='manifold'); k = ext(ink, 0, 0.4)
     for m in (w, k): m.apply_translation([ox, 0, 0])
     whites.append(w); inks.append(k)
 W = trimesh.util.concatenate(whites); K = trimesh.util.concatenate(inks); c = W.bounds.mean(axis=0)
 for m in (W, K): m.apply_translation([-c[0], -c[1], 0])
 tpl = open(os.path.join(ROOT, 'cad', 'config', 'bambu_project_4fil_pla.config'), 'rb').read()
-ps = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); ps['detect_thin_wall'] = '1'; ps['wall_generator'] = 'arachne'
+ps = json.loads(build_project_settings(tpl, ['#FFFFFF', '#101010', '#101010', '#101010'], (200.0, 120, 14))); ps.update(detect_thin_wall='1', wall_generator='arachne', initial_layer_line_width='0.32', initial_layer_infill_line_width='0.32',
+          initial_layer_speed='20', initial_layer_infill_speed='20', elefant_foot_compensation='0')        # settings that matter for text in the first 2 layers
 write_bambu_3mf(os.path.join(OUT, 'plate_test.3mf'), [('plates_white', W, 1), ('text_black', K, 2)], center=(140.0, 160.0), name='plate_test', project_settings=json.dumps(ps))
 W.export(os.path.join(OUT, 'plates_white.stl')); K.export(os.path.join(OUT, 'plates_text.stl'))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
