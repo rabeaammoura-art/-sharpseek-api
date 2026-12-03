@@ -598,7 +598,7 @@ THEMES["football"] = dict(
 )
 THEMES["football"]["flag_rings"] = [dict(motif="tag", box=(1.0, 3.0, 17.0, 19.0), gap=0.0, width=1.0, colour="white", max_area=400),
                                    dict(motif="ruler_r", box=(1.0, 8.0, 26.0, 30.0), gap=0.0, width=1.0, colour="white", max_area=400)]
-THEMES["football"].update(tab_under_art=False, sil_close=9.0, tag_fit=dict(hmin=62.0, hmax=76.0, wmax=76.0))
+THEMES["football"].update(tab_under_art=False, sil_close=9.0, tag_fit=dict(hmin=62.0, hmax=76.0, wmax=76.0, art_w=76.0))   # art_w: the size of the approved HUSSEIN tag (flag clear), used for every name
 
 # Football with black and white swapped: white backing + white lettering ring, black letters and black artwork lines on top
 _fb = THEMES["football"]
@@ -716,6 +716,8 @@ THEMES["spiderman_n"] = dict(
     ruler=dict(THEMES["princess"]["ruler"], band="navy", body="navy", rim="blue"),
 )
 THEMES["spiderman_n"].pop("ink_only", None)
+
+THEMES["football"]["tag_fit"]["art_w"] = 76.0   # the size of the approved HUSSEIN tag (flag clear): the artwork has this size for every name
 
 BASE_THEMES = [k for k, v in THEMES.items() if "variant_of" not in v and not v.get("private")]   # sold themes (catalog, site, orders)
 PRIVATE_THEMES = [k for k, v in THEMES.items() if v.get("private")]

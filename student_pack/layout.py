@@ -311,6 +311,8 @@ def tag(theme, name):
     # every tag of a theme has the SAME artwork size (decided once, from a reference name), whatever the name:
     # a long name widens its own base (the pill) instead of resizing the tag.  Height kept between hmin and hmax, width up to wmax.
     ref = fit.get("ref_name", "NAME")
+    if fit.get("art_w"):                      # explicit artwork width (mm): same size for every name
+        return _tag(theme, name, "tag", fit["art_w"], 13.0, wide=fit.get("name_max_w", 92.0))
     w = 70.0
     for _ in range(5):
         p = _tag(theme, ref, "tag", w, 13.0)
