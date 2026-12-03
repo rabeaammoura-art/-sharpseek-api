@@ -1,6 +1,6 @@
 """Jordanian plate test with the label re-laid out: 'الأردن' lowered, 'JORDAN' raised (0.45 mm between), each word scaled on its own, digits as tested.
-  ORIGINAL_NUMBER=<number on FONT_3MF's plate> python keychain/plate_label_test.py FONT_3MF [PLATE_NUMBER] [--w 27 --h 6.8 --t 1.0 --d 0 0.03 0.06]
-Printed FACE DOWN (black text = first 0.4 mm). Variants differ only in how much the two words are widened (mm per side).
+  ORIGINAL_NUMBER=<number on FONT_3MF's plate> python keychain/plate_label_test.py FONT_3MF [PLATE_NUMBER] [--w 27 --h 6.8 --t 1.0 --d 1.0 1.08 1.16]
+Printed FACE DOWN (black text = first 0.4 mm). Variants differ only in the size of the two words (multipliers).
 Output keychain/out_plate2/: plate_test2.3mf, plate_variants2.png.  Settings in the file: detect_thin_wall, arachne, first layer speed 20, elephant foot 0
 (NOT initial_layer_line_width: it removes the black first layer)."""
 import os, sys, json, argparse, numpy as np, trimesh
@@ -13,7 +13,7 @@ from threemf import build_project_settings, write_bambu_3mf
 import plate_font as pf
 ap = argparse.ArgumentParser(); ap.add_argument('font3mf'); ap.add_argument('number', nargs='?', default=os.environ.get('PLATE_NUMBER', '00-00000'))
 ap.add_argument('--w', type=float, default=27.0); ap.add_argument('--h', type=float, default=6.8); ap.add_argument('--t', type=float, default=1.0)
-ap.add_argument('--d', type=float, nargs='+', default=[0.0, 0.03, 0.06]); ap.add_argument('--sa', type=float, default=1.45); ap.add_argument('--sj', type=float, default=1.55)
+ap.add_argument('--d', type=float, nargs='+', default=[1.0, 1.08, 1.16], help='size multipliers of the two words, one per variant (no widening: widening made the slicer drop the black first layer)'); ap.add_argument('--sa', type=float, default=1.45); ap.add_argument('--sj', type=float, default=1.55)
 ap.add_argument('--sd', type=float, default=0.96); ap.add_argument('--fr', type=float, default=0.45); ap.add_argument('--vgap', type=float, default=0.45); a = ap.parse_args()
 ORIGINAL = os.environ.get('ORIGINAL_NUMBER') or sys.exit('set ORIGINAL_NUMBER')
 G = dict(trimesh.load(a.font3mf).geometry.items()); TEXT = [n for n in G if n.startswith('Plate_Text')][0]
@@ -26,10 +26,11 @@ def norm(g, s, bold):
     b = g.bounds; g = affinity.scale(g, s, s, origin=(b[0], b[1]))
     if bold: g = g.buffer(bold, join_style=1)
     b = g.bounds; return affinity.translate(g, -b[0], -b[1])
-def layout(bold):
+def layout(mult):
+    bold = 0; sa, sj = a.sa * mult, a.sj * mult
     sd = a.sd
     while True:
-        A = norm(ar, a.sa, bold); J = norm(jo, a.sj, bold); wa, ha = A.bounds[2:4]; wj, hj = J.bounds[2:4]
+        A = norm(ar, sa, bold); J = norm(jo, sj, bold); wa, ha = A.bounds[2:4]; wj, hj = J.bounds[2:4]
         dg = affinity.scale(digits0, sd, sd, origin=(0, 0)); db = dg.bounds; lw = max(wa, wj)
         inner_l, inner_r = 0.3 + FR + 0.55, PW - 0.3 - FR - 0.55; hgap = 0.5
         spare = inner_r - inner_l - (lw + hgap + (db[2] - db[0]))
@@ -46,7 +47,7 @@ def ext(g, z0, z1):
     m = trimesh.boolean.union([x for x in ms if x.is_volume], engine='manifold') if len(ms) > 1 else ms[0]; m.apply_translation([0, 0, z0]); return m
 arts = []; whites = []; inks = []
 for i, d in enumerate(a.d):
-    art, info = layout(d); arts.append(art); print('variant +%.2f:' % d, {k: (tuple(round(x, 2) for x in v) if isinstance(v, tuple) else round(v, 2)) for k, v in info.items()})
+    art, info = layout(d); arts.append(art); print('variant x%.2f:' % d, {k: (tuple(round(x, 2) for x in v) if isinstance(v, tuple) else round(v, 2)) for k, v in info.items()})
     ink = affinity.scale(art, -1, 1, origin=(PW / 2, 0)).intersection(plate.buffer(-0.1)); ox = i * (PW + 4.0)         # mirrored: printed face down
     w = trimesh.boolean.union([ext(plate.difference(ink), 0, 0.4), ext(plate, 0.4, a.t)], engine='manifold'); k = ext(ink, 0, 0.4)
     for m in (w, k): m.apply_translation([ox, 0, 0])
@@ -65,5 +66,5 @@ for ax, d, art in zip(np.atleast_1d(axs), a.d, arts):
     ax.add_patch(plt.Rectangle((0, 0), PW, PH, fc='white', ec='#999', lw=0.5))
     for q in (art.geoms if hasattr(art, 'geoms') else [art]):
         rings = [q.exterior] + list(q.interiors); v = np.concatenate([np.asarray(r.coords) for r in rings]); cd = np.concatenate([[MPath.MOVETO] + [MPath.LINETO] * (len(r.coords) - 2) + [MPath.CLOSEPOLY] for r in rings]); ax.add_patch(PP(MPath(v, cd), facecolor='black', edgecolor='none'))
-    ax.set_xlim(-0.4, PW + 0.4); ax.set_ylim(-0.3, PH + 0.3); ax.set_aspect('equal'); ax.axis('off'); ax.set_title('words widened %.2f mm per side' % d, fontsize=8, loc='left')
+    ax.set_xlim(-0.4, PW + 0.4); ax.set_ylim(-0.3, PH + 0.3); ax.set_aspect('equal'); ax.axis('off'); ax.set_title('words x%.2f' % d, fontsize=8, loc='left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'plate_variants2.png'), dpi=110); print('written', OUT)
