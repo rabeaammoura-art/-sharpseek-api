@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-04 (cloud) — hand lantern v7: base adapted to the owner's LED board
+- Owner's board (photo): D50 round, 20 SMD, centre hole ~5 mm, 2 wire pads on the LED face near the edge (wire can be desoldered/resoldered). Base v7: centre hole removed; cable hole D4.6 at (0,27.5) = end of the reference groove slot (checked connected to the centre groove at z=1,3,5), 3 ribs (4.4 wide, 3.5 high, 0.4 gap) centre the board; board is turned so its pads face the hole. Keys/notches unchanged. Files: base7 + all-in-one plate (3 objects, supports on hand only).
+- Left: owner OK, test print, real board fit.
+
 ## 2026-12-04 (cloud) — hand lantern v6: reference twist-lock base, plug-in seat, no screws
 - Owner chose to reuse the reference moon-lamp base as is (his file, personal use, not in git): plate D73 x 7, ring r30-31.1, 2 lugs (33 deg wide, to r32.7, 2.3-6.3 above the plate). Measured sleeve of the reference moon: inner r31.3 (0.2 clearance), grooves with entry slot.
 - Hand: pedestal + round recess r36.8 (plate sinks 3 mm) + 2 male keys of different width (5.6 / 8.6) in the recess wall; palm faces up so gravity holds the base, no screws/glue. Base only gets a D6 cable hole and 2 key notches in the rim.
