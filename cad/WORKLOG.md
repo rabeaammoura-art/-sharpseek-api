@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-04 (cloud) — hand lantern v6: reference twist-lock base, plug-in seat, no screws
+- Owner chose to reuse the reference moon-lamp base as is (his file, personal use, not in git): plate D73 x 7, ring r30-31.1, 2 lugs (33 deg wide, to r32.7, 2.3-6.3 above the plate). Measured sleeve of the reference moon: inner r31.3 (0.2 clearance), grooves with entry slot.
+- Hand: pedestal + round recess r36.8 (plate sinks 3 mm) + 2 male keys of different width (5.6 / 8.6) in the recess wall; palm faces up so gravity holds the base, no screws/glue. Base only gets a D6 cable hole and 2 key notches in the rim.
+- Ball: sleeve r31.3-37.2 with 2 L-grooves (entry 37 deg, travel 45 deg, groove r33.2), moon lithophane kept. Checked by boolean: free sweep entry->lock, collision beyond the stop, lift only at the entry angle, 0 overlap with hand/base.
+- Numbers (PETG, supports for hand): hand 4h31m 106 g, ball 2h21m 33 g, base 0h32m 15 g. Left: print test, LED fit, magnets no longer needed.
+
 ## 2026-12-04 (cloud) — owner's hand wall holder -> lantern with LED board (third-party hand, files not in git)
 - Owner's MakerWorld hand 3MF (scaled 55% + mirrored in his plate; used at 100%, mirror kept). Palm is only 15-20 mm thick; flat seat plane y=7 in the raw mesh. Ball 84 mm (largest that just touches the fingertips with a 4 mm neck; 86 would cut into fingers), milky PETG, two halves.
 - Light = the 50 mm round SMD board (20 x 2835, USB) from the Dome of the Rock lamp: pocket D51 x 8 deep, 3-lug bayonet under a 2 mm lip (notches 16 wide), cable channel D13 down the wrist to the wall face (plug passes). Added a D65 pedestal under the pocket (palm too small); hidden by a "skirt" (D71) on the ball base that is cut to the hand shape.
