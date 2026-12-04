@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-04 (cloud) — owner's flowers 3MF -> red/black like the photo (file not committed)
+- Owner's single-colour 3MF (174x243 mm, 2 mm filled base + 3 mm outlines, 104k faces) split into 2 parts: black (lines, stems, leaves) + red (flower/bud fills only). Fills found exactly by slicing at Z=1 minus Z=2.5; 154 pieces classified leaf/flower by shape + hand overrides.
+- Red only from Z=1.2 to 2.0 (below that black) so colour changes start at layer 7 only. Both parts watertight. Flat 2D preview matched to the photo.
+- Left: owner OK on leaf/flower split, print_test + /3d-cost, test print. Third-party design: kept out of git.
+
 ## 2026-12-02 (cloud) — iris medallion: 3 colours like the owner's reference (file not committed)
 - Time options (CLI, single colour): 0.28 layer 3h42m; 0.20 + infill 8% + 3 top layers 3h55m; 0.24 + same 3h35m (recommended); 150 mm only 3h12m (height, not area, drives time). Owner GUI said 4h50m for the default 0.2 file.
 - Owner picked: brown frame, green leaves, whole flower purple (reference picture). Flower/leaves split from the frame with hand-tuned polygons on the height map (owner marked the bad spots once, fixed). Colour starts above the 2 mm back (back all brown).
