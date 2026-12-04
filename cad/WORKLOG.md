@@ -16,6 +16,12 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - print_test: ball 0 problems, CLI PETG 1h19m 34 g; base 1 flagged item (2.4 mm horizontal ledge bridge), 0h38m 16 g; hand unchanged (6h02m 115 g). A 180 mm3 loose skirt sliver from the hand cut was dropped. Not print-tested.
 - Left: test print of the base on the hand with the real board, ledge bridge, hand time/colour.
 
+## 2026-12-04 (cloud) — hand lantern v3: wall plate on the wrist (files not in git)
+- Owner's design: integral wall plate at the wrist end, 2 screws. Built: 92 x 62 x 6 mm rounded plate, 2 countersunk D4.6 holes 76 apart (D4 screws), D13 cable channel through the centre. Back is recessed 3.5 mm (cable lives there) except a 5 mm rim all round and 2 screw pads (D18); the bottom rim has a semicircular arch tunnel R4.5 (9 x 4.5) for the cable (owner drew the contact shape, wanted an arch for wider cables). Plate 6 mm because a D3 cable does not fit a 4 mm plate with a recess.
+- Hand slice (PETG, supports): 6h46m 133 g (was 6h02m 115 g). print_test on the hand: many overhangs/islands (fingers, plate) - needs supports whatever the orientation; not previously run on the hand. Ball (1h19m) and base (0h38m) unchanged.
+- Process: I built before agreeing twice; owner objected. Rule kept: show picture and wait for the owner's yes before building.
+- Left: owner test prints (base first), cable size check (arch up to ~4.5 mm round), hand colour and time options, wall type for plugs.
+
 ## 2026-12-02 (cloud) — iris medallion: 3 colours like the owner's reference (file not committed)
 - Time options (CLI, single colour): 0.28 layer 3h42m; 0.20 + infill 8% + 3 top layers 3h55m; 0.24 + same 3h35m (recommended); 150 mm only 3h12m (height, not area, drives time). Owner GUI said 4h50m for the default 0.2 file.
 - Owner picked: brown frame, green leaves, whole flower purple (reference picture). Flower/leaves split from the frame with hand-tuned polygons on the height map (owner marked the bad spots once, fixed). Colour starts above the 2 mm back (back all brown).
