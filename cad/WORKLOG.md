@@ -22,6 +22,12 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Process: I built before agreeing twice; owner objected. Rule kept: show picture and wait for the owner's yes before building.
 - Left: owner test prints (base first), cable size check (arch up to ~4.5 mm round), hand colour and time options, wall type for plugs.
 
+## 2026-12-04 (cloud) — hand lantern v4: ball held by magnets (no bayonet ball<->base), files sent
+- Owner's magnets: D5 x 0.75 (caliper; the Temu listing said 5x1), 20 pcs. 4 positions x stack of 2 = 16, pockets D5.2 x 1.8, super glue, mark polarity. Ball keeps one piece (seam at the base) + inward flange (r28.4-35.5, 3 mm) holding the pockets; base is now a straight drum D71 with a centring ring (r27.8) and matching pockets. Base still twist-locks to the hand (3 lugs).
+- print_test: ball 0 problems; base 1 (7.7 mm bridge when printed upside down). CLI PETG: ball ~1h25m 36 g, base 0h41m 17 g, hand 6h46m 133 g. Magnet pull on a 36 g ball not tested.
+- Research: printed thread on D57 not found proven (PETG needs ~0.5 mm clearance, no big-pitch data) -> owner chose magnets + super glue.
+- Left: owner prints; polarity marking; wall screws 4.6 mm holes (research suggests 5.5 mm) - not changed.
+
 ## 2026-12-02 (cloud) — iris medallion: 3 colours like the owner's reference (file not committed)
 - Time options (CLI, single colour): 0.28 layer 3h42m; 0.20 + infill 8% + 3 top layers 3h55m; 0.24 + same 3h35m (recommended); 150 mm only 3h12m (height, not area, drives time). Owner GUI said 4h50m for the default 0.2 file.
 - Owner picked: brown frame, green leaves, whole flower purple (reference picture). Flower/leaves split from the frame with hand-tuned polygons on the height map (owner marked the bad spots once, fixed). Colour starts above the 2 mm back (back all brown).
