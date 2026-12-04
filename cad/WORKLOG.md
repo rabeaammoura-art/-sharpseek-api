@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-04 (cloud) — hand lantern v8: wall plate without recess (print failure)
+- First real print (hand standing on the wall face): the 3.5 mm recess in the plate back became a downward-facing roof, slicer filled it with tree supports (huge, flying supports). Fix: recess removed (plate back flat, full contact), cable passes in a half-round arch lane R5.5 (self-supporting) from the channel exit to the bottom edge. Support moves in the first 40 layers 43k -> 2.8k. Hand upright 4h11m 123 g PLA (CLI). Lesson: check the print orientation the owner will really use (standing on the wall face) for downward-facing pockets; ribs did not help (slicer still supports bridges).
+- Left: owner print result, base/ball not yet printed.
+
 ## 2026-12-04 (cloud) — hand lantern v7: base adapted to the owner's LED board
 - Owner's board (photo): D50 round, 20 SMD, centre hole ~5 mm, 2 wire pads on the LED face near the edge (wire can be desoldered/resoldered). Base v7: centre hole removed; cable hole D4.6 at (0,27.5) = end of the reference groove slot (checked connected to the centre groove at z=1,3,5), 3 ribs (4.4 wide, 3.5 high, 0.4 gap) centre the board; board is turned so its pads face the hole. Keys/notches unchanged. Files: base7 + all-in-one plate (3 objects, supports on hand only).
 - Left: owner OK, test print, real board fit.
