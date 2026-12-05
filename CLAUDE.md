@@ -28,6 +28,8 @@ The repo is **public** — never commit purchase prices, the price sheet, produc
 
 - **Before sending any model for printing:** run the skill `3d-print-test` (`cad/print_test.py`: islands, overhangs, thin features, bed fit). Then `/3d-cost` for time and money.
 
+- **Verify before showing any design (owner 2026-12-05, repeated errors cost him time and money):** for every part, before the picture, MEASURE on the mesh, do not assume: (1) min wall thickness map (flag < 1.5 mm and abrupt thickness jumps), (2) assembly fit with real numbers (radial/axial/angular play of every mating pair, nothing floating), (3) printability in the real orientation (`3d-print-test`), (4) path/clearance simulation for anything that carries a cable or part. State the measured numbers in the answer; never give a clearance or wall value I did not measure. Do not blame the owner or tell him to "try"; if a print fails, diagnose from evidence (photos/video) first.
+
 ## Facts and preferences (decided with the owner)
 - **Tatreez bookmarks (owner 2026-11-27):** every embroidered bookmark starts from `cad/bookmark/bookmark.py` / `cad/print_files/bookmark/bookmark_iqra.3mf` (raised two-thread X stitches on an aida weave, 2 swappable colour parts, 50 x 170 mm, 0.16 layer, ~55 min). Stitched text = hand-drawn letters in `cad/bookmark/stitch_text.py`. Print tips: smooth plate, infill_direction 0, no ironing.
 - **Cost rule (owner agreed 2026-11-06):** for any design/file the owner brings, do the **cheap quick repair + check first** (merge vertices, fix normals, drop to z=0, `/3d-print-test`); rebuild from scratch only if that fails or the owner asks. Keep answers and tool rounds minimal.

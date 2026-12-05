@@ -800,3 +800,8 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - New `--regions`: every closed area (dress pieces + background inside the ring) is its own part, flush with the face, 1.0 mm deep, all in slot 1 (black TPU); fez red slot 2; white ready in slot 3. Lines stay V grooves in the body TPU (`--lines-in-body`).
 - Sent `coaster_dervish4_areas.3mf` (4 coasters, one file). Left: owner colours + prints; time from his GUI.
 - Later: owner painted the target in Studio = whole figure white. Sent `coaster_dervish4_white_dress.3mf` (`--dress-fill 1.0 --fill-close 4 --lines-in-body`, slots 1 black TPU / 2 red / 3 white). Left: owner prints, reports time and look.
+
+## 2026-12-05 (cloud) - verification rule + ball/base fit findings
+- Added a "verify before showing" rule to CLAUDE.md (measure wall thickness, fit play, printability, path before any picture).
+- Measured ball: sleeve wall at the groove is 4 mm (fine); shell right above the sleeve (z 13-19 above sleeve bottom) is only about 1.1-1.4 mm (lithophane relief goes to 0.8), abrupt jump from 5.9 mm. Lock play: groove 5.2 mm vs lug 4 mm = 1.2 mm axial play (owner says ball is loose on base).
+- Left: fix proposal (thicker transition, taller lug / less play, maybe detent) shown as drawing and approved before editing. Hand print: improved after switching to Silent mid-print; cause (speed vs old nozzle) not proven.
