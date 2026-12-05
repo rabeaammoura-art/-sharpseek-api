@@ -805,3 +805,8 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Added a "verify before showing" rule to CLAUDE.md (measure wall thickness, fit play, printability, path before any picture).
 - Measured ball: sleeve wall at the groove is 4 mm (fine); shell right above the sleeve (z 13-19 above sleeve bottom) is only about 1.1-1.4 mm (lithophane relief goes to 0.8), abrupt jump from 5.9 mm. Lock play: groove 5.2 mm vs lug 4 mm = 1.2 mm axial play (owner says ball is loose on base).
 - Left: fix proposal (thicker transition, taller lug / less play, maybe detent) shown as drawing and approved before editing. Hand print: improved after switching to Silent mid-print; cause (speed vs old nozzle) not proven.
+
+## 2026-12-05 (cloud) - base v9 (LED clips, thicker ring, wider entry)
+- base9 (from base8, base only, 33 min print): ring thickened 1.1 -> 2.1 mm (r29..31.1, gap sector kept at the cable hole), 3 clips on the ribs hold the 50 mm x 0.75 mm LED board (lip overlap 0.8 mm, clearance above board ~0.45, 45 deg underside), 3 centring pads on the ring (radial gap 0.12 instead of 0.2), lugs narrowed 33 -> 27 deg.
+- Measured with ball (boolean, <1 mm3): twist travel 48 -> 54 deg, entry window (vertical lift) 4 -> 10 deg; board interference 0; mesh watertight. Print test: only the old underside groove roof overhang (same as base8).
+- Not verified: pad fit on the real printer (0.12 mm gap), LED components near the board edge.
