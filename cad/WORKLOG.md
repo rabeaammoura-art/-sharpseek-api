@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-05 (cloud) — hand v9: fix wall between cable hole and lane; printer diagnosis
+- Bug in v8: the arch lane started 0.5 mm after the D13 channel exit hole (PY-6 vs hole edge at y=-27.5) -> thin wall blocked the cable. v9: lane starts at the hole centre; checked connected hole -> lane -> rim at z=1,3,5. File hand9_up.stl (standing, 4h11m-ish PLA).
+- Printer: owner's failures today traced (with him, step by step, h2d-maintenance skill) to a partial clog of the LEFT nozzle (thin curly thread on extrude test; fixed with the unclogging pin). Door open for PLA (my earlier advice to close it was wrong). Plate: wash with soap, not IPA. first_layer_test.stl (200x150x0.2) to confirm.
+- Left: owner's first-layer test result, then print the hand (standing, brim), then ball + base in milky PETG.
+
 ## 2026-12-04 (cloud) — hand lantern v8: wall plate without recess (print failure)
 - First real print (hand standing on the wall face): the 3.5 mm recess in the plate back became a downward-facing roof, slicer filled it with tree supports (huge, flying supports). Fix: recess removed (plate back flat, full contact), cable passes in a half-round arch lane R5.5 (self-supporting) from the channel exit to the bottom edge. Support moves in the first 40 layers 43k -> 2.8k. Hand upright 4h11m 123 g PLA (CLI). Lesson: check the print orientation the owner will really use (standing on the wall face) for downward-facing pockets; ribs did not help (slicer still supports bridges).
 - Left: owner print result, base/ball not yet printed.
