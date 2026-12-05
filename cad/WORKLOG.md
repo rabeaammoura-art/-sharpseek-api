@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-05 (cloud) — cable-path simulation (voxel, 0.5 mm) of the whole lantern
+- Script cable_sim (scratchpad, not in git): voxelises hand + base, seals the base top (board/ball) and puts the wall behind the plate, finds the widest cable that can go from the base hole to the wall-plate rim. Result: reference base groove is only 3.2-3.4 mm wide -> max cable ~2.8 mm (BLOCKED at 3 mm). Base v8 = base7 + 6 mm wide straight groove from the cable hole to the centre -> cable up to ~3.8 mm passes (limit: hole D4.6). Hand channel D13 and the plate lane R5.5 are not limiting.
+- Lesson: simulate the real cable route before sending files. Left: owner's real cable diameter (caliper); if >3.8 mm enlarge hole/groove.
+
 ## 2026-12-05 (cloud) — hand v9: fix wall between cable hole and lane; printer diagnosis
 - Bug in v8: the arch lane started 0.5 mm after the D13 channel exit hole (PY-6 vs hole edge at y=-27.5) -> thin wall blocked the cable. v9: lane starts at the hole centre; checked connected hole -> lane -> rim at z=1,3,5. File hand9_up.stl (standing, 4h11m-ish PLA).
 - Printer: owner's failures today traced (with him, step by step, h2d-maintenance skill) to a partial clog of the LEFT nozzle (thin curly thread on extrude test; fixed with the unclogging pin). Door open for PLA (my earlier advice to close it was wrong). Plate: wash with soap, not IPA. first_layer_test.stl (200x150x0.2) to confirm.
