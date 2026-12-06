@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-06 (cloud) - owner's car keyfob 3MF repaired (file not committed)
+- Owner's 3MF (67.6x34.3x3 mm, ring hole): normals inverted (negative volume) + open mesh, 131 loose shells. Quick repair (merge, fix normals, fill holes, z=0) -> watertight, print test 0 problems. Repaired STL kept local only (third-party design).
+- Also explained Bambu Studio: notes, keyring hole (cylinder + negative cylinder), hard materials for the H2D.
+- Left: owner prints the repaired file; time/cost not run (filament not given).
+
 ## 2026-12-06 (cloud) - E30 wall art as ONE coloured piece
 - Car line art coloured in M3 style via a GPT image (traced locally, art and 3MF kept out of git). 372x175 mm, 2.4 mm thick, tilted 127 deg, 4 parts, prime tower at x=25,y=0, 13 bridges join loose islands.
 - Print test: 0 problems (claw tips thinner than 0.7 mm only warn). Slice PLA 4 colours: 3h29m, 59.4 g (45 g black); about 37 min of it is flush.
