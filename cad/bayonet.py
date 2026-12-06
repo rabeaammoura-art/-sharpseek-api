@@ -75,7 +75,7 @@ def lugs(s: Spec, lug_a0_deg=None):
             st = 8      # ramp on the lug BOTTOM: it lowers along the twist, so the lip under the groove is caught with ~0 play
             for i in range(st):
                 aa = a0 + i * s.lug_w / st
-                drop = s.ramp * (i + 1) / st
+                drop = s.ramp * (st - i) / st      # largest drop at the LOW-angle end = where the lug ends up when locked
                 out.append(_sector(s.r_ring - 0.3, s.lug_r, aa, aa + s.lug_w / st + 0.01, s.lug_z0 - drop, s.lug_h + drop))
         if s.detent > 0:
             out.append(_sector(s.lug_r - 0.1, s.lug_r + s.detent, a0 + s.lug_w - 3, a0 + s.lug_w, s.lug_z0, s.lug_h))
