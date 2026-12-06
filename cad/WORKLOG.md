@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-06 (cloud) - E30 wall art as ONE coloured piece
+- Car line art coloured in M3 style via a GPT image (traced locally, art and 3MF kept out of git). 372x175 mm, 2.4 mm thick, tilted 127 deg, 4 parts, prime tower at x=25,y=0, 13 bridges join loose islands.
+- Print test: 0 problems (claw tips thinner than 0.7 mm only warn). Slice PLA 4 colours: 3h29m, 59.4 g (45 g black); about 37 min of it is flush.
+- Left: owner OK on the file, real print test, PETG estimate.
+
 ## 2026-12-04 (cloud) — owner's flowers 3MF -> red/black like the photo (file not committed)
 - Owner's single-colour 3MF (174x243 mm, 2 mm filled base + 3 mm outlines, 104k faces) split into 2 parts: black (lines, stems, leaves) + red (flower/bud fills only). Fills found exactly by slicing at Z=1 minus Z=2.5; 154 pieces classified leaf/flower by shape + hand overrides.
 - Red only from Z=1.2 to 2.0 (below that black) so colour changes start at layer 7 only. Both parts watertight. Flat 2D preview matched to the photo.
