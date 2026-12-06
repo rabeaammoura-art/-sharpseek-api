@@ -34,13 +34,13 @@ class Spec:
     entry0: float = 26.5        # groove start angle (deg), female frame
     entry_w: float = 37.0       # entry slot width (deg)
     groove_len: float = 82.0    # circumferential groove length (deg)
-    ramp: float = 0.0           # lug top rises by this many mm along the twist (0 = flat). Preloads the ball down.
+    ramp: float = 0.0           # lug bottom drops by this many mm along the twist (0 = flat). Must be < lug_z0 - groove_z0, else it jams.
     detent: float = 0.0         # small bump (mm radial) at the end of the twist that gives a click
 
     # derived
     def radial_gap(self): return self.r_sleeve - self.r_ring
     def lug_radial_gap(self): return self.groove_r - self.lug_r
-    def axial_play(self): return self.groove_h - self.lug_h - (self.ramp if self.ramp else 0)
+    def axial_play(self): return self.lug_z0 - self.groove_z0 - self.ramp   # ball lifts until the lip under the groove hits the lug bottom (end of twist: minus ramp)
     def entry_window(self): return self.entry_w - self.lug_w
     def travel(self): return self.groove_len - self.lug_w
 
@@ -48,7 +48,7 @@ class Spec:
 def report(s: Spec) -> str:
     wob = np.degrees(np.arctan2(2 * s.radial_gap(), 7.0))
     return (f"radial gap ring/sleeve {s.radial_gap():.2f} mm (tilt about +-{wob/2:.1f} deg over a 7 mm spigot)\n"
-            f"lug/groove radial gap {s.lug_radial_gap():.2f} mm | lug height {s.lug_h} in groove {s.groove_h} -> axial play {s.axial_play():.2f} mm"
+            f"lug/groove radial gap {s.lug_radial_gap():.2f} mm | lug height {s.lug_h} in groove {s.groove_h} -> axial play (ball lift before the lip hits the lug) {s.axial_play():.2f} mm"
             f" (ramp {s.ramp} mm)\n"
             f"entry window {s.entry_window():.1f} deg | twist travel {s.travel():.1f} deg"
             + ("" if s.entry_window() >= 8 else "  <-- entry window under 8 deg: hard to align by hand"))
@@ -72,11 +72,11 @@ def lugs(s: Spec, lug_a0_deg=None):
         if s.ramp <= 0:
             out.append(_sector(s.r_ring - 0.3, s.lug_r, a0, a0 + s.lug_w, s.lug_z0, s.lug_h))
         else:       # ramp: stack of slices whose top climbs along the twist direction
-            st = 8
+            st = 8      # ramp on the lug BOTTOM: it lowers along the twist, so the lip under the groove is caught with ~0 play
             for i in range(st):
                 aa = a0 + i * s.lug_w / st
-                h = s.lug_h + s.ramp * (i + 1) / st
-                out.append(_sector(s.r_ring - 0.3, s.lug_r, aa, aa + s.lug_w / st + 0.01, s.lug_z0, h))
+                drop = s.ramp * (i + 1) / st
+                out.append(_sector(s.r_ring - 0.3, s.lug_r, aa, aa + s.lug_w / st + 0.01, s.lug_z0 - drop, s.lug_h + drop))
         if s.detent > 0:
             out.append(_sector(s.lug_r - 0.1, s.lug_r + s.detent, a0 + s.lug_w - 3, a0 + s.lug_w, s.lug_z0, s.lug_h))
     return out

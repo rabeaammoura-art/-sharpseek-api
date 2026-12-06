@@ -814,3 +814,4 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-12-06 (cloud) - cad/bayonet.py (lock generator + checker)
 - New parametric twist-lock tool: Spec(...) numbers -> lugs()/groove_cutters() meshes, report() (radial/axial play, entry window, travel), verify() (boolean scan of free twist window / vertical entry / lift blocked). Reproduces the measured base8/base9 numbers (entry 4 -> 10 deg, travel 48 -> 54 deg).
 - Left: ramp/detent variant not built into the base yet (needs owner "yes" after drawing); printer tolerance for 0.1-0.2 mm gaps is still unmeasured (a 10 min tolerance coupon would settle it, owner dislikes test prints).
+- Correction (2026-12-06): real axial play of the twist lock is 0.3 mm (floor of groove to lug bottom; measured lift scan: free to 0.3, collides from 0.4), NOT 1.2 mm; the groove ceiling gap is irrelevant. Ramp must be on the lug BOTTOM (0.25 mm -> play 0.05). bayonet.py fixed accordingly.
