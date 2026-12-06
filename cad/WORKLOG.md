@@ -810,3 +810,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - base9 (from base8, base only, 33 min print): ring thickened 1.1 -> 2.1 mm (r29..31.1, gap sector kept at the cable hole), 3 clips on the ribs hold the 50 mm x 0.75 mm LED board (lip overlap 0.8 mm, clearance above board ~0.45, 45 deg underside), 3 centring pads on the ring (radial gap 0.12 instead of 0.2), lugs narrowed 33 -> 27 deg.
 - Measured with ball (boolean, <1 mm3): twist travel 48 -> 54 deg, entry window (vertical lift) 4 -> 10 deg; board interference 0; mesh watertight. Print test: only the old underside groove roof overhang (same as base8).
 - Not verified: pad fit on the real printer (0.12 mm gap), LED components near the board edge.
+
+## 2026-12-06 (cloud) - cad/bayonet.py (lock generator + checker)
+- New parametric twist-lock tool: Spec(...) numbers -> lugs()/groove_cutters() meshes, report() (radial/axial play, entry window, travel), verify() (boolean scan of free twist window / vertical entry / lift blocked). Reproduces the measured base8/base9 numbers (entry 4 -> 10 deg, travel 48 -> 54 deg).
+- Left: ramp/detent variant not built into the base yet (needs owner "yes" after drawing); printer tolerance for 0.1-0.2 mm gaps is still unmeasured (a 10 min tolerance coupon would settle it, owner dislikes test prints).
