@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - new lamp idea: architecture proposal only
+- Owner asked for a rotating photo lamp concept; engineering analysis and recommended architecture given in chat (details kept out of git).
+- Nothing modelled yet. Left: owner approval of the architecture and open choices (size, photo count, power), then perspective drawing, then CAD.
+
 ## 2026-12-06 (cloud) - E30 wall art as ONE coloured piece
 - Car line art coloured in M3 style via a GPT image (traced locally, art and 3MF kept out of git). 372x175 mm, 2.4 mm thick, tilted 127 deg, 4 parts, prime tower at x=25,y=0, 13 bridges join loose islands.
 - Print test: 0 problems (claw tips thinner than 0.7 mm only warn). Slice PLA 4 colours: 3h29m, 59.4 g (45 g black); about 37 min of it is flush.
