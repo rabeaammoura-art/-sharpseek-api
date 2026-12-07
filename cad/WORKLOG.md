@@ -822,3 +822,11 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
   Same supports as the original model.
 - Tried thickening the collar from the inside: the inside of the neck looked bad, so it was dropped.
 - The overall image was sent. Waiting for the owner's OK. No print files yet (owner: not now). Files stay in scratch (customer/Meshy data are not in git).
+
+## 2026-12-07 (cloud) — doctor trophy: stethoscope + name plate
+- The owner accepted the body for now.
+- Stethoscope was incomplete (the old skeleton tube lost the Y, the chest-piece tube and the ring). It is now taken from Meshy's own surface:
+  voxel opening of 3 mm splits the thin tube from the solid books, plus a smoothed 2.9 mm core inside for strength (scratch steth3.py / steth4.py).
+- Name was hard to read (cut-through letters). Mock-up: solid gold plate with raised black letters and ECG (1.0 mm proud, 0.4 mm keyed in).
+  This makes the plate 2 colours (scratch plate2.py).
+- Image sent. Waiting for the owner's OK. No print files yet.
