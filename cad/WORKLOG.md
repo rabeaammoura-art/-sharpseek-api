@@ -814,3 +814,11 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 
 ## 2026-12-07 (cloud) - private lamp project: one-plate file
 - All parts on one H2D plate in a single 3MF (private, cad/out). CLI estimate about 10h42m. Post overhangs made steeper.
+
+## 2026-12-07 (cloud) — doctor trophy: neck / pen opening
+- Rejected: flat shoulder cut, then an added lip collar ("مشوهة").
+- Now: the model's own V-neck collar kept as it is. The neck is pushed outward smoothly (radial warp k=0.3, gloves masked so they do not move).
+  Pen opening goes through the neck floor, about 22x28 mm (430 mm2). Walls >= 2 mm (except the model's own collar V edge, 1.2-1.5 mm).
+  Same supports as the original model.
+- Tried thickening the collar from the inside: the inside of the neck looked bad, so it was dropped.
+- The overall image was sent. Waiting for the owner's OK. No print files yet (owner: not now). Files stay in scratch (customer/Meshy data are not in git).
