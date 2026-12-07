@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - doctor trophy (customer): Meshy model split, CAD base, gloves coloured by the owner (files private)
+- Owner's Meshy 3MF (headless doctor on round base, spine, books + stethoscope) scaled x2 (176 dia, 150 tall). Figure / spine / books repaired with pymeshfix; base redrawn in CAD as 4 stacked rings pinned with 4.4 pegs in 4.55 holes (gold / black / gold / black) + curved gold name plate with through-cut Arabic name (black shows behind), captured in a slot under the upper ring. Figure hollowed as a shallow pen holder (opening ~405 mm2, depth ~49 mm). Stethoscope redrawn as a 4 mm tube on the Meshy path.
+- Gloves: automatic colouring from the picture failed several times (Meshy arms differ from the picture). Final = owner painted the gloves himself in Blender (OBJ with Blue / Gold materials); stray gold specks removed by face erosion + reconstruction. Lesson: for colour boundaries let the owner mark directly ON the model render, or paint in Blender; do not map marks from the reference picture.
+- Renders with three.js (Playwright, routed files, no server). print_test per part: only expected supports (figure arms, spine) and plate letter bridges. Not sliced; nothing committed (customer + third-party files).
+- Left: owner decides on spine black discs / shoes; final 3MF plates (gold A+plate+spine, gold C+pins, black B+D, figure+books multi-colour) and slicing when he asks.
+
 ## 2026-12-07 (cloud) - doctor gift: 6 flat concept sketches (no head), not committed
 - Customer asked for an AI-image trophy of a surgeon (realistic figure). Proposed head-free ideas instead: golden gloved hands with scalpel, masked doctor figure, caduceus trophy, backlit desk sign (reuses the plaque box), surgical-lamp LED desk light, instrument-tray pen holder. All share a black base + gold name plate with ECG line.
 - Flat 2D concept sheet made (HTML/SVG -> PNG, scratchpad only, customer name inside so not in git).
