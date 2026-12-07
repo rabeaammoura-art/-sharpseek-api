@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - lamp: first 150 mm parametric set (files private, cad/out)
+- Owner approved the concept at 150 mm. Generator + 5 parts built in git-ignored cad/out (STEP for the CAD parts, STL for all), all watertight, print_test with no blocking problems.
+- CLI PLA: main printed part 3h48m at 0.16 (4h43m at 0.12); other four parts about 3h30m total. Price sheet missing in cloud.
+- Left: owner OK on one geometry change (flat bottom instead of a separate bottom cap), real photos, test print.
+
 ## 2026-12-07 (cloud) - new lamp idea: architecture proposal only
 - Owner asked for a rotating photo lamp concept; engineering analysis and recommended architecture given in chat (details kept out of git).
 - Nothing modelled yet. Left: owner approval of the architecture and open choices (size, photo count, power), then perspective drawing, then CAD.
