@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - lamp v2: owner's own LED board instead of a strip (files private, cad/out)
+- Owner uses the same USB LED as the Dome of the Rock lamp (D50 round board, warm + white, inline switch). Post top = holder ring ID 51 + pin 4.8 + open cable slot (post, holder, under the base) so the plug never passes a hole; diffuser D57; bore 60.6 on boss 60.
+- Assembly check: 0 overlap between all 5 parts, lift-off clear. CLI PLA: base 1h32m, post 34m, diffuser 26m (belt 3h48m at 0.16, cap 56m unchanged).
+- Left: owner OK on flat bottom, real photos, test print (check that the lower photo band is bright enough).
+
 ## 2026-12-07 (cloud) - lamp: first 150 mm parametric set (files private, cad/out)
 - Owner approved the concept at 150 mm. Generator + 5 parts built in git-ignored cad/out (STEP for the CAD parts, STL for all), all watertight, print_test with no blocking problems.
 - CLI PLA: main printed part 3h48m at 0.16 (4h43m at 0.12); other four parts about 3h30m total. Price sheet missing in cloud.
