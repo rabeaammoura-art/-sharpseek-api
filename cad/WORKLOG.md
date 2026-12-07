@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - lamp v5: last photo enlarged and cleaned (private files)
+- Owner asked to enlarge and improve the sunglasses photo: tighter crop (head + shoulders), face sharpened and lifted, background blurred and darkened, blue clothes lighter in grey. print_test 0 problems, CLI 0.20 fast 7h35m / 167 g.
+- Left: owner's test print.
+
 ## 2026-12-07 (cloud) - lamp v4: owner's 5 photos on the sphere (photos and files private, cad/out)
 - 5 photos (owner's order), crops with a feather overlap so the joins crossfade real pixels (no smear). Flat lit preview made; print_test 0 problems.
 - Real photos made the slice much slower than the test cards (CLI 0.16: 10h27m; ~2M tiny wall segments, acceleration bound). Best found: 0.20 layer + accel 10000 + smooth 150 + no overhang slow-down = 7h40m / 168 g; 0.16 same settings 9h17m. Pitch 0.6 / resolution / classic walls did not help.
