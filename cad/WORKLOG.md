@@ -796,3 +796,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - New `--regions`: every closed area (dress pieces + background inside the ring) is its own part, flush with the face, 1.0 mm deep, all in slot 1 (black TPU); fez red slot 2; white ready in slot 3. Lines stay V grooves in the body TPU (`--lines-in-body`).
 - Sent `coaster_dervish4_areas.3mf` (4 coasters, one file). Left: owner colours + prints; time from his GUI.
 - Later: owner painted the target in Studio = whole figure white. Sent `coaster_dervish4_white_dress.3mf` (`--dress-fill 1.0 --fill-close 4 --lines-in-body`, slots 1 black TPU / 2 red / 3 white). Left: owner prints, reports time and look.
+
+## 2026-12-07 (cloud) - private lamp project: 3D simulation
+- Built a three.js simulation (private files in cad/out, not in git): assembled, exploded, section, lit views, rotation GIF and assembly GIF.
+- Left: owner's test print (inside of the dome, lower-band light, bearing feel).
