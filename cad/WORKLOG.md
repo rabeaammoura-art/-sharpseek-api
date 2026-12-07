@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - lamp v6: all photos cleaned for the lithophane (private files)
+- Same treatment as photo 5 on photos 1-4 (person sharpened and lifted, background blurred and darkened); photo 3 cropped tighter. Before/after lit comparison made. print_test 0 problems, CLI 0.20 fast 7h17m / 166 g.
+- Left: owner's test print.
+
 ## 2026-12-07 (cloud) - lamp v5: last photo enlarged and cleaned (private files)
 - Owner asked to enlarge and improve the sunglasses photo: tighter crop (head + shoulders), face sharpened and lifted, background blurred and darkened, blue clothes lighter in grey. print_test 0 problems, CLI 0.20 fast 7h35m / 167 g.
 - Left: owner's test print.
