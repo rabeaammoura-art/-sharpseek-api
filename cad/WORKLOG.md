@@ -800,3 +800,6 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-12-07 (cloud) - private lamp project: 3D simulation
 - Built a three.js simulation (private files in cad/out, not in git): assembled, exploded, section, lit views, rotation GIF and assembly GIF.
 - Left: owner's test print (inside of the dome, lower-band light, bearing feel).
+
+## 2026-12-07 (cloud) - private lamp project: one-plate file
+- All parts on one H2D plate in a single 3MF (private, cad/out). CLI estimate about 10h42m. Post overhangs made steeper.
