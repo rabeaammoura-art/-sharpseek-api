@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - lamp v3: one-piece closed sphere (files private, cad/out)
+- Owner: print the sphere closed in one piece like the ones he has seen; if the top sags inside, add a cap later (cap code kept, flag top_closed=False).
+- Plain 2.0 mm dome above +45 deg printed with the photo belt; cap, lugs and notches removed. Watertight, print_test 0 problems, slicer no warning. CLI PLA 0.16: 4h39m / 156 g (was belt 3h48m + cap 56m). Set total about 7h11m.
+- Left: real photos, test print (look at the inside of the dome and the lower photo band).
+
 ## 2026-12-07 (cloud) - lamp v2: owner's own LED board instead of a strip (files private, cad/out)
 - Owner uses the same USB LED as the Dome of the Rock lamp (D50 round board, warm + white, inline switch). Post top = holder ring ID 51 + pin 4.8 + open cable slot (post, holder, under the base) so the plug never passes a hole; diffuser D57; bore 60.6 on boss 60.
 - Assembly check: 0 overlap between all 5 parts, lift-off clear. CLI PLA: base 1h32m, post 34m, diffuser 26m (belt 3h48m at 0.16, cap 56m unchanged).
