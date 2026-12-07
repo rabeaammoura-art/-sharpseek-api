@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - doctor gift: 6 flat concept sketches (no head), not committed
+- Customer asked for an AI-image trophy of a surgeon (realistic figure). Proposed head-free ideas instead: golden gloved hands with scalpel, masked doctor figure, caduceus trophy, backlit desk sign (reuses the plaque box), surgical-lamp LED desk light, instrument-tray pen holder. All share a black base + gold name plate with ECG line.
+- Flat 2D concept sheet made (HTML/SVG -> PNG, scratchpad only, customer name inside so not in git).
+- Left: owner/customer picks 1-2 ideas, then CAD + slicing + price.
+
 ## 2026-12-07 (cloud) - lamp v7: owner's proven printed turntable as the bearing (private files)
 - Owner asked for a real bearing and for proven designs (no inventing). He supplied a turntable 3MF (D120 x 12, 6 barrel rollers D10 x 12 on cage spokes, about 2 h on H2D). Its rollers and cage are reused (cage hub opened to ring ID 39.6 for our hub); our base got its roller pocket (r 58, floor at z 25) + hub D38; new disk D120 x 2 (hole 38.8, sphere centring ring 60, 3 keys into 3 holes in the sphere floor).
 - Assembly check 0 overlap; print_test: only the known cable-slot bridge and post cone. CLI: base 1h49m, disk 32m, post 36m, diffuser 26m, cage 4m, rollers 11m; sphere about 7h17m. Total height 165 mm.
