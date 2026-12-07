@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-07 (cloud) - lamp v4: owner's 5 photos on the sphere (photos and files private, cad/out)
+- 5 photos (owner's order), crops with a feather overlap so the joins crossfade real pixels (no smear). Flat lit preview made; print_test 0 problems.
+- Real photos made the slice much slower than the test cards (CLI 0.16: 10h27m; ~2M tiny wall segments, acceleration bound). Best found: 0.20 layer + accel 10000 + smooth 150 + no overhang slow-down = 7h40m / 168 g; 0.16 same settings 9h17m. Pitch 0.6 / resolution / classic walls did not help.
+- Left: owner's test print (dome inside, lower band brightness, face detail at 0.20).
+
 ## 2026-12-07 (cloud) - lamp v3: one-piece closed sphere (files private, cad/out)
 - Owner: print the sphere closed in one piece like the ones he has seen; if the top sags inside, add a cap later (cap code kept, flag top_closed=False).
 - Plain 2.0 mm dome above +45 deg printed with the photo belt; cap, lugs and notches removed. Watertight, print_test 0 problems, slicer no warning. CLI PLA 0.16: 4h39m / 156 g (was belt 3h48m + cap 56m). Set total about 7h11m.
