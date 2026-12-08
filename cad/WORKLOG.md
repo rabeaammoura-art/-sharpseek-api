@@ -830,3 +830,8 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Name was hard to read (cut-through letters). Mock-up: solid gold plate with raised black letters and ECG (1.0 mm proud, 0.4 mm keyed in).
   This makes the plate 2 colours (scratch plate2.py).
 - Image sent. Waiting for the owner's OK. No print files yet.
+
+## 2026-12-08 (cloud) — doctor trophy: owner approved
+- Approved: body (v5: rounded shoulders, neck pushed outward, opening 22x28), complete Meshy stethoscope with core, gold plate with raised black name.
+- Approved files are kept in the cloud scratch folder `approved_2026-12-08` only (customer + Meshy data, not in git).
+- Next: print plates + prime tower + time/cost (/3d-print-test, then /3d-cost), only after the owner says go.
