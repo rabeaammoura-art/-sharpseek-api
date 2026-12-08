@@ -855,3 +855,8 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Print test: same islands/overhangs as the original (gloves/arms need tree supports). Painted 3MF (blue + gold gloves, nozzle map 1,2) slices 3h36m, 78 g PLA.
 - Render next to the teacher sent to the owner. Files kept in the session scratchpad only (customer work, not in git).
 - Left: owner approval of x1.4; base redesign only if the owner asks; pricing needs the filament sheet.
+
+## 2026-12-08 (cloud) doctor trophy: x1.4 print files with the new long base
+- Owner approved the long stadium base concept (230 x 115 mm, 34 mm high: gold plinth 6 + black body 28, flat gold name plate with raised black letters on the front, black disc + socket for the spine). Spine and books/stethoscope scaled x1.4; books pin holes re-drilled to the standard 4.55 mm, 4.4 x 12 pins (6 printed).
+- 3 plates (nozzle map 1,2,1,1, PLA, supports): P1 doctor blue+gold 3h36m 78 g; P2 books brown + stethoscope + spine gold 4h09m 81 g; P3 base black+gold + pins 3h55m 227 g. Total ~11h40m CLI. Spine on the doctor plate cost +4 h of nozzle swaps, so it moved to the books plate.
+- Files only in the session scratchpad (customer work). Left: real print; pricing needs the filament sheet.
