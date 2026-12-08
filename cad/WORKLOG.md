@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-08 (cloud) - Meshy replacement: picture -> 3D with free TRELLIS
+- New `cad/image_to_3d.py`: picture -> TRELLIS Hugging Face space (owner's free HF account, 5 min ZeroGPU/day, token saved as a proxy secret for trellis-community-trellis.hf.space; do not pass a token in code) -> Z-up, scaled, voxel remesh to one watertight body, preview PNG.
+- Tested on the space's example elephant: 80 mm tall, watertight, 1 body. Hunyuan3D-2 space hung with the token; not used.
+- Left: owner sends a real Meshy job to compare; run /3d-print-test + /3d-cost on results; laptop GPU option still open.
+
 ## 2026-12-08 (cloud) - tool decision: scripts vs Fusion (SolidCraft rejected)
 - Owner asked about SolidCraft (free open-source CAD with an MCP server). Decided not to use it: new and unproven, and Fusion is already connected.
 - Rule: repeated products that change only by text/numbers (plaque, bookmarks) stay Python generators (free, fast, in git). New mechanical parts and one-off customer parts go to Fusion, saved in git as STEP plus a short parameters note.
