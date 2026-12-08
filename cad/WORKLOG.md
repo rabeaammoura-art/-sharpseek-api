@@ -866,3 +866,8 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Print set = P1 doctor (legs cavity) + P2 books/stethoscope/spine x1.4 + P3 long base + pins. Spine x1.2 option (saves ~30 min) offered, not chosen yet.
 - Owner chose the spine at x1.2 (0.20 layer): body scaled x1.2, rod kept at the x1.4 diameter (9.8 mm) and depth so the base socket is unchanged. P2 now 3h38m 68 g. Total set ~11h16m CLI.
 - Owner: too many supports on P2. Spine now printed lying on its hidden back side (+y down, rod bottom flattened 0.4 mm): all spine supports land on the hidden side, visible side clean. P2 3h40m 63 g, support time 16 -> 10 min. Books lying on their back was tried: 5h04m, rejected. Stethoscope loops still need tree supports.
+
+## 2026-12-08 (cloud) second order: female doctor "angel" pen holder (concept)
+- Customer wants the same trophy for a female doctor. Owner brought MakerWorld models (owner says licences cleared with the designers): chose the zipper scrub-jacket torso, added the teacher's skirt under it, and the wings cut from an angel model (x1.5) on the back. Colours: cool pink body, gold wings.
+- Times at 12.3 cm: one piece 2 colours 7h14m 136 g; separately body 3h31m + wings lying flat 2h27m = 5h58m (separate wings would need a dovetail mount, not drawn yet).
+- Customer render sent. Files only in the session scratchpad (third-party models). Left: owner's choice one piece vs separate, final size (doctor height?), base layout/name.
