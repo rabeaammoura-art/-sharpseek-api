@@ -843,3 +843,9 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
   - P3: B + D + name plate. CLI 3h33m, 136 g.
 - Total CLI time is about 11h. The Bambu Studio GUI time is the reference: it may be longer.
 - Sent to the owner as doctor_trophy_print.zip (cloud scratch only). No cost yet: the price sheet is missing in this session.
+
+## 2026-12-08 (cloud) — doctor trophy: size against the teacher pen holder
+- Owner said the doctor looks like a dwarf. Teacher file (owner upload, not in git): bust 89 x 60 x 110 mm on a 116 x 76 x 14 base, opening ~1170 mm2.
+- Bodies only, same slice settings: teacher 2h44m / 87 g; doctor now 1h33m / 35 g (with gold gloves 1h54m). Most of the 11 h was the base rings and drum, not the bodies.
+- Doctor x1.4 = 75 x 67 x 143 mm, 3h15m / 81 g in one colour (gloves add about 20 min). Side-by-side renders sent (Blender Cycles via pip bpy 5.3 in the scratch venv).
+- Owner: the base will be redesigned completely if needed. Waiting for the owner's OK on x1.4.
