@@ -43,6 +43,7 @@ def make_printable(glb, height, voxel):
     parts = m.split(only_watertight=False)
     if len(parts) > 1:
         m = max(parts, key=lambda b: abs(b.volume))
+    trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=-0.53, iterations=15)  # remove voxel steps, keeps volume
     m.apply_translation([-m.centroid[0], -m.centroid[1], -m.bounds[0][2]])
     return m
 
@@ -68,7 +69,7 @@ if __name__ == "__main__":
     p.add_argument("image"); p.add_argument("out")
     p.add_argument("--height", type=float, default=80, help="model height in mm")
     p.add_argument("--seed", type=int, default=1)
-    p.add_argument("--voxel", type=float, default=0.35, help="remesh detail in mm (smaller = finer, slower)")
+    p.add_argument("--voxel", type=float, default=0.25, help="remesh detail in mm (smaller = finer, slower)")
     p.add_argument("--glb", help="skip generation, use this GLB")
     a = p.parse_args()
     glb = a.glb or generate(a.image, a.out, a.seed)
