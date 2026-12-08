@@ -860,3 +860,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Owner approved the long stadium base concept (230 x 115 mm, 34 mm high: gold plinth 6 + black body 28, flat gold name plate with raised black letters on the front, black disc + socket for the spine). Spine and books/stethoscope scaled x1.4; books pin holes re-drilled to the standard 4.55 mm, 4.4 x 12 pins (6 printed).
 - 3 plates (nozzle map 1,2,1,1, PLA, supports): P1 doctor blue+gold 3h36m 78 g; P2 books brown + stethoscope + spine gold 4h09m 81 g; P3 base black+gold + pins 3h55m 227 g. Total ~11h40m CLI. Spine on the doctor plate cost +4 h of nozzle swaps, so it moved to the books plate.
 - Files only in the session scratchpad (customer work). Left: real print; pricing needs the filament sheet.
+
+## 2026-12-08 (cloud) doctor trophy: deeper pen cavity (owner's sketch)
+- Pen cavity now continues down into both legs (2 mm walls, rounded bottoms at z 80 build frame): pen depth 9.3 cm from the neck floor (was 6.3). Owner approved the cut-away picture. P1 doctor 3h43m 77 g (+7 min from more slow inner walls).
+- Print set = P1 doctor (legs cavity) + P2 books/stethoscope/spine x1.4 + P3 long base + pins. Spine x1.2 option (saves ~30 min) offered, not chosen yet.
