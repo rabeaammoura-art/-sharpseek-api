@@ -864,3 +864,4 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-12-08 (cloud) doctor trophy: deeper pen cavity (owner's sketch)
 - Pen cavity now continues down into both legs (2 mm walls, rounded bottoms at z 80 build frame): pen depth 9.3 cm from the neck floor (was 6.3). Owner approved the cut-away picture. P1 doctor 3h43m 77 g (+7 min from more slow inner walls).
 - Print set = P1 doctor (legs cavity) + P2 books/stethoscope/spine x1.4 + P3 long base + pins. Spine x1.2 option (saves ~30 min) offered, not chosen yet.
+- Owner chose the spine at x1.2 (0.20 layer): body scaled x1.2, rod kept at the x1.4 diameter (9.8 mm) and depth so the base socket is unchanged. P2 now 3h38m 68 g. Total set ~11h16m CLI.
