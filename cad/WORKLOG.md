@@ -849,3 +849,9 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Bodies only, same slice settings: teacher 2h44m / 87 g; doctor now 1h33m / 35 g (with gold gloves 1h54m). Most of the 11 h was the base rings and drum, not the bodies.
 - Doctor x1.4 = 75 x 67 x 143 mm, 3h15m / 81 g in one colour (gloves add about 20 min). Side-by-side renders sent (Blender Cycles via pip bpy 5.3 in the scratch venv).
 - Owner: the base will be redesigned completely if needed. Waiting for the owner's OK on x1.4.
+
+## 2026-12-08 (cloud) doctor trophy: figure rebuilt at x1.4
+- Rebuilt the headless doctor at x1.4 (75 x 67 x 143 mm) from the approved v5 method: neck opening now ~3.0 x 3.9 cm, cavity walls checked (fixed a thin spot on the shoulder slope by eroding against both section planes), watertight, one piece.
+- Print test: same islands/overhangs as the original (gloves/arms need tree supports). Painted 3MF (blue + gold gloves, nozzle map 1,2) slices 3h36m, 78 g PLA.
+- Render next to the teacher sent to the owner. Files kept in the session scratchpad only (customer work, not in git).
+- Left: owner approval of x1.4; base redesign only if the owner asks; pricing needs the filament sheet.
