@@ -835,3 +835,11 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Approved: body (v5: rounded shoulders, neck pushed outward, opening 22x28), complete Meshy stethoscope with core, gold plate with raised black name.
 - Approved files are kept in the cloud scratch folder `approved_2026-12-08` only (customer + Meshy data, not in git).
 - Next: print plates + prime tower + time/cost (/3d-print-test, then /3d-cost), only after the owner says go.
+
+## 2026-12-08 (cloud) — doctor trophy: print files
+- 3 plates in PLA, 2 colours each, one colour per H2D nozzle (no filament swap). Slots: 1 blue, 2 gold, 3 black, 4 brown; nozzle map 1,2,1,1.
+  - P1: figure (gold gloves painted on the mesh) + C ring + spine. CLI 5h07m, 82 g.
+  - P2: books + stethoscope inside the A ring + 15 pins lying flat. CLI 2h16m, 60 g.
+  - P3: B + D + name plate. CLI 3h33m, 136 g.
+- Total CLI time is about 11h. The Bambu Studio GUI time is the reference: it may be longer.
+- Sent to the owner as doctor_trophy_print.zip (cloud scratch only). No cost yet: the price sheet is missing in this session.
