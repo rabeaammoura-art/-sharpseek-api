@@ -29,3 +29,10 @@
 - Bigger coloured plaques would need: two half-plates joined, or a single-colour print (no tower).
 
 - **100 % infill through the CLI:** `--set sparse_infill_density=100%` alone fails ("Invalid parameter value(s)", 0h00m); add `--set sparse_infill_pattern=zig-zag`.
+
+## Scarf seam for smooth round parts (owner 2026-12-11, use by default on spheres / cylinders)
+- Bambu Studio: Process > Quality > Seam: Scarf joint seam = **External** (outer wall only), Conditional scarf joint = **off**,
+  Scarf start height = **30%**. Same idea in the filament settings (from the owner's video): scarf seam type "Contour and hole",
+  start height 30%, slope gap 40%, length 2 mm.
+- CLI keys: `seam_slope_type=external seam_slope_conditional=0 seam_slope_start_height=30% seam_slope_inner_walls=0`.
+- Cost: +3 min on a 7h20m sphere, same grams.
