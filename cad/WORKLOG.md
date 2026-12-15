@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - origami swallows key holder: 3D v1 (owner said "start the 3D")
+- `cad/swallows/swallows3d.py PICTURE OUTDIR`: birds split into parts by fold lines measured on the picture (far wing, tail, body, head, near wing); each part = faceted roof (slope K=0.5, outer edge 2 mm, fold steps 2 mm per level) = origami look; birds lifted above the branch where they cross it; branch rounded R4 (5.2 mm); 4 hooks = twig stems + outward J arm (20 mm out, 50 deg inner face, no supports); 2 hidden keyhole slots (head 9, slot 4.5, lip 2, cavity 3.2) at the thickest spots: left bird (72, 67) and right bird (196.5, 105) mm = different heights -> `drill_template.pdf` 1:1. Renders from the real meshes (render_front / render_3q).
+- 250 x 149 x 20 mm, gold 3 bodies + bronze 4 bodies (branch split by the tails, bonded to the gold), both watertight. print_test: 0 problems (note: tail tips < 0.7 mm).
+- `cad/swallows/make_3mf.py`: slot 1 gold (left nozzle), slot 2 bronze (right nozzle), tower at (155, 235). CLI, PLA Silk both, 2 nozzles: 0.20 = 3h14m / 64 g; 0.24 = 2h55m / 63 g; 0.28 = 2h40m. No price sheet in this session (no cost).
+- Left: owner checks the GUI time, colours in stock (silk gold?), first print; a common height for both keyholes would need thicker birds.
+
 ## 2026-12-15 (cloud) - origami swallows key holder (idea 11 from the owner's 20-concept sheet): flat 2D v1
 - Owner picked idea 11 and sent a GPT picture (not in git). Owner OK'd my defaults: 250 mm wide, 4 hooks, 2 colours (silk gold birds, bronze/walnut branch).
 - New `cad/swallows/swallows_flat.py PICTURE OUTDIR`: birds = picture mask inside measured lasso polygons (straight tail edges continued through the branch), branch = rest; picture hooks (too thin, ~1.6 mm) replaced by our 8 mm J hooks, 20 mm drop. Size 250 x 148 mm. Writes flat.png / overlay.png / shapes.json (mm).

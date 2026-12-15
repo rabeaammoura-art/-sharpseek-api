@@ -67,8 +67,10 @@ def build(pic, width_mm):
     for cx, yb in HOOKS:
         w, d = HOOK_W / S, HOOK_DROP / S
         hooks.append(unary_union([box(cx - w / 2, yb - 8, cx + w / 2, yb + d - w / 2), Point(cx, yb + d - w / 2).buffer(w / 2, 24)]))
+    branch_only = branch
     branch = unary_union([branch] + hooks)
-    return dict(S=S, origin=(x0, y1), size=(x1 - x0, y1 - y0), birds=birds, branch=branch, hooks=hooks)
+    return dict(S=S, origin=(x0, y1), size=(x1 - x0, y1 - y0), birds=birds, branch=branch, hooks=hooks,
+                branch_only=branch_only, fg=FG)
 
 
 def draw(geoms_cols, size, out, bg=None, scale=1.0, outline=None):
