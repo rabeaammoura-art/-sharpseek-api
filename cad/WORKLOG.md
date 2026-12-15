@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - fjord / horse / cabin triptych 3MF (owner's file, NOT in git): print test
+- 3 panels ~170 x 240 x 3 mm placed side by side (538 mm: one panel per plate). Each body connected, only 6 non-manifold edges + 4 specks < 1 mm2 on the right panel.
+- Cheap repair: 2D section re-extruded 3 mm -> watertight; print_test 0 problems on all 3.
+- CLI PLA 0.28 + 1 wall: left 2h12m / 46 g, centre 1h29m / 32 g, right 2h08m / 45 g (total 5h51m / 122 g). Sliced 3MFs sent to the owner.
+- Left: real print; mountain set still waits for the owner's first panel test.
+
 ## 2026-12-15 (cloud) - mountain line-art wall triptych (owner's picture, files NOT in git)
 - Traced the 3 panels from the owner's picture (low-res 1774 px), each 240 x 315 x 3 mm, frame 4.5 mm, thin lines thickened to ~2 mm, loose pieces joined (new 2 mm hill line under the left tree row). Each panel = one piece.
 - Owner rejected the two-colour version (trees green): single colour black only.
