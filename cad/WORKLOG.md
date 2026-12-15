@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - cabin triptych wall art (owner's picture, not in git): one-colour cut-out panels
+- New `cad/wallart/cutout_panels.py`: line-art picture -> traced cut-out panels (thin lines thickened to 0.8 mm, islands bridged to the frame, STL per panel + flat preview). Owner chose cut-out, one colour, max size.
+- 3 panels 162-164 x 315 x 2.0 mm (315 = max height on the H2D bed). print_test 0 problems on all 3.
+- CLI PLA, 0.25 layer, 1 wall, no skirt/brim: 3h42m / 4h09m / 3h59m (about 70 g each, ~12 h total). 3 mm thick was 7h36m per panel. Speed settings changed nothing; wall_loops=1 saved 37 min.
+- Left: owner's test print of one panel (check stiffness at 2 mm); hang on nails through the frame gaps.
+
 ## 2026-12-15 (cloud) - wolf logo ("wolf.3mf", owner's file, not in git): print test
 - Flat wolf-head logo, 0.4 mm thick (2 layers at 0.2), slot 6 = TPU 95A HF in the file. print_test: 0 problems, 1 note: thin details (< 0.7 mm: teeth, eye, fur tips) may vanish.
 - CLI (TPU 95A HF): about 2 min / 0.3 g. Price sheet missing in this session. Left: owner decides on thicker / bigger if the details matter.
