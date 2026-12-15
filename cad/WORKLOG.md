@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - more wall-art triptych ideas: GPT prompts
+- `cad/wallart/GPT_PROMPTS.md`: base prompt with cut-out rules (bold lines, everything joined to the frame, 3 panels 1:2) + 8 scenes (Petra, Wadi Rum, Al-Aqsa, Ramadan, Arabian horses, olive grove, Aqaba, Roman theatre).
+- Left: owner makes the pictures in GPT and sends them; trace each with `cutout_panels.py`. Ramadan 2027 (~8 Feb) is the nearest season.
+
 ## 2026-12-15 (cloud) - cabin triptych wall art (owner's picture, not in git): one-colour cut-out panels
 - New `cad/wallart/cutout_panels.py`: line-art picture -> traced cut-out panels (thin lines thickened to 0.8 mm, islands bridged to the frame, STL per panel + flat preview). Owner chose cut-out, one colour, max size.
 - 3 panels 162-164 x 315 x 2.0 mm (315 = max height on the H2D bed). print_test 0 problems on all 3.
