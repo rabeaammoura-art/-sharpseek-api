@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - wolf logo ("wolf.3mf", owner's file, not in git): print test
+- Flat wolf-head logo, 0.4 mm thick (2 layers at 0.2), slot 6 = TPU 95A HF in the file. print_test: 0 problems, 1 note: thin details (< 0.7 mm: teeth, eye, fur tips) may vanish.
+- CLI (TPU 95A HF): about 2 min / 0.3 g. Price sheet missing in this session. Left: owner decides on thicker / bigger if the details matter.
+
 ## 2026-12-15 (cloud) - E36 air scoop ("E36_air_maker.3mf", third-party file, not in git): fit on the H2D
 - File = air-only version (scoop replaces the left headlight), 5 plates: scoop housing L/R, 2 turn-signal brackets + small clip, 3.5" hose adapter. print_test: small parts clean; housing 208 x 222 x 333 mm is taller than the H2D (325 right / 320 left nozzle), 12 non-manifold edges (no holes, slicer copes), big internal overhangs.
 - Orientations sliced (CLI, ASA-CF, tree supports): on its back 48h11m / 750 g (slim trees; normal trees leave the nozzle area), on its front 54h13m / 820 g, **tilted 19 deg standing 25h33m / 568 g** (302 x 222 x 316, left nozzle) -> recommended.
