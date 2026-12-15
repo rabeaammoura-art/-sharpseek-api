@@ -11,6 +11,19 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - CLI PLA, 0.25 layer, 1 wall, no skirt/brim: 3h42m / 4h09m / 3h59m (about 70 g each, ~12 h total). 3 mm thick was 7h36m per panel. Speed settings changed nothing; wall_loops=1 saved 37 min.
 - Left: owner's test print of one panel (check stiffness at 2 mm); hang on nails through the frame gaps.
 
+## 2026-12-15 (cloud) - fjord / horse / cabin triptych 3MF (owner's file, NOT in git): print test
+- 3 panels ~170 x 240 x 3 mm placed side by side (538 mm: one panel per plate). Each body connected, only 6 non-manifold edges + 4 specks < 1 mm2 on the right panel.
+- Cheap repair: 2D section re-extruded 3 mm -> watertight; print_test 0 problems on all 3.
+- CLI PLA 0.28 + 1 wall: left 2h12m / 46 g, centre 1h29m / 32 g, right 2h08m / 45 g (total 5h51m / 122 g). Sliced 3MFs sent to the owner.
+- Max size (owner asked): XY x1.30, thickness 3 mm kept -> ~220-228 x 312 mm (diagonal gives no gain). CLI 0.28 + 1 wall: 3h11m / 2h08m / 3h03m = 8h22m / 202 g; print_test 0 problems.
+- Left: real print; mountain set still waits for the owner's first panel test.
+
+## 2026-12-15 (cloud) - mountain line-art wall triptych (owner's picture, files NOT in git)
+- Traced the 3 panels from the owner's picture (low-res 1774 px), each 240 x 315 x 3 mm, frame 4.5 mm, thin lines thickened to ~2 mm, loose pieces joined (new 2 mm hill line under the left tree row). Each panel = one piece.
+- Owner rejected the two-colour version (trees green): single colour black only.
+- print_test: 0 problems on all 3. CLI PLA 0.20: 5h02m / 5h45m / 5h13m (~71-81 g each). 0.28 layers + 1 wall: mid 3h58m.
+- STLs sent to the owner (scratch only). Left: owner picks speed settings (0.28 / thinner 2 mm), first print of one panel, hanging = top frame bar on 2 nails (no holes added).
+
 ## 2026-12-15 (cloud) - wolf logo ("wolf.3mf", owner's file, not in git): print test
 - Flat wolf-head logo, 0.4 mm thick (2 layers at 0.2), slot 6 = TPU 95A HF in the file. print_test: 0 problems, 1 note: thin details (< 0.7 mm: teeth, eye, fur tips) may vanish.
 - CLI (TPU 95A HF): about 2 min / 0.3 g. Price sheet missing in this session. Left: owner decides on thicker / bigger if the details matter.
