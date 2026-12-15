@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - origami swallows key holder (idea 11 from the owner's 20-concept sheet): flat 2D v1
+- Owner picked idea 11 and sent a GPT picture (not in git). Owner OK'd my defaults: 250 mm wide, 4 hooks, 2 colours (silk gold birds, bronze/walnut branch).
+- New `cad/swallows/swallows_flat.py PICTURE OUTDIR`: birds = picture mask inside measured lasso polygons (straight tail edges continued through the branch), branch = rest; picture hooks (too thin, ~1.6 mm) replaced by our 8 mm J hooks, 20 mm drop. Size 250 x 148 mm. Writes flat.png / overlay.png / shapes.json (mm).
+- Plan for 3D (not built): back on the bed, branch low relief, birds raised with low-poly origami facets, J hooks as in the car key holder, 2 hidden keyhole slots in the left/right bird bodies.
+- Left: owner's marks on flat v1, then 3D, print_test, cost. Nothing sliced.
+
 ## 2026-12-15 (cloud) - more wall-art triptych ideas: GPT prompts
 - `cad/wallart/GPT_PROMPTS.md`: base prompt with cut-out rules (bold lines, everything joined to the frame, 3 panels 1:2) + 8 scenes (Petra, Wadi Rum, Al-Aqsa, Ramadan, Arabian horses, olive grove, Aqaba, Roman theatre).
 - Left: owner makes the pictures in GPT and sends them; trace each with `cutout_panels.py`. Ramadan 2027 (~8 Feb) is the nearest season.
