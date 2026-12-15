@@ -9,6 +9,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - File = air-only version (scoop replaces the left headlight), 5 plates: scoop housing L/R, 2 turn-signal brackets + small clip, 3.5" hose adapter. print_test: small parts clean; housing 208 x 222 x 333 mm is taller than the H2D (325 right / 320 left nozzle), 12 non-manifold edges (no holes, slicer copes), big internal overhangs.
 - Orientations sliced (CLI, ASA-CF, tree supports): on its back 48h11m / 750 g (slim trees; normal trees leave the nozzle area), on its front 54h13m / 820 g, **tilted 19 deg standing 25h33m / 568 g** (302 x 222 x 316, left nozzle) -> recommended.
 - bambu_slice.py: --set now parses JSON lists. Single-STL jobs still ignore filament_map (CLI auto-maps), so keep parts under 320 mm high for the left nozzle.
+- Speed-ups on the tilted scoop (CLI, ASA-CF): 0.24 layers + 2 walls + 10% = 22h22m / 514 g (best with 0.4); 0.28 was slower (25h46m). 0.6 nozzle 0.30 Standard = 19h13m / 713 g, with 2 walls + 10% = 18h12m / 677 g. The part itself is ~1.2 L of thick walls: a thinner shell is the only big saving (needs owner OK, third-party design).
 - Left: owner decides; first print in cheap filament to check the tilted print and fit on the car.
 
 ## 2026-12-15 (cloud) - log of an older long session: E30/E36 cupholder v10b, E30 vent v5, promo video (files NOT in git)
