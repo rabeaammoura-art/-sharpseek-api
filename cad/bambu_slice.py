@@ -178,7 +178,8 @@ def main():
     process = flatten("process", a.process)
     process["curr_bed_type"] = a.plate
     for kv in a.set:
-        k, _, v = kv.partition("="); process[k.strip()] = v.strip()
+        k, _, v = kv.partition("="); v = v.strip()
+        process[k.strip()] = json.loads(v) if v.startswith("[") else v   # lists, e.g. filament_map=["2"]
     if a.support:
         process.update(enable_support="1", support_type="tree(auto)")
     # "profile name=Sheet type" prices a slot with another stock-sheet type, e.g.
