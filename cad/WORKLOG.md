@@ -5,6 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - landmark key holder (owner's hometown mosque picture): plan + painting trials
+- Owner sent a GPT picture (not in git): framed relief of a stone mosque, olive trees, pink almond blossom, sea; walnut frame, gold lip, brass rail with 5 hooks; wants it "the same". Scene rectified out of the frame (perspective), mock drawings sent (scratch, not in git).
+- Plan shown: ZT-Forge painting + separate printed frame (Walnut PLA + Silk Gold lip and rail with 5 J hooks, 2 nozzles), painting held from the back with printed clips, no glue. Stack: Walnut #5C4033 TD1 / olive #6B7B3A TD2 / Wood #C9A877 TD2 / white #F2F2F2 TD5, base 0.64, top 1.6, colour mode, smooth 0 -> swaps at layers 8 / 9 / 13. Stock-only stacks (walnut/wood/white, +black) = sepia look, brown olives.
+- New (scratch only): pink accent on the 2nd nozzle for the blossoms. Mask = Lab hue < 58 deg, chroma > 8, L > 45, open/close 2 px, parts >= 12 px; per pixel best base level + 1-3 layers of pink #E8AFCF TD5 (dE in blossoms 5.1). Pink spans z 0.64-1.76 = 14 layers (nozzle switches there). Sea stays beige (a 6th colour does not fit with one AMS).
+- CLI (PLA Basic, one colour, 0.08, 100 % zig-zag, no swaps/tower): 230 x 166.5 = 6h28m / 45 g; 200 x 145 = 5h01m / 34 g. Pink, swaps, tower and frame not included. Walnut/Wood PLA at 0.08 untested; TD/hex are guesses -> a ~50 mm test patch first.
+- Left: owner's OK, size (200 recommended), olive green + light pink PLA (stock or buy); then frame drawing, band-split 3MF (one part per filament + pink part), slice with tower. Also: the 2026-11-20 stock list has Silk Gold -> swallows birds can be gold.
+
 ## 2026-12-15 (cloud) - origami swallows key holder: 3D v1 (owner said "start the 3D")
 - `cad/swallows/swallows3d.py PICTURE OUTDIR`: birds split into parts by fold lines measured on the picture (far wing, tail, body, head, near wing); each part = faceted roof (slope K=0.5, outer edge 2 mm, fold steps 2 mm per level) = origami look; birds lifted above the branch where they cross it; branch rounded R4 (5.2 mm); 4 hooks = twig stems + outward J arm (20 mm out, 50 deg inner face, no supports); 2 hidden keyhole slots (head 9, slot 4.5, lip 2, cavity 3.2) at the thickest spots: left bird (72, 67) and right bird (196.5, 105) mm = different heights -> `drill_template.pdf` 1:1. Renders from the real meshes (render_front / render_3q).
 - 250 x 149 x 20 mm, gold 3 bodies + bronze 4 bodies (branch split by the tails, bonded to the gold), both watertight. print_test: 0 problems (note: tail tips < 0.7 mm).
