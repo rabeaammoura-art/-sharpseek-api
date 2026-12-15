@@ -9,6 +9,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - 3 panels ~170 x 240 x 3 mm placed side by side (538 mm: one panel per plate). Each body connected, only 6 non-manifold edges + 4 specks < 1 mm2 on the right panel.
 - Cheap repair: 2D section re-extruded 3 mm -> watertight; print_test 0 problems on all 3.
 - CLI PLA 0.28 + 1 wall: left 2h12m / 46 g, centre 1h29m / 32 g, right 2h08m / 45 g (total 5h51m / 122 g). Sliced 3MFs sent to the owner.
+- Max size (owner asked): XY x1.30, thickness 3 mm kept -> ~220-228 x 312 mm (diagonal gives no gain). CLI 0.28 + 1 wall: 3h11m / 2h08m / 3h03m = 8h22m / 202 g; print_test 0 problems.
 - Left: real print; mountain set still waits for the owner's first panel test.
 
 ## 2026-12-15 (cloud) - mountain line-art wall triptych (owner's picture, files NOT in git)
