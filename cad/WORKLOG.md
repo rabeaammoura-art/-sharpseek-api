@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - Petra Treasury key holder: flat drawing v1 (owner's AI picture, not in git)
+- Owner chose: 200 x 220 mm, ONE colour, printed hooks (5 pegs with a 45 deg lip on a raised rail, my own design).
+- New `cad/petra/petra_flat.py`: clean parametric facade (columns, pediments, tholos, urn, frieze rosettes) measured on the picture, rock frame with horizontal sandstone strata (4 terraces 8-12.5 mm), niche back 5 mm, door 3 mm. Preview `cad/petra/preview/flat_v1.png`.
+- Left: owner's marks on the flat drawing -> then 3D, print test, cost. Nothing extruded yet.
+
 ## 2026-12-15 (cloud) - more wall-art triptych ideas: GPT prompts
 - `cad/wallart/GPT_PROMPTS.md`: base prompt with cut-out rules (bold lines, everything joined to the frame, 3 panels 1:2) + 8 scenes (Petra, Wadi Rum, Al-Aqsa, Ramadan, Arabian horses, olive grove, Aqaba, Roman theatre).
 - Left: owner makes the pictures in GPT and sends them; trace each with `cutout_panels.py`. Ramadan 2027 (~8 Feb) is the nearest season.
