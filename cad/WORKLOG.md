@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - E36 air scoop ("E36_air_maker.3mf", third-party file, not in git): fit on the H2D
+- File = air-only version (scoop replaces the left headlight), 5 plates: scoop housing L/R, 2 turn-signal brackets + small clip, 3.5" hose adapter. print_test: small parts clean; housing 208 x 222 x 333 mm is taller than the H2D (325 right / 320 left nozzle), 12 non-manifold edges (no holes, slicer copes), big internal overhangs.
+- Orientations sliced (CLI, ASA-CF, tree supports): on its back 48h11m / 750 g (slim trees; normal trees leave the nozzle area), on its front 54h13m / 820 g, **tilted 19 deg standing 25h33m / 568 g** (302 x 222 x 316, left nozzle) -> recommended.
+- bambu_slice.py: --set now parses JSON lists. Single-STL jobs still ignore filament_map (CLI auto-maps), so keep parts under 320 mm high for the left nozzle.
+- Left: owner decides; first print in cheap filament to check the tilted print and fit on the car.
+
 ## 2026-12-15 (cloud) - log of an older long session: E30/E36 cupholder v10b, E30 vent v5, promo video (files NOT in git)
 - Cupholder v10b (CadQuery, open tray slots, ribbed grip, folding support arm, stop clip): all checks passed on computer; H2D ASA one plate 0.20 = 3h03m / 66 g (CLI). Not printed yet.
 - Open risks: duct depth unknown (tray goes 144 mm inside), housing can rotate on the original vent pivot -> needs an anti-rotation lock. Owner must measure the duct first.
