@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - mountain line-art wall triptych (owner's picture, files NOT in git)
+- Traced the 3 panels from the owner's picture (low-res 1774 px), each 240 x 315 x 3 mm, frame 4.5 mm, thin lines thickened to ~2 mm, loose pieces joined (new 2 mm hill line under the left tree row). Each panel = one piece.
+- Owner rejected the two-colour version (trees green): single colour black only.
+- print_test: 0 problems on all 3. CLI PLA 0.20: 5h02m / 5h45m / 5h13m (~71-81 g each). 0.28 layers + 1 wall: mid 3h58m.
+- STLs sent to the owner (scratch only). Left: owner picks speed settings (0.28 / thinner 2 mm), first print of one panel, hanging = top frame bar on 2 nails (no holes added).
+
 ## 2026-12-15 (cloud) - wolf logo ("wolf.3mf", owner's file, not in git): print test
 - Flat wolf-head logo, 0.4 mm thick (2 layers at 0.2), slot 6 = TPU 95A HF in the file. print_test: 0 problems, 1 note: thin details (< 0.7 mm: teeth, eye, fur tips) may vanish.
 - CLI (TPU 95A HF): about 2 min / 0.3 g. Price sheet missing in this session. Left: owner decides on thicker / bigger if the details matter.
