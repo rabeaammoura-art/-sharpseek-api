@@ -5,6 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-15 (cloud) - log of an older long session: E30/E36 cupholder v10b, E30 vent v5, promo video (files NOT in git)
+- Cupholder v10b (CadQuery, open tray slots, ribbed grip, folding support arm, stop clip): all checks passed on computer; H2D ASA one plate 0.20 = 3h03m / 66 g (CLI). Not printed yet.
+- Open risks: duct depth unknown (tray goes 144 mm inside), housing can rotate on the original vent pivot -> needs an anti-rotation lock. Owner must measure the duct first.
+- E30 centre vent v5 print-in-place (2 prints, 2h12m / 40 g ASA CLI), untested; pivot gap 0.25 is the main risk.
+- Promo video 24 s (16:9 + 9:16) from the real STLs, plus a version with original synthesized music.
+- All files live only in the handoff zips sent to the owner (HANDOFF_CUPHOLDER_E30 part1/part2, HANDOFF_VENT_E30_v5, HANDOFF_VIDEO_promo); the cloud container that made them is gone. Left: first print of the housing alone (~1 h) to test fit and rotation.
+
 ## 2026-12-07 (cloud) - lamp v7: owner's proven printed turntable as the bearing (private files)
 - Owner asked for a real bearing and for proven designs (no inventing). He supplied a turntable 3MF (D120 x 12, 6 barrel rollers D10 x 12 on cage spokes, about 2 h on H2D). Its rollers and cage are reused (cage hub opened to ring ID 39.6 for our hub); our base got its roller pocket (r 58, floor at z 25) + hub D38; new disk D120 x 2 (hole 38.8, sphere centring ring 60, 3 keys into 3 holes in the sphere floor).
 - Assembly check 0 overlap; print_test: only the known cable-slot bridge and post cone. CLI: base 1h49m, disk 32m, post 36m, diffuser 26m, cage 4m, rollers 11m; sphere about 7h17m. Total height 165 mm.
