@@ -11,6 +11,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - bambu_slice.py: --set now parses JSON lists. Single-STL jobs still ignore filament_map (CLI auto-maps), so keep parts under 320 mm high for the left nozzle.
 - Speed-ups on the tilted scoop (CLI, ASA-CF): 0.24 layers + 2 walls + 10% = 22h22m / 514 g (best with 0.4); 0.28 was slower (25h46m). 0.6 nozzle 0.30 Standard = 19h13m / 713 g, with 2 walls + 10% = 18h12m / 677 g. The part itself is ~1.2 L of thick walls: a thinner shell is the only big saving (needs owner OK, third-party design).
 - Supports were the main cost (no supports = 14h18m). Searched all tilt directions: best = tilt 37 deg (phi 0) 271 x 314 x 315 + tree_slim + support_threshold_angle=20, 0.24 / 2 walls / 10% = **17h50m / 470 g** (5% infill 16h43m). Bound for thinning: no supports + 0% infill + no skins = 7h40m, so hollowing the thick walls would save only ~1-2 h more and risks unsupported roofs -> not done.
+- Bigger nozzle on the same tilt 37 deg (tree_slim, threshold 20, 2 walls, 10%): 0.6 + 0.30 Standard ASA-CF = 14h30m / 567 g; 0.8 + 0.40 Standard = 12h26m / 778 g but Bambu has NO ASA-CF profile for 0.8 (plain ASA used).
 - Left: owner decides; first print in cheap filament to check the tilted print and fit on the car.
 
 ## 2026-12-15 (cloud) - log of an older long session: E30/E36 cupholder v10b, E30 vent v5, promo video (files NOT in git)
