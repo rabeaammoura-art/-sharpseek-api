@@ -5,6 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Petra key holder v3: owner felt "something is wrong with the overall look" of v2
+- My diagnosis (owner could not name it): the designer's Treasury is squat (facade W/H ~0.89, the real one and the owner's picture ~0.65), the base was a plain box, and in one colour the rail and hooks disappear.
+- `petra_keyholder.py` now: `--z-stretch 1.3` (taller Treasury, piece 200 x 220 as the owner first asked), base 35 mm with 45 deg bevels, J-like hooks (rounded notch, 45 deg ramp = face-up limit), writes stone + metal STLs for an optional bronze rail/hooks (2nd colour on the 2nd nozzle).
+- CLI PLA 0.28 + 10%: one colour 4h27m / 196 g; two colours (tower) 5h24m / 206 g. v2 was 3h51m.
+- Slicer gotcha: a 2-colour 3MF from the 4-filament template fails ("Flush volumes matrix do not match") unless bambu_slice gets 4 --filament (then prepare_3mf fixes the arrays) + --nozzle-map 1,2,1,1.
+- Left: owner picks 1 / 2 / 3 (numbered comparison image). Still different from his picture: the arched, stepped rock outline vs a rectangular stone slab.
+
 ## 2026-12-15 (cloud) - Petra Treasury key holder from the owner's third-party model (petra_1.3mf, NOT in git)
 - My own flat drawing (petra_flat.py) was REJECTED by the owner ("بتخزي") and removed. He brought a third-party standing Petra model (50 mm wide, designer printed it upright WITH tree supports) and has the designer's OK to edit it.
 - New `cad/petra/petra_keyholder.py <model.3mf> <out>`: X/Z x4 (200 mm wide), depth x2, back cut flat at the model's Y 82, every hidden void behind the front surface filled (relief) -> prints FACE UP, no supports. Added: base band 200 x 38 x 20 mm, rail with 2 rivets, 5 hooks (peg + lip with 45 deg back), 2 keyhole slots in the back. Result 200 x 180 x 37 mm, one body, watertight.

@@ -7,7 +7,8 @@ The model itself is NOT in git: pass its 3MF/STL path. This script only adds my 
   * a base band under it with a raised rail, 5 printed hooks (lip with a 45 deg back, no supports)
     and 2 keyhole slots in the back (on the bed side) for wall screws.
 Output STL is in print orientation (back on the bed, top of the wall piece toward +Y).
-Usage: python petra_keyholder.py model.3mf out_dir [--width 200] [--y-scale 2] [--band 38]
+Usage: python petra_keyholder.py model.3mf out_dir [--width 200] [--y-scale 2] [--band 35] [--z-stretch 1.3]
+Writes petra_stone.stl + petra_metal.stl (two colours) and petra_keyholder.stl (one colour).
 """
 import argparse, math
 from pathlib import Path
@@ -68,53 +69,85 @@ def sweep_back(m):
     return mf.Manifold.batch_boolean(hulls, mf.OpType.Add)
 
 
-def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hooks=5):
+def hook_profile(zt, L=17.0, notch=5.0, lip_h=6.0, rp=3.0, belly=15.0, r=1.2):
+    """J-like hook side profile (u forward from the band face, z up the wall).
+    Notch bottom at zt, 45 deg ramp up to the lip (the steepest a face-up print allows), convex belly underneath."""
+    u1 = rp + notch; u2 = u1 + lip_h
+    pts = [(-1.0, zt), (u1, zt), (u2, zt + lip_h), (L, zt + lip_h)]
+    for t in np.linspace(0, math.pi / 2, 24)[1:]:
+        pts.append((-1.0 + (L + 1.0) * math.cos(t), zt + lip_h - belly * math.sin(t)))
+    g = Polygon(pts).buffer(0)
+    g = g.buffer(-r, join_style=1).buffer(r, join_style=1)            # round the tip and the top of the ramp
+    g = g.buffer(r, join_style=1).buffer(-r, join_style=1)            # fillet in the notch bottom
+    return g.union(box(-1.0, zt - belly + lip_h, 0.5, zt))             # keep the root flat on the band face
+
+
+def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hooks=5, z_stretch=1.0):
+    """returns (stone, metal) meshes in print orientation (stone = rock + facade + base band, metal = rail + rivets + hooks)."""
     m = trimesh.load(model_path, force="mesh")
     m.merge_vertices()
     (x0, y0, z0), (x1, y1, z1) = m.bounds
     s = width / (x1 - x0)
-    S = np.diag([s, y_scale, s, 1.0])
+    sz = s * z_stretch                           # z_stretch > 1: taller Treasury (closer to the real proportions)
+    S = np.diag([s, y_scale, sz, 1.0])
     S[0, 3] = -(x0 + x1) / 2 * s
     S[1, 3] = -Y_CUT_ORIG * y_scale            # back plane at y = 0, front toward -y
-    S[2, 3] = -z0 * s + band_h - 0.3            # model sinks 0.3 into the band
+    S[2, 3] = -z0 * sz + band_h - 0.3           # model sinks 0.3 into the band
     m.apply_transform(S)
-    cutter = mf.Manifold.cube([2 * width, 200.0, 400.0]).translate([-width, -200.0, -50.0])
+    cutter = mf.Manifold.cube([2 * width, 200.0, 600.0]).translate([-width, -200.0, -50.0])
     cut = to_tm(to_mf(m) ^ cutter)
     body = sweep_back(cut)
 
     half = width / 2
-    # --- base band (relief only band_d deep), rounded front corners, flat back
-    fp = box(-half, -band_d, half, 0).buffer(-6, join_style=1).buffer(6, join_style=1).union(box(-half, -3, half, 0))
-    band = trimesh.creation.extrude_polygon(fp, band_h)
-    parts = [body, to_mf(band)]
-    # --- rail: raised bar, chamfered edges
-    zr = band_h / 2 + 1.0
-    rh, rp = 11.0, 3.0
     yf = -band_d
+    # --- base band: flat back, rounded front corners, 45 deg bevel on the top and bottom front edges (stone plinth)
+    fp = box(-half, -band_d, half, 0).buffer(-6, join_style=1).buffer(6, join_style=1).union(box(-half, -3, half, 0))
+    band = to_mf(trimesh.creation.extrude_polygon(fp, band_h))
+    bev = 3.0
+    for zc in (band_h, 0.0):
+        wedge = to_mf(extrude_yz([(yf - 1, zc + (1 if zc else -1)), (yf + bev, zc), (yf - 1, zc - (bev + 1) * (1 if zc else -1))],
+                                 -half - 1, half + 1))
+        band = band - wedge
+    stone = body + band
+    # --- metal: rail (raised bar, chamfered edges), rivets, hooks
+    zr = band_h / 2 + 1.0
+    rh, rp = 10.0, 3.0
     rail = extrude_yz([(yf + 1, zr - rh), (yf - rp + 1, zr - rh), (yf - rp, zr - rh + 1), (yf - rp, zr + rh - 1),
                        (yf - rp + 1, zr + rh), (yf + 1, zr + rh)], -half + 12, half - 12)
-    parts.append(to_mf(rail))
-    for cx in (-half + 19, half - 19):                       # rivets at the rail ends
+    metal = [to_mf(rail)]
+    for cx in (-half + 19, half - 19):
         d = trimesh.creation.icosphere(subdivisions=3, radius=3.2)
         d.apply_scale([1, 0.55, 1]); d.apply_translation([cx, yf - rp, zr])
-        parts.append(to_mf(d))
-    # --- hooks: u = forward from the band face, z up the wall. Peg + lip whose back is a 45 deg ramp (face-up printable)
-    L, peg_h, lip_h, lip_top = 17.0, 8.0, 5.5, 3.0
-    zt = zr - 1.0                                             # peg top = where the key ring sits
-    u2 = L - lip_top; u1 = u2 - lip_h
-    prof_u = [(-1.0, zt - peg_h), (L, zt - peg_h), (L, zt + lip_h), (u2, zt + lip_h), (u1, zt), (-1.0, zt)]
+        metal.append(to_mf(d))
+    prof = hook_profile(zt=zr - 1.5, rp=rp)
     xs = np.linspace(-half + 36, half - 36, n_hooks)
     for cx in xs:
-        h = extrude_yz([(yf - u, z) for u, z in prof_u], cx - 5.0, cx + 5.0)
-        parts.append(to_mf(h))
-    solid = mf.Manifold.batch_boolean(parts, mf.OpType.Add)
+        h = extrude_yz([(yf - u, z) for u, z in prof.exterior.coords[:-1]], cx - 4.0, cx + 4.0)
+        metal.append(to_mf(h))
+    metal = mf.Manifold.batch_boolean(metal, mf.OpType.Add)
     # --- keyhole slots in the back of the band (screw head up to 9 mm, shank 4 mm): entrance, slot going up
-    kz0, kz1 = 12.0, 24.0
+    kz0, kz1 = 11.0, 22.0
     for cx in (-60.0, 60.0):
         head = to_mf(extrude_xz(slot(cx, kz0, kz1, 9.6), -7.5, 0.5))
-        lips = to_mf(extrude_xz(box(cx - 9, kz0 - 8, cx + 9, kz1 + 8).difference(slot(cx, kz0, kz0, 9.6)).difference(slot(cx, kz0, kz1, 4.6)), -3.5, 0.0))
-        solid = (solid - head) + lips
-    for _ in range(3):              # two solids touching only along an edge -> fuse with a 0.5 mm cube (invisible)
+        lips = to_mf(extrude_xz(box(cx - 9, kz0 - 7, cx + 9, kz1 + 7).difference(slot(cx, kz0, kz0, 9.6)).difference(slot(cx, kz0, kz1, 4.6)), -3.5, 0.0))
+        stone = (stone - head) + lips
+    stone = stone - metal                       # two colours must not overlap: the metal sits 1 mm into the band
+    R = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1.0]])   # wall frame -> print frame (back on the bed)
+    out = []
+    for M in (stone, metal):
+        out.append(clean(M))
+    shift = None
+    for t in out:
+        t.apply_transform(R)
+    lo = np.min([t.bounds[0] for t in out], axis=0)
+    for t in out:
+        t.apply_translation([0, -lo[1], -lo[2]])
+    return out[0], out[1], dict(scale=round(s, 4), z_scale=round(sz, 4), y_scale=y_scale, hooks_x=[round(float(x), 1) for x in xs])
+
+
+def clean(solid):
+    """fuse edge-only contacts, trim behind the flat back, drop zero-volume slivers -> watertight trimesh."""
+    for _ in range(3):
         t = to_tm(solid)
         u, cnt = np.unique(t.edges_sorted, axis=0, return_counts=True)
         bad = u[cnt != 2]
@@ -125,14 +158,10 @@ def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hook
             solid = solid + mf.Manifold.cube([0.5, 0.5, 0.5], center=True).translate(c.tolist())
     solid = solid.trim_by_plane([0.0, -1.0, 0.0], 0.0)      # keep y <= 0: nothing may stick out of the flat back
     out = to_tm(solid)
-    keep = [b for b in out.split(only_watertight=False) if len(b.faces) > 12 and abs(b.volume) > 1.0]   # drop zero-volume slivers
+    keep = [b for b in out.split(only_watertight=False) if len(b.faces) > 12 and abs(b.volume) > 1.0]
     out = trimesh.util.concatenate(keep)
     out.merge_vertices()
-    # wall frame -> print frame: back (y = 0) on the bed, front up, top of the piece toward +Y
-    R = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1.0]])
-    out.apply_transform(R)
-    out.apply_translation(-np.array([0, out.bounds[0][1], out.bounds[0][2]]))
-    return out, dict(scale=round(s, 4), y_scale=y_scale, hooks_x=[round(float(x), 1) for x in xs])
+    return out
 
 
 def main():
@@ -140,13 +169,17 @@ def main():
     ap.add_argument("model"); ap.add_argument("out")
     ap.add_argument("--width", type=float, default=200.0)
     ap.add_argument("--y-scale", type=float, default=2.0)
-    ap.add_argument("--band", type=float, default=38.0)
+    ap.add_argument("--band", type=float, default=35.0)
+    ap.add_argument("--z-stretch", type=float, default=1.3, help="taller Treasury: 1.3 = real proportions, 1.0 = as the designer made it")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    solid, info = build(a.model, a.width, a.y_scale, a.band)
-    solid.export(out / "petra_keyholder.stl")
-    print("size mm (print: x, y up the wall, z height)", np.round(solid.extents, 1), "watertight", solid.is_watertight,
-          "bodies", len(solid.split(only_watertight=False)), "volume cm3", round(solid.volume / 1000, 1), "faces", len(solid.faces))
+    stone, metal, info = build(a.model, a.width, a.y_scale, a.band, z_stretch=a.z_stretch)
+    stone.export(out / "petra_stone.stl"); metal.export(out / "petra_metal.stl")
+    one = trimesh.boolean.union([stone, metal], engine="manifold")
+    one.export(out / "petra_keyholder.stl")
+    for n, t in (("stone", stone), ("metal", metal), ("one colour", one)):
+        print(n, "size", np.round(t.extents, 1), "watertight", t.is_watertight, "bodies", len(t.split(only_watertight=False)),
+              "volume cm3", round(t.volume / 1000, 1))
     print(info)
 
 
