@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - landmark painting: stock sheet received -> PLA+ Green and PLA+ Pink are in stock
+- Owner uploaded `3D_ZONE_TECH_Filament.xlsx` (copied to the git-ignored `cad/config/filament_prices.xlsx`). It lists PLA+ Green and PLA+ Pink (also Silk Rose Gold, PETG/flex greens and pinks - not for a PLA painting).
+- Simulated PLA+ Green (#2E8B3D, TD 1.5 guess) + PLA+ Pink accent (#F48FB1, TD 3 guess): close to the olive / light-pink target (leaves dE 11.6 vs 9.3, blossoms 6.0 vs 5.1), far better than silk bronze + red.
+- New test patch (walnut / PLA+ green / wood / PLA+ white + PLA+ pink on nozzle 2): print_test 0 problems, CLI 36 min / 4.1 g. Owner told to use it instead of the bronze/red patch.
+- Left: owner's test print + daylight photo -> fit hex/TD (walnut, wood, white, green, pink), then the full painting (~5h20m CLI); frame drawing.
+
 ## 2026-12-16 (cloud) - landmark painting: silk bronze instead of olive green? (owner asked)
 - Simulated: Silk Bronze (#9A7040, TD 2.5 guess) in the olive slot turns the olive trees brown (leaf-area dE 11.8 vs 9.3 with olive green); PLA+ red (#C81E2A, TD 2 guess) as the accent gives salmon blossoms (dE 10.3 vs 5.1 with light pink). Advised buying olive green + light pink PLA (full painting uses ~2.6 g green, < 1 g pink).
 - Stock test patch made (same crop, walnut / silk bronze / wood / white + red on nozzle 2): print_test 0 problems, CLI 37 min / 4.2 g. Purpose: calibrate walnut / wood / white TD and check swaps + nozzle 2 today; green and pink are checked later.
