@@ -8,6 +8,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-12-16 (cloud) - Ramadan calendar: one filament, faster settings (private)
 - Owner: no glow filament; save print time with thick layers and lighter parts, all in AD-PETG (what they stock most).
 - Sent a private render of a one-colour lit-number variant (light through thin areas, nothing else added). Not in git.
+- Owner then asked for fully cut-out numbers: sent a private render (cut-out on a dark drum, small fixed white plate behind; only the digits 5 and 9 have closed loops and need thin bridges).
 - Left: owner's yes, then CAD in a private folder (button mechanism test piece first), print test, slicing at 0.28.
 
 ## 2026-12-16 (cloud) - Petra relief: owner "still doesn't feel real" -> 3 options shown (not chosen yet)
