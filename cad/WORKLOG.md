@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Petra key holder from the generated Treasury: relief, no rail, hooks out of the stone
+- Owner accepted the generated Treasury (#2) and said no rail ("ما في داعي مسطرة"): the 5 hooks come straight out of the stone.
+- New `cad/petra/depthmap.py` (vectorised z-buffer, 4.6 M faces in seconds) and `cad/petra/petra_relief.py <slab.glb> <out>`: front heightmap at 0.3 mm -> face-up relief, no undercuts/supports. Depth: rock frame front = 24 mm, niche depth x0.49, rock sticking out x0.4, floor 3 mm. The generated slab's last 3.5 mm (base-plate lip + groove) are cut off. Under it a 36 mm stone band with synthetic sandstone strata, 5 J hooks (`hook_profile`, pitch 36, root 8 mm in the stone), 2 keyholes HIGH in the side frames (y 148, x 21/178, the piece hangs below the screws).
+- Result 199 x 216 x 42 mm (hooks), one watertight body, 0.96 M faces. print_test 0 problems (only thin-terrace notes). CLI PLA 0.28: grid 10% 6h13m / 273 g; lightning infill + 4 top layers 5h33m / 187 g (chosen); frame 20 mm instead of 24 saves only 17 min (not worth the flatter look).
+- Generated mesh, picture and the 3MF stay out of git. Left: owner's yes on the look, then the first print (hooks untested).
+
 ## 2026-12-16 (cloud) - Petra: owner says the Treasury itself is wrong (too plain) -> 3D generated from his picture
 - Owner marked only "2 = the Treasury itself" (outline, plaza, base were not his complaint). The designer's model is a 5 cm souvenir: blocky, no statues/capitals; scaling it up shows that.
 - Tried the connected image-to-3D services on the owner's picture (picture and outputs NOT in git): Hunyuan3D-2 (`/shape_generation`, octree 512, 50 steps, own alpha mask of the slab without rail/keys, rembg off) gives a recognisable Treasury with round columns, capitals, statues, urn, lintel and rock frame (seed 77 best; 4.6 M faces, a deep block). Facade-only crop and auto background removal were bad (left rock lost). TRELLIS output was coarser (70 k faces).
