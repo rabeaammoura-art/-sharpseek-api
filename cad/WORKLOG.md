@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: total print time per unit (private)
+- Owner asked for the total print time. Sliced every part with the Bambu CLI; the base box and floor are not designed yet, so they were sliced as rough blocks.
+- Numbers and the two size options are in the chat only (private). Left: owner picks the size options, then design the base for time.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: bigger date window + first moon CAD (private)
 - Owner approved the bigger date window and asked to start the moon. Both are in the private CAD (`cad/out/ramadan/`, git-ignored).
 - New private parts with fit checks, print test and Bambu CLI time estimates. Refreshed test plates (v2) with the new date window.
