@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: ideas for the owner (no CAD yet)
+- Owner asked for creative Ramadan calendar ideas (the day changes daily, lit or not). Sent a private interactive concept page (claude.ai artifact, NOT in git) with 6 ideas, each in plain / glow / LED; details and my pick stay there, not in this public repo.
+- Ramadan 1448 starts about 8 Feb 2027 (astronomical estimate): prototype and photos are needed by about 7 Jan to sell in time.
+- Left: owner picks 1-2 ideas -> perspective drawing -> owner's yes -> CAD -> first print + slicing.
+
 ## 2026-12-16 (cloud) - Petra key holder v4: back to the designer's proportions
 - Owner: "the Treasury drawing doesn't feel right, why didn't you use the same file" -> the depth squash (x2) and the 30% stretch of v3 are REJECTED. Rule: keep the designer's Treasury exactly (uniform scale); only cut the back flat, fill the hidden voids, add the base.
 - `petra_keyholder.py` defaults now = uniform x4: 200 x 182 x 66 mm deep (the plaza in front sticks out 66 mm). Base 40 x 36 mm deep, rail low (centre 18 mm) so keys fit under the plaza; J hooks, rivets, keyholes as v3; writes stone/metal/one-colour STLs (all watertight).
