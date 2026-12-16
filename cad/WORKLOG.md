@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: owner picked one idea, development page sent (private)
+- Owner chose one of the ideas and asked for development ideas. Sent a second private concept page (claude.ai artifact, NOT in git): 8 upgrades the owner can switch on/off on the drawing, 7 marked for the first version, 1 for later.
+- Plan reuses the owner's proven USB LED (round D50 board, warm + white, switch) for the lit version.
+- Left: owner sends the chosen set (Copy button on the page) -> 3D perspective drawing -> owner's yes -> CAD -> small mechanism test print first; prototype + photos by about 7 Jan.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: ideas for the owner (no CAD yet)
 - Owner asked for creative Ramadan calendar ideas (the day changes daily, lit or not). Sent a private interactive concept page (claude.ai artifact, NOT in git) with 6 ideas, each in plain / glow / LED; details and my pick stay there, not in this public repo.
 - Ramadan 1448 starts about 8 Feb 2027 (astronomical estimate): prototype and photos are needed by about 7 Jan to sell in time.
