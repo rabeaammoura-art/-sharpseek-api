@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: bigger date window + first moon CAD (private)
+- Owner approved the bigger date window and asked to start the moon. Both are in the private CAD (`cad/out/ramadan/`, git-ignored).
+- New private parts with fit checks, print test and Bambu CLI time estimates. Refreshed test plates (v2) with the new date window.
+- Sent the owner a render sheet: how it goes together, print orientation, and a smaller-moon option that prints faster.
+- Left: owner picks the moon size, then moon print files; base box and lamp parts still to design; owner prints the test plates.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: updated full render (private)
 - Owner asked for a render before more CAD. They also confirmed: no Eid money drawer (so no drawer lock or key either).
 - Sent a private render of the whole piece, updated to the CAD. The drawer is removed, so the base is 19 mm lower (80 -> 61 mm).
