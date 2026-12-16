@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: one filament, faster settings (private)
+- Owner: no glow filament; save print time with thick layers and lighter parts, all in AD-PETG (what they stock most).
+- Sent a private render of a one-colour lit-number variant (light through thin areas, nothing else added). Not in git.
+- Owner then asked for fully cut-out numbers: sent a private render (cut-out on a dark drum, small fixed white plate behind; only the digits 5 and 9 have closed loops and need thin bridges).
+- Left: owner's yes, then CAD in a private folder (button mechanism test piece first), print test, slicing at 0.28.
+
 ## 2026-12-16 (cloud) - Petra relief: owner "still doesn't feel real" -> 3 options shown, owner chose 1 (as is)
 - Diagnosis: one flat colour reads as plastic; the rock frame is smooth with straight sharp edges; the Treasury is a little soft.
 - New experimental `cad/petra/petra_realism.py` (relief pipeline + Treasury zone 3 mm deeper, rock lifted >= 24.2 mm, chipped/worn edges, optional sandstone strata) and `cad/petra/layer_colours_3mf.py` (colour changes by print height via custom_gcode_per_layer.xml; plate filament_maps must list every slot).
@@ -18,6 +24,15 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - New `cad/petra/depthmap.py` (vectorised z-buffer, 4.6 M faces in seconds) and `cad/petra/petra_relief.py <slab.glb> <out>`: front heightmap at 0.3 mm -> face-up relief, no undercuts/supports. Depth: rock frame front = 24 mm, niche depth x0.49, rock sticking out x0.4, floor 3 mm. The generated slab's last 3.5 mm (base-plate lip + groove) are cut off. Under it a 36 mm stone band with synthetic sandstone strata, 5 J hooks (`hook_profile`, pitch 36, root 8 mm in the stone), 2 keyholes HIGH in the side frames (y 148, x 21/178, the piece hangs below the screws).
 - Result 199 x 216 x 42 mm (hooks), one watertight body, 0.96 M faces. print_test 0 problems (only thin-terrace notes). CLI PLA 0.28: grid 10% 6h13m / 273 g; lightning infill + 4 top layers 5h33m / 187 g (chosen); frame 20 mm instead of 24 saves only 17 min (not worth the flatter look).
 - Generated mesh, picture and the 3MF stay out of git. Left: owner's yes on the look, then the first print (hooks untested).
+
+## 2026-12-16 (cloud) - Ramadan calendar: owner OK on the renders with changes (private)
+- Owner said OK, dropped one optional feature and asked for lit day numbers. Sent a private render of the lit-number variant (numbers lit with the light on, still glowing after it is off).
+- Left: owner's yes on that variant -> CAD (run cad/setup.sh first) -> mechanism test print first.
+
+## 2026-12-16 (cloud) - Ramadan calendar: 3D concept renders sent (private, not in git)
+- Owner let me choose the input option and asked for the perspective drawing. Made a throwaway three.js concept model (scratchpad only, not in git) and sent 4 renders (night lit, day, inside view with labels, Eid) with first sizes.
+- Found while drawing: the date window only reads from an angle if the number ring sits about 1-2 mm behind the front wall; sizes changed for that.
+- Left: owner's yes or marks on the renders -> CAD (run cad/setup.sh first) -> print the mechanism alone first -> slice the sphere both ways.
 
 ## 2026-12-16 (cloud) - Ramadan calendar: date input options on the private page
 - Owner asked for a mechanical way to advance the date (one action a day, the moon follows). Updated the private concept page (claude.ai artifact, NOT in git): two input options, animated, each with a top view of its mechanism; my pick is marked there.
