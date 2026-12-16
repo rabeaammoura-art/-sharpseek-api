@@ -18,6 +18,10 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Result 199 x 216 x 42 mm (hooks), one watertight body, 0.96 M faces. print_test 0 problems (only thin-terrace notes). CLI PLA 0.28: grid 10% 6h13m / 273 g; lightning infill + 4 top layers 5h33m / 187 g (chosen); frame 20 mm instead of 24 saves only 17 min (not worth the flatter look).
 - Generated mesh, picture and the 3MF stay out of git. Left: owner's yes on the look, then the first print (hooks untested).
 
+## 2026-12-16 (cloud) - Ramadan calendar: owner OK on the renders with changes (private)
+- Owner said OK, dropped one optional feature and asked for lit day numbers. Sent a private render of the lit-number variant (numbers lit with the light on, still glowing after it is off).
+- Left: owner's yes on that variant -> CAD (run cad/setup.sh first) -> mechanism test print first.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: 3D concept renders sent (private, not in git)
 - Owner let me choose the input option and asked for the perspective drawing. Made a throwaway three.js concept model (scratchpad only, not in git) and sent 4 renders (night lit, day, inside view with labels, Eid) with first sizes.
 - Found while drawing: the date window only reads from an angle if the number ring sits about 1-2 mm behind the front wall; sizes changed for that.
