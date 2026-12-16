@@ -11,6 +11,11 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Result 199 x 216 x 42 mm (hooks), one watertight body, 0.96 M faces. print_test 0 problems (only thin-terrace notes). CLI PLA 0.28: grid 10% 6h13m / 273 g; lightning infill + 4 top layers 5h33m / 187 g (chosen); frame 20 mm instead of 24 saves only 17 min (not worth the flatter look).
 - Generated mesh, picture and the 3MF stay out of git. Left: owner's yes on the look, then the first print (hooks untested).
 
+## 2026-12-16 (cloud) - Ramadan calendar: date input options on the private page
+- Owner asked for a mechanical way to advance the date (one action a day, the moon follows). Updated the private concept page (claude.ai artifact, NOT in git): two input options, animated, each with a top view of its mechanism; my pick is marked there.
+- Checked on the drawings that the moon turns the right way for Jordan (waxing lit on the right) and that the date numbers stay readable.
+- Left: owner picks the input option + upgrades -> 3D perspective drawing -> owner's yes -> CAD -> mechanism test print first.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: owner picked one idea, development page sent (private)
 - Owner chose one of the ideas and asked for development ideas. Sent a second private concept page (claude.ai artifact, NOT in git): 8 upgrades the owner can switch on/off on the drawing, 7 marked for the first version, 1 for later.
 - Plan reuses the owner's proven USB LED (round D50 board, warm + white, switch) for the lit version.
