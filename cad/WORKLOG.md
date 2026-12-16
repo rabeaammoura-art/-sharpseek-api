@@ -5,12 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
-## 2026-12-16 (cloud) - Petra relief: owner "still doesn't feel real" -> 3 options shown (not chosen yet)
+## 2026-12-16 (cloud) - Petra relief: owner "still doesn't feel real" -> 3 options shown, owner chose 1 (as is)
 - Diagnosis: one flat colour reads as plastic; the rock frame is smooth with straight sharp edges; the Treasury is a little soft.
 - New experimental `cad/petra/petra_realism.py` (relief pipeline + Treasury zone 3 mm deeper, rock lifted >= 24.2 mm, chipped/worn edges, optional sandstone strata) and `cad/petra/layer_colours_3mf.py` (colour changes by print height via custom_gcode_per_layer.xml; plate filament_maps must list every slot).
 - Colours by height: dark brown < 12.5 mm < beige (Treasury) < 22.6 mm < terracotta (rock, band, hooks); only 2 swaps (layers 45 and 82), dark L nozzle, beige + terracotta R nozzle. Swaps cost ~0 min in the CLI estimate (tower off, purge not counted).
 - CLI PLA 0.28 + lightning + 4 top: option 1 current 5h33m / 187 g; option 2 three colours, smooth rock 5h47m / 185 g; option 3 + half strata 6h20m / 189 g. Texture costs time (full strata 6h51m, strata + pits + cracks 7h19m: many small islands per layer).
-- Left: owner picks 2 or 3 (and his filament colours; matte recommended), then fold the choice into petra_relief.py, print test, 3MF.
+- Owner chose **1** = the current relief as it is (one colour, `petra_relief.py` defaults, the 3MF already sent: 0.28, lightning 10 %, 4 top, 5h33m / 187 g, print_test 0 problems). Options 2/3 stay parked in `petra_realism.py` / `layer_colours_3mf.py`.
+- Left: first print (hook strength, look), owner's photo; cost needs the price sheet (`3D_ZONE_TECH_Filament.xlsx`).
 
 ## 2026-12-16 (cloud) - Petra key holder from the generated Treasury: relief, no rail, hooks out of the stone
 - Owner accepted the generated Treasury (#2) and said no rail ("ما في داعي مسطرة"): the 5 hooks come straight out of the stone.
