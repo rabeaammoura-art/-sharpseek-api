@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) — TPU strap printed OK; v2: keeper loop + "SNOW WHITE"
+- Owner: the TPU strap bracelet printed fine. Asked for a raised keeper loop (watch-strap style) for the spare tail, and the text "SNOW WHITE" instead of TALEEN ♥ U GOT THIS.
+- Keeper: TPU, 5 mm long at x 165-170 of the 199 mm strap (between the text and the slot tab), pillars on the strap edges, roof 1.2 mm, opening 10.9 x 2.6 mm over a 10 x 2 strap (bridge 11 mm, no support). Tail lands under it at the 15 cm holes.
+- print_test 0 problems (keeper roof = bridge note). TPU nozzle 2 + gold PETG nozzle 1, tower x160 y220; CLI 29 min / 7.9 g. Sent snow_white_strap_H2D.3mf (scratch, not in git: third-party mesh).
+
 ## 2026-11-28 (cloud) — niece's bracelet, final direction: TPU strap (owner's MakerWorld file) + gold PETG text
 - Flexi link bracelet failed twice (links stuck, layers came loose). Owner refused a PLA cuff (drawn), then chose TPU after all: Aaron's "Custom TPU Name Bracelet" (Standard Digital File License, gift ok; not in git).
 - Sample "Name" cut away, TALEEN ♥ U GOT THIS raised 1 mm (Noto Sans Bold, cap 6), slot 2. Strap 199 mm, 7 holes = 15.3-18.9 cm. print_test 0 problems; TPU 95A HF nozzle 2 + PETG nozzle 1, tower x160 y220 (x300 put G-code in the unprintable area); CLI 26 min / 7.7 g. File prepared via bambu_slice input.3mf + clear_tpu_settings --purge-only.
