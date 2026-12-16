@@ -1,13 +1,15 @@
 """Petra Treasury key holder made from a THIRD-PARTY standing model (the owner has the designer's OK).
 
 The model itself is NOT in git: pass its 3MF/STL path. This script only adds my own work:
-  * scales the model (X, Z to WIDTH; depth Y squeezed by Y_SCALE so it hangs close to the wall),
+  * scales the model uniformly to WIDTH (the owner wants the designer's Treasury unchanged),
   * cuts the back flat and fills every hidden void behind what is seen from the front (a relief),
     so it prints FACE UP (back on the bed) with no supports (the original needs tree supports upright),
   * a base band under it with a raised rail, 5 printed hooks (lip with a 45 deg back, no supports)
     and 2 keyhole slots in the back (on the bed side) for wall screws.
 Output STL is in print orientation (back on the bed, top of the wall piece toward +Y).
-Usage: python petra_keyholder.py model.3mf out_dir [--width 200] [--y-scale 2] [--band 35] [--z-stretch 1.3]
+Usage: python petra_keyholder.py model.3mf out_dir [--width 200] [--band 40] [--band-depth 36] [--rail-z 18]
+Defaults keep the designer's proportions (owner 2026-12-16: 'use the same file'). Old previews: v2 = --y-scale 2 --band 38
+--band-depth 20, v3 = v2 + --z-stretch 1.3 (both rejected).
 Writes petra_stone.stl + petra_metal.stl (two colours) and petra_keyholder.stl (one colour).
 """
 import argparse, math
@@ -82,12 +84,13 @@ def hook_profile(zt, L=17.0, notch=5.0, lip_h=6.0, rp=3.0, belly=15.0, r=1.2):
     return g.union(box(-1.0, zt - belly + lip_h, 0.5, zt))             # keep the root flat on the band face
 
 
-def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hooks=5, z_stretch=1.0):
+def build(model_path, width=200.0, y_scale=None, band_h=40.0, band_d=36.0, n_hooks=5, z_stretch=1.0, rail_z=None):
     """returns (stone, metal) meshes in print orientation (stone = rock + facade + base band, metal = rail + rivets + hooks)."""
     m = trimesh.load(model_path, force="mesh")
     m.merge_vertices()
     (x0, y0, z0), (x1, y1, z1) = m.bounds
     s = width / (x1 - x0)
+    y_scale = s if y_scale is None else y_scale      # None = same as X: the designer's proportions
     sz = s * z_stretch                           # z_stretch > 1: taller Treasury (closer to the real proportions)
     S = np.diag([s, y_scale, sz, 1.0])
     S[0, 3] = -(x0 + x1) / 2 * s
@@ -110,7 +113,7 @@ def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hook
         band = band - wedge
     stone = body + band
     # --- metal: rail (raised bar, chamfered edges), rivets, hooks
-    zr = band_h / 2 + 1.0
+    zr = band_h / 2 + 1.0 if rail_z is None else rail_z
     rh, rp = 10.0, 3.0
     rail = extrude_yz([(yf + 1, zr - rh), (yf - rp + 1, zr - rh), (yf - rp, zr - rh + 1), (yf - rp, zr + rh - 1),
                        (yf - rp + 1, zr + rh), (yf + 1, zr + rh)], -half + 12, half - 12)
@@ -134,7 +137,7 @@ def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hook
     stone = stone - metal                       # two colours must not overlap: the metal sits 1 mm into the band
     R = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1.0]])   # wall frame -> print frame (back on the bed)
     out = []
-    for M in (stone, metal):
+    for M in (stone, metal, stone + metal):        # stone, metal, one-colour piece
         out.append(clean(M))
     shift = None
     for t in out:
@@ -142,7 +145,7 @@ def build(model_path, width=200.0, y_scale=2.0, band_h=38.0, band_d=20.0, n_hook
     lo = np.min([t.bounds[0] for t in out], axis=0)
     for t in out:
         t.apply_translation([0, -lo[1], -lo[2]])
-    return out[0], out[1], dict(scale=round(s, 4), z_scale=round(sz, 4), y_scale=y_scale, hooks_x=[round(float(x), 1) for x in xs])
+    return out[0], out[1], out[2], dict(scale=round(s, 4), z_scale=round(sz, 4), y_scale=y_scale, hooks_x=[round(float(x), 1) for x in xs])
 
 
 def clean(solid):
@@ -168,14 +171,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model"); ap.add_argument("out")
     ap.add_argument("--width", type=float, default=200.0)
-    ap.add_argument("--y-scale", type=float, default=2.0)
-    ap.add_argument("--band", type=float, default=35.0)
-    ap.add_argument("--z-stretch", type=float, default=1.3, help="taller Treasury: 1.3 = real proportions, 1.0 = as the designer made it")
+    ap.add_argument("--y-scale", type=float, default=None, help="depth scale; default = same as the width scale (designer's proportions)")
+    ap.add_argument("--z-stretch", type=float, default=1.0, help="1.0 = as the designer made it (owner's choice); 1.3 = taller")
+    ap.add_argument("--band", type=float, default=40.0, help="base band height (mm)")
+    ap.add_argument("--band-depth", type=float, default=36.0, help="base band depth from the wall (mm)")
+    ap.add_argument("--rail-z", type=float, default=18.0, help="rail centre height in the band (mm): low = room for keys under the plaza")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    stone, metal, info = build(a.model, a.width, a.y_scale, a.band, z_stretch=a.z_stretch)
+    stone, metal, one, info = build(a.model, a.width, a.y_scale, a.band, a.band_depth, z_stretch=a.z_stretch, rail_z=a.rail_z)
     stone.export(out / "petra_stone.stl"); metal.export(out / "petra_metal.stl")
-    one = trimesh.boolean.union([stone, metal], engine="manifold")
     one.export(out / "petra_keyholder.stl")
     for n, t in (("stone", stone), ("metal", metal), ("one colour", one)):
         print(n, "size", np.round(t.extents, 1), "watertight", t.is_watertight, "bodies", len(t.split(only_watertight=False)),
