@@ -5,6 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: first mechanism test piece (private)
+- Owner said yes; built the parametric CAD and the first test piece (button mechanism + number drum). Private: `cad/out/ramadan/` is git-ignored.
+  The owner has copies of the script (`moon_calendar.py`) and both 3MF plates: ask them for the script before continuing in a new session.
+- Checks: kinematics simulation passes, no part clashes, print test OK (only tiny bridged spots at the number tops).
+- Sliced with the CLI (PETG, 0.28, no supports): 2 one-colour plates, about 50 min each, about 48 g in total.
+- Left: owner prints both plates and sends a video of 10 presses + day/dark photos of the window; then the full version.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: one filament, faster settings (private)
 - Owner: no glow filament; save print time with thick layers and lighter parts, all in AD-PETG (what they stock most).
 - Sent a private render of a one-colour lit-number variant (light through thin areas, nothing else added). Not in git.
