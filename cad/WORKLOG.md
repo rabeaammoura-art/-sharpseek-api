@@ -10,6 +10,11 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Ramadan 1448 starts about 8 Feb 2027 (astronomical estimate): prototype and photos are needed by about 7 Jan to sell in time.
 - Left: owner picks 1-2 ideas -> perspective drawing -> owner's yes -> CAD -> first print + slicing.
 
+## 2026-12-16 (cloud) - Petra: owner says the Treasury itself is wrong (too plain) -> 3D generated from his picture
+- Owner marked only "2 = the Treasury itself" (outline, plaza, base were not his complaint). The designer's model is a 5 cm souvenir: blocky, no statues/capitals; scaling it up shows that.
+- Tried the connected image-to-3D services on the owner's picture (picture and outputs NOT in git): Hunyuan3D-2 (`/shape_generation`, octree 512, 50 steps, own alpha mask of the slab without rail/keys, rembg off) gives a recognisable Treasury with round columns, capitals, statues, urn, lintel and rock frame (seed 77 best; 4.6 M faces, a deep block). Facade-only crop and auto background removal were bad (left rock lost). TRELLIS output was coarser (70 k faces).
+- Left: owner's yes on the generated look; then cut it to a relief (heightmap, face up), 200 mm wide, add base + rail + hooks, print test, slice.
+
 ## 2026-12-16 (cloud) - Petra key holder v4: back to the designer's proportions
 - Owner: "the Treasury drawing doesn't feel right, why didn't you use the same file" -> the depth squash (x2) and the 30% stretch of v3 are REJECTED. Rule: keep the designer's Treasury exactly (uniform scale); only cut the back flat, fill the hidden voids, add the base.
 - `petra_keyholder.py` defaults now = uniform x4: 200 x 182 x 66 mm deep (the plaza in front sticks out 66 mm). Base 40 x 36 mm deep, rail low (centre 18 mm) so keys fit under the plaza; J hooks, rivets, keyholes as v3; writes stone/metal/one-colour STLs (all watertight).
