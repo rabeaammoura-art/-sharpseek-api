@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - landmark painting: silk bronze instead of olive green? (owner asked)
+- Simulated: Silk Bronze (#9A7040, TD 2.5 guess) in the olive slot turns the olive trees brown (leaf-area dE 11.8 vs 9.3 with olive green); PLA+ red (#C81E2A, TD 2 guess) as the accent gives salmon blossoms (dE 10.3 vs 5.1 with light pink). Advised buying olive green + light pink PLA (full painting uses ~2.6 g green, < 1 g pink).
+- Stock test patch made (same crop, walnut / silk bronze / wood / white + red on nozzle 2): print_test 0 problems, CLI 37 min / 4.2 g. Purpose: calibrate walnut / wood / white TD and check swaps + nozzle 2 today; green and pink are checked later.
+
 ## 2026-12-16 (cloud) - landmark painting: owner loves the mock; test patch + full file with the pink accent
 - Owner on mock v2 (painting in walnut frame, gold rail): "if the print comes out like this..." (his parents' village). Size kept at my recommendation (200 mm).
 - New `cad/hueforge/zt_accent.py`: ZT-Forge colour mode + accent filament on the right nozzle, stack cut into filament-band parts (no manual swaps), 0.08 Extra Fine preset + 100 % zig-zag + tower inside the 3MF, `--crop` test patch, `--margin` border. `threemf.write_bambu_3mf(..., nozzle_map=)` now writes the nozzle map to the project AND the plate (the plate map wins in Studio).
