@@ -5,6 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: updated full render (private)
+- Owner asked for a render before more CAD. They also confirmed: no Eid money drawer (so no drawer lock or key either).
+- Sent a private render of the whole piece, updated to the CAD. The drawer is removed, so the base is 19 mm lower (80 -> 61 mm).
+  It also shows the moon phases day by day, by day and at night. Not in git.
+- Owner: the dark part must be curved so the moon shows phases. It is a half sphere, and the render shows the curved edge.
+- Left: owner's OK on the look, then CAD for the moon; owner prints the test plates.
+
 ## 2026-12-16 (cloud) - Ramadan calendar: first mechanism test piece (private)
 - Owner said yes; built the parametric CAD and the first test piece (button mechanism + number drum). Private: `cad/out/ramadan/` is git-ignored.
   The owner has copies of the script (`moon_calendar.py`) and both 3MF plates: ask them for the script before continuing in a new session.
