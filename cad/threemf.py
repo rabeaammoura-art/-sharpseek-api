@@ -63,7 +63,9 @@ def build_project_settings(template_bytes, colours, tower=None, nozzle=1):
     return json.dumps(cfg, indent=4)
 
 
-def write_bambu_3mf(path, parts, center, name, project_settings):
+def write_bambu_3mf(path, parts, center, name, project_settings, nozzle_map=None):
+    """parts = [(name, trimesh, slot)]. nozzle_map = one H2D nozzle per filament slot (1 left, 2 right), e.g. [1, 2, 1, 1];
+    None = every colour on the left nozzle. Written to the project AND the plate (the plate's own map wins in Studio)."""
     n = len(parts)
     obj_id = n + 1
     cx, cy = center
@@ -88,6 +90,10 @@ def write_bambu_3mf(path, parts, center, name, project_settings):
   <item objectid="{obj_id}" p:UUID="{_uuid()}" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1"/>
  </build>
 </model>"""
+    cfg = json.loads(project_settings)
+    nslots = max(len(cfg.get("filament_colour", [])), max(s for _, _, s in parts))
+    nmap = [str(n) for n in (nozzle_map or [1] * nslots)]
+    nmap = (nmap + ["1"] * nslots)[:nslots]
     part_cfg = "".join(
         f'    <part id="{i}" subtype="normal_part" uuid="{_uuid()}">\n'
         f'      <metadata key="name" value={quoteattr(pn)}/>\n'
@@ -107,17 +113,16 @@ def write_bambu_3mf(path, parts, center, name, project_settings):
     <metadata key="plater_name" value=""/>
     <metadata key="locked" value="false"/>
     <metadata key="filament_map_mode" value="Manual"/>
-    <metadata key="filament_maps" value="{' '.join('1' for _ in range(max(s for _, _, s in parts)))}"/>
-    <metadata key="filament_volume_maps" value="{' '.join('0' for _ in range(max(s for _, _, s in parts)))}"/>
+    <metadata key="filament_maps" value="{' '.join(nmap)}"/>
+    <metadata key="filament_volume_maps" value="{' '.join('0' for _ in nmap)}"/>
   </plate>
   <assemble>
   </assemble>
 </config>"""
     # all colours on the first (left) nozzle: the right nozzle cannot reach the first 25 mm of the bed, so a 300 mm plate
     # would be "unprintable" for it
-    cfg = json.loads(project_settings)
     cfg["filament_map_mode"] = "Manual"
-    cfg["filament_map"] = ["1"] * max(s for _, _, s in parts)
+    cfg["filament_map"] = nmap
     project_settings = json.dumps(cfg, indent=4)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("[Content_Types].xml", CONTENT_TYPES)

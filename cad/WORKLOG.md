@@ -5,6 +5,13 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - landmark painting: owner loves the mock; test patch + full file with the pink accent
+- Owner on mock v2 (painting in walnut frame, gold rail): "if the print comes out like this..." (his parents' village). Size kept at my recommendation (200 mm).
+- New `cad/hueforge/zt_accent.py`: ZT-Forge colour mode + accent filament on the right nozzle, stack cut into filament-band parts (no manual swaps), 0.08 Extra Fine preset + 100 % zig-zag + tower inside the 3MF, `--crop` test patch, `--margin` border. `threemf.write_bambu_3mf(..., nozzle_map=)` now writes the nozzle map to the project AND the plate (the plate map wins in Studio).
+- Test patch (minaret + blossoms + leaves + sky, crop 108,14,60,45 of the 200 mm picture): print_test 0 problems (note: < 0.7 mm details), CLI 35 min / 3.8 g; G-code checked: 3 AMS swaps (layers 8 / 9 / 13), pink on nozzle 2 at layers 8-17. Full painting 207.9 x 152.7 mm (4 mm margin): CLI 5h18m / 36.3 g with tower and all colours.
+- Fix: the swallows 3MF had nozzle 2 in the project but "1 1" on the plate (Studio would print both colours from the left nozzle with AMS swaps). `swallows/make_3mf.py` now writes 1,2,1,1 and 0.24 layers; file re-sent.
+- Left: owner's olive green + light pink PLA (stock or buy, brand names for the colour values), test patch photo in daylight -> fit TD/hex, then the full painting; frame drawing (walnut + Silk Gold lip/rail/5 J hooks, back rebate, turn buttons, keyholes) for approval.
+
 ## 2026-12-15 (cloud) - landmark key holder (owner's hometown mosque picture): plan + painting trials
 - Owner sent a GPT picture (not in git): framed relief of a stone mosque, olive trees, pink almond blossom, sea; walnut frame, gold lip, brass rail with 5 hooks; wants it "the same". Scene rectified out of the frame (perspective), mock drawings sent (scratch, not in git).
 - Plan shown: ZT-Forge painting + separate printed frame (Walnut PLA + Silk Gold lip and rail with 5 J hooks, 2 nozzles), painting held from the back with printed clips, no glue. Stack: Walnut #5C4033 TD1 / olive #6B7B3A TD2 / Wood #C9A877 TD2 / white #F2F2F2 TD5, base 0.64, top 1.6, colour mode, smooth 0 -> swaps at layers 8 / 9 / 13. Stock-only stacks (walnut/wood/white, +black) = sepia look, brown olives.
