@@ -11,6 +11,16 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Result 199 x 216 x 42 mm (hooks), one watertight body, 0.96 M faces. print_test 0 problems (only thin-terrace notes). CLI PLA 0.28: grid 10% 6h13m / 273 g; lightning infill + 4 top layers 5h33m / 187 g (chosen); frame 20 mm instead of 24 saves only 17 min (not worth the flatter look).
 - Generated mesh, picture and the 3MF stay out of git. Left: owner's yes on the look, then the first print (hooks untested).
 
+## 2026-12-16 (cloud) - Ramadan calendar: owner picked one idea, development page sent (private)
+- Owner chose one of the ideas and asked for development ideas. Sent a second private concept page (claude.ai artifact, NOT in git): 8 upgrades the owner can switch on/off on the drawing, 7 marked for the first version, 1 for later.
+- Plan reuses the owner's proven USB LED (round D50 board, warm + white, switch) for the lit version.
+- Left: owner sends the chosen set (Copy button on the page) -> 3D perspective drawing -> owner's yes -> CAD -> small mechanism test print first; prototype + photos by about 7 Jan.
+
+## 2026-12-16 (cloud) - Ramadan calendar: ideas for the owner (no CAD yet)
+- Owner asked for creative Ramadan calendar ideas (the day changes daily, lit or not). Sent a private interactive concept page (claude.ai artifact, NOT in git) with 6 ideas, each in plain / glow / LED; details and my pick stay there, not in this public repo.
+- Ramadan 1448 starts about 8 Feb 2027 (astronomical estimate): prototype and photos are needed by about 7 Jan to sell in time.
+- Left: owner picks 1-2 ideas -> perspective drawing -> owner's yes -> CAD -> first print + slicing.
+
 ## 2026-12-16 (cloud) - Petra: owner says the Treasury itself is wrong (too plain) -> 3D generated from his picture
 - Owner marked only "2 = the Treasury itself" (outline, plaza, base were not his complaint). The designer's model is a 5 cm souvenir: blocky, no statues/capitals; scaling it up shows that.
 - Tried the connected image-to-3D services on the owner's picture (picture and outputs NOT in git): Hunyuan3D-2 (`/shape_generation`, octree 512, 50 steps, own alpha mask of the slab without rail/keys, rembg off) gives a recognisable Treasury with round columns, capitals, statues, urn, lintel and rock frame (seed 77 best; 4.6 M faces, a deep block). Facade-only crop and auto background removal were bad (left rock lost). TRELLIS output was coarser (70 k faces).
