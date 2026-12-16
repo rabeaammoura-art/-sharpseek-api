@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-16 (cloud) - Ramadan calendar: one filament, faster settings (private)
+- Owner: no glow filament; save print time with thick layers and lighter parts, all in AD-PETG (what they stock most).
+- Sent a private render of a one-colour lit-number variant (light through thin areas, nothing else added). Not in git.
+- Left: owner's yes, then CAD in a private folder (button mechanism test piece first), print test, slicing at 0.28.
+
 ## 2026-12-16 (cloud) - Petra relief: owner "still doesn't feel real" -> 3 options shown (not chosen yet)
 - Diagnosis: one flat colour reads as plastic; the rock frame is smooth with straight sharp edges; the Treasury is a little soft.
 - New experimental `cad/petra/petra_realism.py` (relief pipeline + Treasury zone 3 mm deeper, rock lifted >= 24.2 mm, chipped/worn edges, optional sandstone strata) and `cad/petra/layer_colours_3mf.py` (colour changes by print height via custom_gcode_per_layer.xml; plate filament_maps must list every slot).
