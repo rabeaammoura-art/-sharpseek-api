@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: table base (private)
+- Owner wanted a small table base. Added it to the private generator: 90 x 48 x 13 mm block, 10 mm slot leaning 10 degrees back, 0.35 clearance, no screws.
+- Print test clean. CLI: base alone 23 min; the plate 3MF now holds plate + pin + base: 1h33m. Wheel file unchanged (57 min).
+- Left: owner checks GUI time and prints; then the crescent shape.
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: lantern v1 CAD (private)
 - Owner chose lantern + crescent shapes, Arabic digits, no name. Built the lantern v1 (private, git-ignored `cad/out/ramadan/dial/`, owner has the script + 3MFs).
 - Plate printed face down (2-colour inlay in the first layers), rear wheel with numbers + moon phases, 30-step click detent, printed snap pin. Fit checks + print test clean.
