@@ -10,6 +10,12 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Same wheel, pin and table base. Generator: `--shape hilal`, output per shape in `out/<shape>/`. Print test clean, fit checks pass.
 - CLI: crescent plate file (plate + pin + base) 1h37m, wheel 57m. Left: owner's look check, GUI time, test print.
 
+## 2026-12-17 (cloud) - Where the print time goes + slicer tower bug fixed
+- Owner asked where the time of the parked simple calendar goes. New `cad/gcode_time.py` (time by feature / object / height of a sliced 3MF, within 1-2 % of the CLI total). Result: about 70 % is thin solid flat plates, colour swaps only minutes; details in the chat.
+- Found and fixed in `bambu_slice.py`: with the same filament preset in every slot the CLI silently dropped the prime tower, so such multi-colour estimates had no tower. Notes in `PRINTING_NOTES.md`.
+- Private generator: number-plate tower moved to x 250 / y 258 (the copy sent earlier has x 286 and may need dragging in Studio).
+- Left: owner's decision; for the same breakdown on the moon calendar, ask the owner for `moon_calendar.py`.
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: table base (private)
 - Owner wanted a small table base. Added it to the private generator: 90 x 48 x 13 mm block, 10 mm slot leaning 10 degrees back, 0.35 clearance, no screws.
 - Print test clean. CLI: base alone 23 min; the plate 3MF now holds plate + pin + base: 1h33m. Wheel file unchanged (57 min).

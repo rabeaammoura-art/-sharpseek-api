@@ -208,7 +208,14 @@ def main():
     filament_files = []
     for i, fname in enumerate(filaments):
         f = OUT / f"filament{i}.json"
-        f.write_text(json.dumps(flatten("filament", fname), indent=1, ensure_ascii=False), encoding="utf-8")
+        d = flatten("filament", fname)
+        if fname in filaments[:i]:
+            # The CLI (02.09) merges slots that load the same preset ("map all the filaments to the same one") and then
+            # silently drops the prime tower of a multi-colour plate. A unique name per repeated slot keeps them apart.
+            d["name"] = f"{fname} slot{i + 1}"
+            if isinstance(d.get("filament_settings_id"), list):
+                d["filament_settings_id"] = [d["name"]]
+        f.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
         filament_files.append(str(f))
     cx, cy = plate_center(machine)
     total_s = total_g = total_fil = 0.0
@@ -256,6 +263,13 @@ def main():
                                                  for i, f in enumerate(plate["filaments"])))
         if plate["warning_message"]:
             print(f"  warning: {plate['warning_message']}")
+        if stl.suffix.lower() == ".3mf" and a.tower_x is not None:     # report what the slicer really did with the tower
+            import zipfile
+            with zipfile.ZipFile(part_dir / "out.3mf") as z:
+                gname = next((n for n in z.namelist() if n.endswith(".gcode")), None)
+                gc = z.read(gname).decode("utf-8", "ignore") if gname else ""
+            if "; FEATURE: Prime tower" not in gc:
+                print("  warning: the slicer left the prime tower out (estimate excludes purge)")
     filament = total_fil
     power = total_s / 3600 * a.watts / 1000 * a.kwh_price
     print(f"TOTAL: {hm(total_s)}  {total_g:.1f} g  filament {filament:.2f} + electricity {power:.2f}"

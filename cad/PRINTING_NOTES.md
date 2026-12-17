@@ -36,3 +36,20 @@
   start height 30%, slope gap 40%, length 2 mm.
 - CLI keys: `seam_slope_type=external seam_slope_conditional=0 seam_slope_start_height=30% seam_slope_inner_walls=0`.
 - Cost: +3 min on a 7h20m sphere, same grams.
+
+## Same preset in every slot = no prime tower (CLI 02.09, measured 2026-12-17)
+- When every filament slot loads the same preset (e.g. 4 x PETG Basic), the CLI merges them ("map all the filaments to the
+  same one"), logs "disable prime tower for only one filament" and slices WITHOUT a tower, even with `--tower-x`.
+  Earlier runs with different presets per slot were not affected; same-preset multi-colour estimates before this date had no tower.
+- Fixed in `bambu_slice.py`: a repeated preset gets a unique name per slot (`... slot2`), and it warns when the G-code has no tower.
+- With the tower really on, the H2D rib-wall tower came out about 30 x 30 mm although 14 mm was asked: keep x + ~32 <= 305.
+- If each nozzle keeps one filament for the whole plate the tower adds only 1-2 min; with swaps on one nozzle more (+4 min on a small plate).
+
+## Where the time goes: `cad/gcode_time.py` (2026-12-17)
+- `python cad/gcode_time.py cad/out/bambu/<name>/out.3mf [--plate N] [--bands z1,z2,...]`: time by feature, by object and by
+  height band. Own planner (trapezoids, classic jerk, M204, nozzle switch / load times) was within 1-2 % of the CLI total on 5 plates;
+  the shares are scaled to the CLI total.
+- Thin solid plates dominate: one solid 260 x 228 mm layer at 0.28 takes ~15-18 min, the first layer ~25-31 min
+  (50 / 105 mm/s, accel 500). Colour swaps between the two nozzles cost about a minute per plate.
+- Settings-only test on four such plates (CLI): first layer 80 / 160 mm/s + accel 2000 saved 39 min of 7h19m; hidden top surfaces
+  300 mm/s + accel 6000 saved ~10 min more. Not tried on the printer yet (first-layer adhesion).
