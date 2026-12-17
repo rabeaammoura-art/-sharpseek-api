@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: automatic drive test rig v1 (private)
+- Owner approved the clock-movement drive. Private `cad/out/ramadan/dial/auto_drive.py` + `drive_sim.py` (git-ignored; owner has copies + the 3MF).
+- Test rig: skeleton frame for an AA wall-clock movement, gear A 12T (3 bores 4.8/5.0/5.2 for the hour pipe), gear B 24T with finger, 30-tooth star wheel, curved printed jumper (0.8 mm, soft). Simulation: exactly 1 step per turn, no jam, tolerant +-0.5 mm. Fit checks clean (only the intended 0.4 mm jumper preload), print test 0 problems.
+- CLI time (parts sliced one by one): about 1h24m total, 23 g.
+- Left: owner buys a high-torque movement and measures it (body, bushing, hour-pipe diameter and height); then print, overnight test; then merge into the lantern dial (needs the private dial script).
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: automatic drive (concept)
 - Owner wants the thin dial calendar to change the day by itself. No 31-day calendar clock movement found on Temu (the listing found was a wristwatch movement, unusable).
 - Proposed: ordinary AA wall-clock movement; 12T gear on the hour pipe -> 24T gear (1 turn/day) with a finger that pushes one of 30 teeth on the back of the date wheel each night; the existing click holds the number. Concept image in the chat only.
