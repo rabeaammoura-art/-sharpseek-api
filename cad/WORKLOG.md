@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: switched to PLA (private)
+- Owner has no gold PETG: everything in PLA. 3MFs now use the PLA template, all slots Bambu PLA Basic, 0.2 + 0.28 layers, 10 % infill, tower on, left nozzle.
+- The snap pin would strain PLA too much: replaced by a quarter-turn bayonet pin (two lugs, keyways down to an undercut ring, wing head). Fit checked (inserted, turned, held by the ledge); print test clean.
+- CLI in PLA: lantern plate file 1h25m, crescent 1h30m, wheel 54m. Left: owner's GUI time + test print; landmark shapes wait for the owner's answers.
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: 3MF settings fixed after owner's Studio screenshot
 - Owner's Studio showed slots 2-4 as PETG Translucent (template default), 0.2 layers and a purge warning. The private generator now writes the 3MF ready to print:
   all slots PETG Basic, 0.2 first layer + 0.28 layers (inlay = 2 layers), 10 % infill, prime tower at 265/220, all colours on the left nozzle (AMS).
