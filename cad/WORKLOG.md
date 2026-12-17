@@ -11,6 +11,16 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Fast version (--fast): CLI time about 1h12m plate + 57m wheel, PETG. GUI time not checked yet.
 - Left: owner checks GUI time / prints, then the crescent shape (same wheel and pin).
 
+## 2026-12-17 (cloud) - Simpler Ramadan calendar parked (owner: print time too long)
+- Owner saw the full-set print time and decided to stay with the moon calendar. The simple calendar is parked: files stay private in `cad/out/ramadan_simple/` (owner has copies); do not develop it further unless the owner asks.
+- Left (moon calendar): owner picks the moon size, prints the v2 test plates, then the base is designed for time. Its private files are not in this container: ask the owner for `moon_calendar.py`. Prototype + photos needed by about 7 Jan.
+
+## 2026-12-17 (cloud) - Simpler Ramadan calendar: full design + test piece built (private files)
+- Owner asked for the full design in one file and a test piece in another (no separate approval round for the test first).
+- Built a private generator in git-ignored `cad/out/ramadan_simple/`: one 4-plate 3MF for the full set and a 1-plate 3MF for a 2-window test piece (two click strengths). Doors got 2 navy back layers so the lit number cannot show through.
+- Checks: layout/kinematic checks pass, `print_test` 0 problems (only the known kickstand module bridge), no supports needed (supports would fill the nut slots), the 4-plate 3MF slices in the CLI without warnings. Files and renders sent in the chat only.
+- Left: owner prints the test piece first (slide, click A vs B, light, door opacity), Studio GUI time, price sheet for the cost, then the full set.
+
 ## 2026-12-17 (cloud) - Third Ramadan calendar: thin plate + date wheel (concept)
 - Owner idea: thin plate, window low on the front, wheel behind with the day numbers. Owner: no child's name; sell on plate shape + optional text.
 - Sent a flat concept sheet (chat only): 4 shapes (lantern, mosque, crescent, arch) with swappable text, number window + moon-phase window on one wheel, detent click, snap pin.
