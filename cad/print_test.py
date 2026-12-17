@@ -60,6 +60,9 @@ def run(a):
     if len(mesh.faces) > 600000: r["warnings"].append(f"الشبكة ثقيلة ({len(mesh.faces)} وجه): الفحص بطيء")
     sl = Slicer(mesh); dz = a.layer; allow = dz * np.tan(np.radians(a.angle)) + 0.05
     zs = np.arange(b[0][2] + dz / 2, b[1][2], dz); prev = None; islands = []; over = []; thin = []; first = None
+    # a cut exactly on a flat step of the model gives a broken section and a false 'floating island' above it: step off it
+    lv = np.unique(np.round(mesh.vertices[:, 2], 4))
+    zs = np.array([z + 2e-3 if np.abs(lv - z).min() < 1e-4 else z for z in zs])
     for z in zs:
         cur = sl.layer(z)
         if cur is None or cur.is_empty: prev = None; continue
