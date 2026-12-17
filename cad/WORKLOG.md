@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Simple calendar middle size: does everything print clearly (private) + print_test fix
+- Owner asked if everything comes out clear at the middle size. Measured the visible details (numbers, gold text, door moons): the thin strokes are about 1 mm (2+ nozzle lines); the slide, click and tracks keep the full-size dimensions. Print test per plate: same result as the full size.
+- `print_test.py`: a layer cut exactly on a flat step of the model (here the kickstand pocket at z 4.9 with 0.28 layers) gave a broken section and a false "floating island" over the whole box. Samples now step 0.002 mm off such levels.
+- Left: owner's go for the middle-size files (full set + a test piece at the same size).
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: Mecca / Prophet's Mosque / Al-Aqsa concepts
 - Owner asked for three landmark shapes on the same wheel/pin/base. Sent a flat concept (chat only): Mecca (haram arcade, 2 minarets, clock tower, Kaaba drawn round the windows), Prophet's Mosque (dome on a drum, 2 minarets), Al-Aqsa (Dome of the Rock, gold dome). All 134 mm wide; heights about 303 / 278 / 258 mm.
 - Left: owner's marks and choices (Mecca height, green dome = 3rd colour, which Aqsa building), then CAD.
