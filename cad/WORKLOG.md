@@ -11,6 +11,11 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Checks: layout/kinematic checks pass, `print_test` 0 problems (only the known kickstand module bridge), no supports needed (supports would fill the nut slots), the 4-plate 3MF slices in the CLI without warnings. Files and renders sent in the chat only.
 - Left: owner prints the test piece first (slide, click A vs B, light, door opacity), Studio GUI time, price sheet for the cost, then the full set.
 
+## 2026-12-17 (cloud) - Third Ramadan calendar: thin plate + date wheel (concept)
+- Owner idea: thin plate, window low on the front, wheel behind with the day numbers. Owner: no child's name; sell on plate shape + optional text.
+- Sent a flat concept sheet (chat only): 4 shapes (lantern, mosque, crescent, arch) with swappable text, number window + moon-phase window on one wheel, detent click, snap pin.
+- Left: owner picks shapes/texts and digit style, then CAD + print test + slicing.
+
 ## 2026-12-17 (cloud) - Second, simpler Ramadan calendar: concept (private)
 - Owner wants a second, simpler calendar next to the moon one: plaque on a closed lit box, 30 covered day numbers, open one a day.
 - Owner chose: the cover slides inside the plaque; show the day number only. Asked me to propose how.
