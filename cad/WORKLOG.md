@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: lantern v1 CAD (private)
+- Owner chose lantern + crescent shapes, Arabic digits, no name. Built the lantern v1 (private, git-ignored `cad/out/ramadan/dial/`, owner has the script + 3MFs).
+- Plate printed face down (2-colour inlay in the first layers), rear wheel with numbers + moon phases, 30-step click detent, printed snap pin. Fit checks + print test clean.
+- Fast version (--fast): CLI time about 1h12m plate + 57m wheel, PETG. GUI time not checked yet.
+- Left: owner checks GUI time / prints, then the crescent shape (same wheel and pin).
+
 ## 2026-12-17 (cloud) - Third Ramadan calendar: thin plate + date wheel (concept)
 - Owner idea: thin plate, window low on the front, wheel behind with the day numbers. Owner: no child's name; sell on plate shape + optional text.
 - Sent a flat concept sheet (chat only): 4 shapes (lantern, mosque, crescent, arch) with swappable text, number window + moon-phase window on one wheel, detent click, snap pin.
