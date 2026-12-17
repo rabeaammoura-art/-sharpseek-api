@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Simpler Ramadan calendar parked (owner: print time too long)
+- Owner saw the full-set print time and decided to stay with the moon calendar. The simple calendar is parked: files stay private in `cad/out/ramadan_simple/` (owner has copies); do not develop it further unless the owner asks.
+- Left (moon calendar): owner picks the moon size, prints the v2 test plates, then the base is designed for time. Its private files are not in this container: ask the owner for `moon_calendar.py`. Prototype + photos needed by about 7 Jan.
+
 ## 2026-12-17 (cloud) - Simpler Ramadan calendar: full design + test piece built (private files)
 - Owner asked for the full design in one file and a test piece in another (no separate approval round for the test first).
 - Built a private generator in git-ignored `cad/out/ramadan_simple/`: one 4-plate 3MF for the full set and a 1-plate 3MF for a 2-window test piece (two click strengths). Doors got 2 navy back layers so the lit number cannot show through.
