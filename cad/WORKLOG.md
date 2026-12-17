@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Simpler Ramadan calendar: how small can it go (private)
+- Owner asked the current size and how far the parked simple calendar can shrink. Sliced 3 smaller sizes and sent a to-scale picture (private, `cad/out/ramadan_simple/`).
+- Private generator: the handle, door moon and digits now scale with the window size (default output unchanged, all STLs identical).
+- On the smallest size the box plate is the biggest item: mostly the back sheet, the walls and the small posts. A shallower box would need a COB LED strip (not tested).
+- Left: owner's decision (bring it back at a smaller size, or stay with the other calendars).
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: crescent shape v1 (private)
 - A true crescent would show the 144 mm wheel through its gap, so the crescent plate = round-top tablet that hides the wheel (sides stick out 5 mm) + crescent and star crown, one piece, hanging hole in the crescent. Default text "رمضان مبارك".
 - Same wheel, pin and table base. Generator: `--shape hilal`, output per shape in `out/<shape>/`. Print test clean, fit checks pass.
