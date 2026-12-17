@@ -53,3 +53,5 @@
   (50 / 105 mm/s, accel 500). Colour swaps between the two nozzles cost about a minute per plate.
 - Settings-only test on four such plates (CLI): first layer 80 / 160 mm/s + accel 2000 saved 39 min of 7h19m; hidden top surfaces
   300 mm/s + accel 6000 saved ~10 min more. Not tried on the printer yet (first-layer adhesion).
+- Small separate columns (posts, screw tubes) cost about 1 s each per layer (travel, retract, short perimeters):
+  17 posts over 80 layers came to ~23 min. Use few of them, keep them short, or join them to a wall.
