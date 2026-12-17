@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: crescent shape v1 (private)
+- A true crescent would show the 144 mm wheel through its gap, so the crescent plate = round-top tablet that hides the wheel (sides stick out 5 mm) + crescent and star crown, one piece, hanging hole in the crescent. Default text "رمضان مبارك".
+- Same wheel, pin and table base. Generator: `--shape hilal`, output per shape in `out/<shape>/`. Print test clean, fit checks pass.
+- CLI: crescent plate file (plate + pin + base) 1h37m, wheel 57m. Left: owner's look check, GUI time, test print.
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: table base (private)
 - Owner wanted a small table base. Added it to the private generator: 90 x 48 x 13 mm block, 10 mm slot leaning 10 degrees back, 0.35 clearance, no screws.
 - Print test clean. CLI: base alone 23 min; the plate 3MF now holds plate + pin + base: 1h33m. Wheel file unchanged (57 min).
