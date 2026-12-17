@@ -8,7 +8,7 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-12-17 (cloud) - Ramadan dial calendar: crescent shape v1 (private)
 - A true crescent would show the 144 mm wheel through its gap, so the crescent plate = round-top tablet that hides the wheel (sides stick out 5 mm) + crescent and star crown, one piece, hanging hole in the crescent. Default text "رمضان مبارك".
 - Same wheel, pin and table base. Generator: `--shape hilal`, output per shape in `out/<shape>/`. Print test clean, fit checks pass.
-- CLI: crescent plate file (plate + pin + base) 1h37m, wheel 57m. Left: owner's look check, GUI time, test print.
+- CLI (re-checked with the tower fix, tower really on): lantern plate file 1h33m, crescent plate file 1h37m, wheel 58m. Left: owner's look check, GUI time, test print.
 
 ## 2026-12-17 (cloud) - Where the print time goes + slicer tower bug fixed
 - Owner asked where the time of the parked simple calendar goes. New `cad/gcode_time.py` (time by feature / object / height of a sliced 3MF, within 1-2 % of the CLI total). Result: about 70 % is thin solid flat plates, colour swaps only minutes; details in the chat.
