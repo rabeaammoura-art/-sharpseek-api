@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Where the print time goes + slicer tower bug fixed
+- Owner asked where the time of the parked simple calendar goes. New `cad/gcode_time.py` (time by feature / object / height of a sliced 3MF, within 1-2 % of the CLI total). Result: about 70 % is thin solid flat plates, colour swaps only minutes; details in the chat.
+- Found and fixed in `bambu_slice.py`: with the same filament preset in every slot the CLI silently dropped the prime tower, so such multi-colour estimates had no tower. Notes in `PRINTING_NOTES.md`.
+- Private generator: number-plate tower moved to x 250 / y 258 (the copy sent earlier has x 286 and may need dragging in Studio).
+- Left: owner's decision; for the same breakdown on the moon calendar, ask the owner for `moon_calendar.py`.
+
 ## 2026-12-17 (cloud) - Simpler Ramadan calendar parked (owner: print time too long)
 - Owner saw the full-set print time and decided to stay with the moon calendar. The simple calendar is parked: files stay private in `cad/out/ramadan_simple/` (owner has copies); do not develop it further unless the owner asks.
 - Left (moon calendar): owner picks the moon size, prints the v2 test plates, then the base is designed for time. Its private files are not in this container: ask the owner for `moon_calendar.py`. Prototype + photos needed by about 7 Jan.
