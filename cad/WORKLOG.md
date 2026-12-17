@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: 3MF settings fixed after owner's Studio screenshot
+- Owner's Studio showed slots 2-4 as PETG Translucent (template default), 0.2 layers and a purge warning. The private generator now writes the 3MF ready to print:
+  all slots PETG Basic, 0.2 first layer + 0.28 layers (inlay = 2 layers), 10 % infill, prime tower at 265/220, all colours on the left nozzle (AMS).
+- Explained: the plate prints face down, so Studio shows the back; the gold/colours are only in layers 1-2.
+- CLI with left nozzle only: lantern plate file 1h34m, wheel 58m. Left: owner's GUI time.
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: Mecca / Prophet's Mosque / Al-Aqsa concepts
 - Owner asked for three landmark shapes on the same wheel/pin/base. Sent a flat concept (chat only): Mecca (haram arcade, 2 minarets, clock tower, Kaaba drawn round the windows), Prophet's Mosque (dome on a drum, 2 minarets), Al-Aqsa (Dome of the Rock, gold dome). All 134 mm wide; heights about 303 / 278 / 258 mm.
 - Left: owner's marks and choices (Mecca height, green dome = 3rd colour, which Aqsa building), then CAD.
