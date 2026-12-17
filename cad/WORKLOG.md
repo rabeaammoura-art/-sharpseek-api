@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Ramadan dial calendar: automatic drive (concept)
+- Owner wants the thin dial calendar to change the day by itself. No 31-day calendar clock movement found on Temu (the listing found was a wristwatch movement, unusable).
+- Proposed: ordinary AA wall-clock movement; 12T gear on the hour pipe -> 24T gear (1 turn/day) with a finger that pushes one of 30 teeth on the back of the date wheel each night; the existing click holds the number. Concept image in the chat only.
+- Left: owner's yes + buys a high-torque wall-clock movement and sends its size; needs the private dial script to build the CAD.
+
 ## 2026-12-17 (cloud) - Where the print time goes + slicer tower bug fixed
 - Owner asked where the time of the parked simple calendar goes. New `cad/gcode_time.py` (time by feature / object / height of a sliced 3MF, within 1-2 % of the CLI total). Result: about 70 % is thin solid flat plates, colour swaps only minutes; details in the chat.
 - Found and fixed in `bambu_slice.py`: with the same filament preset in every slot the CLI silently dropped the prime tower, so such multi-colour estimates had no tower. Notes in `PRINTING_NOTES.md`.
