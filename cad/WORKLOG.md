@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Simpler Ramadan calendar: full design + test piece built (private files)
+- Owner asked for the full design in one file and a test piece in another (no separate approval round for the test first).
+- Built a private generator in git-ignored `cad/out/ramadan_simple/`: one 4-plate 3MF for the full set and a 1-plate 3MF for a 2-window test piece (two click strengths). Doors got 2 navy back layers so the lit number cannot show through.
+- Checks: layout/kinematic checks pass, `print_test` 0 problems (only the known kickstand module bridge), no supports needed (supports would fill the nut slots), the 4-plate 3MF slices in the CLI without warnings. Files and renders sent in the chat only.
+- Left: owner prints the test piece first (slide, click A vs B, light, door opacity), Studio GUI time, price sheet for the cost, then the full set.
+
 ## 2026-12-17 (cloud) - Second, simpler Ramadan calendar: concept (private)
 - Owner wants a second, simpler calendar next to the moon one: plaque on a closed lit box, 30 covered day numbers, open one a day.
 - Owner chose: the cover slides inside the plaque; show the day number only. Asked me to propose how.
