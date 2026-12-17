@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-17 (cloud) - Third Ramadan calendar: thin plate + date wheel (concept)
+- Owner idea: thin plate, window low on the front, wheel behind with the day numbers. Owner: no child's name; sell on plate shape + optional text.
+- Sent a flat concept sheet (chat only): 4 shapes (lantern, mosque, crescent, arch) with swappable text, number window + moon-phase window on one wheel, detent click, snap pin.
+- Left: owner picks shapes/texts and digit style, then CAD + print test + slicing.
+
 ## 2026-12-17 (cloud) - Second, simpler Ramadan calendar: concept (private)
 - Owner wants a second, simpler calendar next to the moon one: plaque on a closed lit box, 30 covered day numbers, open one a day.
 - Owner chose: the cover slides inside the plaque; show the day number only. Asked me to propose how.
