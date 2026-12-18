@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-18 (cloud) - Simple calendar: shallow box drawing + sales teaser video (private)
+- Drawing sent: middle size with a shallower box, closed back vs open-frame back. The open frame saved only minutes (extra perimeters around the holes), so my pick is the closed back. Private generator NOT changed yet.
+- Made a 25 s square teaser video (rendered from the real meshes: doors opening, lit numbers, close-up, end card) for the owner to show family. Private (`cad/out/ramadan_simple/`).
+- Left: owner's OK to update the files (middle size, shallow box, closed back) and which LED he has (owner said "5 mm and 3 mm": strip width or round LEDs, to confirm).
+
 ## 2026-12-18 (cloud) - Simple calendar: ways to cut print time (private study)
 - Owner rejected stickers / swivel covers, liked "one flexible TPU band per row" instead of 30 doors, then asked how to cut the time overall.
 - Sliced (CLI, private): faster first-layer/hidden-top settings and a shallower box both cut real time; the box back sheet is now about half of the box plate. Numbers in the chat only.
