@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-18 (cloud) - Simple calendar: middle size with thin box, files sent (private)
+- Owner has COB strips (5 and 3 mm). Private generator got options (defaults unchanged, all default STLs identical): box depth, faster first layer written into the 3MF, kickstand height, LED guide grooves (cost ~11 min of top-layer work, so left off).
+- New private set `cad/out/ramadan_simple/middle_thin/` (+ `middle_thin.json`): middle size, 16 mm box, closed back, kickstand raised so the top-row LED strip clears its pad. Fit checks pass; print test per plate = same known kickstand flag only.
+- CLI with the faster first layer: full set about 4h46m, test piece 52 min. Sent: full 3MF, test 3MF, LED placement picture.
+- Left: owner prints the test piece (slide, click, light at 16 mm, door hides number), GUI time, then the full set.
+
 ## 2026-12-18 (cloud) - Simple calendar: shallow box drawing + sales teaser video (private)
 - Drawing sent: middle size with a shallower box, closed back vs open-frame back. The open frame saved only minutes (extra perimeters around the holes), so my pick is the closed back. Private generator NOT changed yet.
 - Made a 25 s square teaser video (rendered from the real meshes: doors opening, lit numbers, close-up, end card) for the owner to show family. Private (`cad/out/ramadan_simple/`).
