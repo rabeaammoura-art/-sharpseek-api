@@ -85,6 +85,10 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Proposed: a thin door per day sliding sideways in a hidden track behind the solid face (sideways so it does not drop by gravity), a small handle that stays visible and stops it at both ends, cut-out numbers in a dark plate with a white sheet behind it to spread the light, every part one colour (no prime tower), the existing removable kickstand. About 25 x 20 cm. Concept sketch sent in the chat only (not in git).
 - Left: owner's yes, then a 2-window test piece to check the slide, then the full CAD in a git-ignored folder.
 
+## 2026-12-18 (cloud) - Ramadan calendar: preview video for feedback (private)
+- Made a short render video from the private design for the owner to show close people (file not in git).
+- Left: owner collects feedback; base box and floor still to design.
+
 ## 2026-12-18 (cloud) - Ramadan calendar: size chosen, plates per unit (private)
 - Owner chose a size option and asked how many plates a unit needs. Grouped the parts by colour on plates and sliced them with the Bambu CLI (numbers in the chat only).
 - Regenerated the private moon print files for the chosen size; fit checks and print test are clean (the inner dome needs the supports set in the file).
