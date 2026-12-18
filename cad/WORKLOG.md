@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-18 (cloud) — owner's flowers plaque: white base + frame (files not committed)
+- Third-party relief 3MF split black/red; added 0.8 mm white base 218x287 under everything + brown frame sitting on it (outer 218x287, 5 mm). 4 colours, tower x252 w30, plate x26-244. CLI PLA: 3h26m, 119.7 g (owner GUI earlier 4h17m on first version).
+- Lessons: keyhole pockets (7 mm) in a 10 mm band severed the band and the first print failed at the top edge; a 3 mm lip bridged over a rabbet failed too. Frames B/D (rabbet) only fit a print-on-face or supported print. Owner chose: adhesive hangers on the flat back, no keyholes.
+- Slicer OOM (13 GB) happens with some meshes (fused frame via manifold); concatenated extrusions slice fine. Show a picture and get a yes BEFORE designing (owner was angry once).
+- Left: owner prints the flowers_framed 3MF (needs brim 3 mm, clean plate); optional thin 0.8 mm top frame (15 min) as alternative.
+
 ## 2026-12-04 (cloud) — owner's flowers 3MF -> red/black like the photo (file not committed)
 - Owner's single-colour 3MF (174x243 mm, 2 mm filled base + 3 mm outlines, 104k faces) split into 2 parts: black (lines, stems, leaves) + red (flower/bud fills only). Fills found exactly by slicing at Z=1 minus Z=2.5; 154 pieces classified leaf/flower by shape + hand overrides.
 - Red only from Z=1.2 to 2.0 (below that black) so colour changes start at layer 7 only. Both parts watertight. Flat 2D preview matched to the photo.
