@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-18 (cloud) - AI CAD head-to-head test (Nemotron vs Claude)
+- Owner heard NVIDIA Nemotron may be a stronger CAD designer. Search found no Nemotron CAD model (only Nemotron 3 Ultra on a 3D-code board, and NVIDIA's open CAD kernel, Oct 2026, which is not AI).
+- Agreed test: same prompt for both (`cad/ai_test/prompt.md`, a support-free phone stand). Claude's answer `cad/ai_test/claude.py`: print test clean after 3 fixes found by the test (V underside tip floating, overlapping cutters, rounding slivers); CLI 1h36m, 67 g PLA.
+- Left: owner pastes the prompt into build.nvidia.com (Nemotron 3 Ultra) and sends back the script; then run it through print_test and compare.
+
 ## 2026-12-17 (cloud) - Ramadan dial calendar: switched to PLA (private)
 - Owner has no gold PETG: everything in PLA. 3MFs now use the PLA template, all slots Bambu PLA Basic, 0.2 + 0.28 layers, 10 % infill, tower on, left nozzle.
 - The snap pin would strain PLA too much: replaced by a quarter-turn bayonet pin (two lugs, keyways down to an undercut ring, wing head). Fit checked (inserted, turned, held by the ledge); print test clean.
