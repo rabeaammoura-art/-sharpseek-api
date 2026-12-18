@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-18 (cloud) - Simple calendar: ways to cut print time (private study)
+- Owner rejected stickers / swivel covers, liked "one flexible TPU band per row" instead of 30 doors, then asked how to cut the time overall.
+- Sliced (CLI, private): faster first-layer/hidden-top settings and a shallower box both cut real time; the box back sheet is now about half of the box plate. Numbers in the chat only.
+- Ideas still estimates only: open-frame box back (light halo on the wall), TPU row bands, 0.6 nozzle for the box plate.
+- Left: owner picks which levers to apply; perspective drawing before any CAD change.
+
 ## 2026-12-18 (cloud) - AI CAD head-to-head test (Nemotron vs Claude)
 - Owner heard NVIDIA Nemotron may be a stronger CAD designer. Search found no Nemotron CAD model (only Nemotron 3 Ultra on a 3D-code board, and NVIDIA's open CAD kernel, Oct 2026, which is not AI).
 - Agreed test: same prompt for both (`cad/ai_test/prompt.md`, a support-free phone stand). Claude's answer `cad/ai_test/claude.py`: print test clean after 3 fixes found by the test (V underside tip floating, overlapping cutters, rounding slivers); CLI 1h36m, 67 g PLA.
