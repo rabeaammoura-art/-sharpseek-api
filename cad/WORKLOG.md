@@ -90,6 +90,10 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 - Proposed: a thin door per day sliding sideways in a hidden track behind the solid face (sideways so it does not drop by gravity), a small handle that stays visible and stops it at both ends, cut-out numbers in a dark plate with a white sheet behind it to spread the light, every part one colour (no prime tower), the existing removable kickstand. About 25 x 20 cm. Concept sketch sent in the chat only (not in git).
 - Left: owner's yes, then a 2-window test piece to check the slide, then the full CAD in a git-ignored folder.
 
+## 2026-12-18 (cloud) - Ramadan calendar: printed screw test piece (private)
+- Owner prefers printed screws over metal ones. Made a small test piece (column with a printed thread, floor coupon, coarse-thread screw); fit check, print test and slicing are clean.
+- Left: owner prints it and reports; if it holds, the base columns switch to the printed thread.
+
 ## 2026-12-18 (cloud) - Ramadan calendar: base box and floor CAD (private)
 - Designed the base box and the floor in the private CAD; fit checks clean, print test clean apart from small bridges; sliced as three colour plates.
 - Left: owner decides how the name and decorations go on the front; then final print files. Needs 4 M3 x 10 countersunk self-tapping screws.
