@@ -5,6 +5,11 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) — owner's horse-by-the-lake plaque, 3 colours (files not committed)
+- Owner generated the picture with ChatGPT (my first flower/scenery sketches were rejected); picture has exactly 3 flat colours (cream, blue, black). Cropped to 194.2x263.2 (5.5 px/mm), traced to polygons with cv2 contours, extruded 0.8 mm over a 0.8 mm cream base; black frame ring (12 mm, 5 mm tall) on the base, outer 218x287. 3 slots + tower x252 w30, plate x26-244.
+- CLI PLA 3h11m / 124 g; print_test: no islands/overhangs, only "not watertight" (touching extrusions, slices fine). Rejected earlier: 4-colour k-means of a 7-tone version (lost sun/shadows) - never reduce colours without asking.
+- Left: owner print + feedback; thinner frame would save time.
+
 ## 2026-12-18 (cloud) — owner's flowers plaque: white base + frame (files not committed)
 - Third-party relief 3MF split black/red; added 0.8 mm white base 218x287 under everything + brown frame sitting on it (outer 218x287, 5 mm). 4 colours, tower x252 w30, plate x26-244. CLI PLA: 3h26m, 119.7 g (owner GUI earlier 4h17m on first version).
 - Lessons: keyhole pockets (7 mm) in a 10 mm band severed the band and the first print failed at the top edge; a 3 mm lip bridged over a rabbet failed too. Frames B/D (rabbet) only fit a print-on-face or supported print. Owner chose: adhesive hangers on the flat back, no keyholes.
