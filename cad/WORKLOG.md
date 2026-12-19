@@ -9,6 +9,11 @@ Entry format: `## 2026-12-19 (cloud) — cat charm 40 mm
 
 ## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) - Simple calendar: one white layer behind the numbers (owner's call)
+- Owner wants one white diffuser layer instead of two (brighter). Private generator option `num_white` (default 2 unchanged; middle set = 1); the face rim and the box posts follow the thinner plate. Fit checks pass, print test same as before.
+- CLI: number plate about 7 min faster and lighter; new full + test 3MFs sent.
+- Left: owner prints the test piece (slide, click A/B, light, door hides number).
+
 ## 2026-12-19 (cloud) - 3MF settings fix confirmed; number-plate inlay idea tested
 - Owner reopened the fixed 3MF: Studio now shows "* 0.20mm Standard" with layer 0.28 (listed keys are kept). Same fix added to the shared `cad/threemf.py` (`mark_changed`); note in `PRINTING_NOTES.md`. Plaque generator still runs.
 - Owner asked for one-layer number plate (navy with white digits inlaid). Prototype sliced: same time at 4 layers, slower at the full 5 layers (colour swap every layer), so the current dark front + white back stays.
