@@ -5,6 +5,10 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) — cat-face charm for the TPU strap bracelet
+- Owner's MakerWorld file "Placas para mascota" (DJony, Community Use licence; not in git). Chosen: cat face. Old hang ring removed without cutting the shape (hole filled), a keeper-style loop (opening 10.9 x 2.6, roof 1.2, 5 mm long) added on the head so it slides on the strap.
+- Outside whiskers dropped (would break), whisker lines on the face kept. Text SNOW WHITE in Baloo Bhaijaan 2 ExtraBold (rounded), purple; 2 colours only (purple + gold PLA). Head 30 x 28, total 30 x 44 x 4 mm. CLI 15 min / 4.7 g, no slicer warnings (print_test 'not watertight' = touching colour parts, known).
+
 ## 2026-12-19 (cloud) — rule: anchor second-material letters on TPU
 - Owner: the PETG letters on the TPU strap fell off within 2 days. Proposed anchor (base 0.4 mm wider per side, buried 0.8 mm, TPU over the rim; section drawing sent). Owner: not now, but use it on every future bracelet. Saved in CLAUDE.md and PRINTING_NOTES.md.
 
