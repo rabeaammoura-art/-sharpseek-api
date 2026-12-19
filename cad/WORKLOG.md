@@ -3,7 +3,11 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
+Entry format: `## 2026-12-19 (cloud) — cat charm 40 mm
+- Owner scaled the charm in Bambu Studio (133% XY, 80% Z): that would make the loop opening ~14.5 x 2.1 mm (strap 10 x 2) -> too tight. Made a 40 mm wide version with the loop kept at 10.9 x 2.6 (WIDTH=40 in scratch cat_tag.py). CLI 18 min / 6.2 g, no slicer warnings.
+- Rule: never scale a part with a fitted loop/slot in the slicer; regenerate it.
+
+## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
 ## 2026-12-19 (cloud) — cat-face charm for the TPU strap bracelet
 - Owner's MakerWorld file "Placas para mascota" (DJony, Community Use licence; not in git). Chosen: cat face. Old hang ring removed without cutting the shape (hole filled), a keeper-style loop (opening 10.9 x 2.6, roof 1.2, 5 mm long) added on the head so it slides on the strap.
