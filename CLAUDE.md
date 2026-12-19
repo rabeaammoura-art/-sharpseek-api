@@ -29,6 +29,7 @@ The repo is **public** — never commit purchase prices, the price sheet, produc
 - **Before sending any model for printing:** run the skill `3d-print-test` (`cad/print_test.py`: islands, overhangs, thin features, bed fit). Then `/3d-cost` for time and money.
 
 ## Facts and preferences (decided with the owner)
+- **Raised letters/logos in a second material on TPU (e.g. PETG on a TPU bracelet) always get a mechanical anchor** (owner 2026-12-19): each letter has a base 0.4 mm wider per side, buried ~0.8 mm inside the TPU with TPU printed over its rim. Plain bonded letters fell off within 2 days.
 - **Cost rule (owner agreed 2026-11-06):** for any design/file the owner brings, do the **cheap quick repair + check first** (merge vertices, fix normals, drop to z=0, `/3d-print-test`); rebuild from scratch only if that fails or the owner asks. Keep answers and tool rounds minimal.
 - **The printer (Bambu Lab H2D) arrived and is connected (2026-11-20: first print = heart TPU/PETG coaster).** Real print tests are now possible; designs made before that date are still untested until printed. Owner's Bambu Studio GUI times are the reference (CLI estimated 35 min where the GUI said 1h02m for the TPU + PETG coaster).
 - Priorities: **print time matters more than cost**; no glue; no thicker base; avoid loose separate pieces; the owner likes things shown as images.

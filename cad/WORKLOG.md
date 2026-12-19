@@ -5,6 +5,9 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) — rule: anchor second-material letters on TPU
+- Owner: the PETG letters on the TPU strap fell off within 2 days. Proposed anchor (base 0.4 mm wider per side, buried 0.8 mm, TPU over the rim; section drawing sent). Owner: not now, but use it on every future bracelet. Saved in CLAUDE.md and PRINTING_NOTES.md.
+
 ## 2026-12-16 (cloud) — TPU strap printed OK; v2: keeper loop + "SNOW WHITE"
 - Owner: the TPU strap bracelet printed fine. Asked for a raised keeper loop (watch-strap style) for the spare tail, and the text "SNOW WHITE" instead of TALEEN ♥ U GOT THIS.
 - Keeper: TPU, 5 mm long at x 165-170 of the 199 mm strap (between the text and the slot tab), pillars on the strap edges, roof 1.2 mm, opening 10.9 x 2.6 mm over a 10 x 2 strap (bridge 11 mm, no support). Tail lands under it at the 15 cm holes.
