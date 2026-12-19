@@ -55,3 +55,6 @@
   300 mm/s + accel 6000 saved ~10 min more. Not tried on the printer yet (first-layer adhesion).
 - Small separate columns (posts, screw tubes) cost about 1 s each per layer (travel, retract, short perimeters):
   17 posts over 80 layers came to ~23 min. Use few of them, keep them short, or join them to a wall.
+## Second-material letters on flexing TPU (real print, 2026-12)
+Gold PETG letters 1 mm proud on a 2 mm TPU 95A strap (bonded only, no anchor) printed fine but fell off within two days of wear.
+Rule: anchor them mechanically - letter base 0.4 mm wider per side, buried ~0.8 mm in the TPU, TPU printed over the base rim.

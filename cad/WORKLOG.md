@@ -5,6 +5,26 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) — rule: anchor second-material letters on TPU
+- Owner: the PETG letters on the TPU strap fell off within 2 days. Proposed anchor (base 0.4 mm wider per side, buried 0.8 mm, TPU over the rim; section drawing sent). Owner: not now, but use it on every future bracelet. Saved in CLAUDE.md and PRINTING_NOTES.md.
+
+## 2026-12-16 (cloud) — TPU strap printed OK; v2: keeper loop + "SNOW WHITE"
+- Owner: the TPU strap bracelet printed fine. Asked for a raised keeper loop (watch-strap style) for the spare tail, and the text "SNOW WHITE" instead of TALEEN ♥ U GOT THIS.
+- Keeper: TPU, 5 mm long at x 165-170 of the 199 mm strap (between the text and the slot tab), pillars on the strap edges, roof 1.2 mm, opening 10.9 x 2.6 mm over a 10 x 2 strap (bridge 11 mm, no support). Tail lands under it at the 15 cm holes.
+- print_test 0 problems (keeper roof = bridge note). TPU nozzle 2 + gold PETG nozzle 1, tower x160 y220; CLI 29 min / 7.9 g. Sent snow_white_strap_H2D.3mf (scratch, not in git: third-party mesh).
+
+## 2026-11-28 (cloud) — niece's bracelet, final direction: TPU strap (owner's MakerWorld file) + gold PETG text
+- Flexi link bracelet failed twice (links stuck, layers came loose). Owner refused a PLA cuff (drawn), then chose TPU after all: Aaron's "Custom TPU Name Bracelet" (Standard Digital File License, gift ok; not in git).
+- Sample "Name" cut away, TALEEN ♥ U GOT THIS raised 1 mm (Noto Sans Bold, cap 6), slot 2. Strap 199 mm, 7 holes = 15.3-18.9 cm. print_test 0 problems; TPU 95A HF nozzle 2 + PETG nozzle 1, tower x160 y220 (x300 put G-code in the unprintable area); CLI 26 min / 7.7 g. File prepared via bambu_slice input.3mf + clear_tpu_settings --purge-only.
+- Left: owner prints; check the PETG letters stay on when the strap bends.
+
+## 2026-11-27 (cloud) — gift bracelet for the owner's niece (Tawjihi): TALEEN ♥ U GOT THIS
+- Tried: closed TPU bangle (ID 63, 12 high, Arabic text embossed) and a TPU strap with stud + holes (drawing only). Owner then brought two MakerWorld files (FlexLink, Customizable Flexi Bracelet by 3dMayor, Standard Digital File License: gift ok, NOT for sale; files not in git).
+- Chosen: Flexi Bracelet, purple PLA + gold letters, 2 letters per link (cap 4.6 mm, condensed, +0.15 mm stroke, 0.5 mm proud), 2 middle links removed for a ~15 cm wrist (flat 174.8 mm). Built with a scratch script from the owner's 3MF (4-slot PLA template; the 1-slot template fails in the CLI: "filament_extruder_variant").
+- print_test: one overhang at the clasp socket roof + slicer "floating cantilever": both identical in the designer's original (prints without support). CLI 21 min / 6.3 g (GUI usually ~1.8x).
+- First print: 8 links stuck; owner removed it while the plate was HOT (designer warns against this). Link clearance in the file is 0.4 mm (normal), our settings ~ designer's. Reprint same file, remove only when the plate is cold.
+- Owner: male clip needs support. Its two prongs start 1.15 mm above the bed with nothing under them (= the slicer's 'floating cantilever'). v2 adds two built-in pads under the prongs only (z 0-1.0, 0.2 mm inset, one empty layer gap), slot 1; global support stays OFF (it would fuse the links). CLI 21 min / 6.4 g.
+- Left: owner prints it (suggest 3-link test for letter size first); wrist size is a guess (15 cm).
 ## 2026-12-18 (cloud) - Simple calendar: middle size with thin box, files sent (private)
 - Owner has COB strips (5 and 3 mm). Private generator got options (defaults unchanged, all default STLs identical): box depth, faster first layer written into the 3MF, kickstand height, LED guide grooves (cost ~11 min of top-layer work, so left off).
 - New private set `cad/out/ramadan_simple/middle_thin/` (+ `middle_thin.json`): middle size, 16 mm box, closed back, kickstand raised so the top-row LED strip clears its pad. Fit checks pass; print test per plate = same known kickstand flag only.
