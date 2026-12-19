@@ -34,6 +34,7 @@ The repo is **public** — never commit purchase prices, the price sheet, produc
 - **The printer (Bambu Lab H2D) arrived and is connected (2026-11-20: first print = heart TPU/PETG coaster).** Real print tests are now possible; designs made before that date are still untested until printed. Owner's Bambu Studio GUI times are the reference (CLI estimated 35 min where the GUI said 1h02m for the TPU + PETG coaster).
 - Priorities: **print time matters more than cost**; no glue; no thicker base; avoid loose separate pieces; the owner likes things shown as images.
 - Colours the owner has: `cad/STOCK_COLOURS.md` (no prices). Match picture colours to it before designing.
+- **Price sheet lives in the owner's PRIVATE repo `rabeaammoura-art/3dzt-private`** (`filament_prices.xlsx`). In a cloud session, if `cad/config/filament_prices.xlsx` is missing: `add_repo` that repo (read), clone it, copy the file to `cad/config/filament_prices.xlsx`. Never ask the owner to upload it again, never copy it into this public repo.
 - Prices come only from `cad/config/filament_prices.xlsx` (git-ignored; ask the owner to upload `3D_ZONE_TECH_Filament.xlsx` if missing). PLA = PLA+.
 - Plaque is printed front face up (relief on top, back on the bed). A 300 mm multi-colour plate + prime tower does not fit the H2D: **max coloured size is about 290 mm** (the generator warns above that; recommended ladder 150/200/250/280).
 - Multi-colour estimates are only trustworthy **with** the prime tower (`--tower-x`). Single-colour estimates are reliable.
