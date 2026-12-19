@@ -60,7 +60,17 @@ def build_project_settings(template_bytes, colours, tower=None, nozzle=1):
     if tower:
         cfg["wipe_tower_x"], cfg["wipe_tower_y"], cfg["prime_tower_width"] = [str(tower[0])], [str(tower[1])], str(tower[2])
         cfg["prime_tower_brim_width"] = "0"
+    mark_changed(cfg, ["skirt_loops", "brim_type", "enable_prime_tower"]
+                 + (["wipe_tower_x", "wipe_tower_y", "prime_tower_width", "prime_tower_brim_width"] if tower else []))
     return json.dumps(cfg, indent=4)
+
+
+def mark_changed(cfg, keys):
+    """Bambu Studio rebuilds the process from the system preset and keeps only the process keys named in
+    different_settings_to_system[0] (seen 2026-12-19: a 0.28 layer height was dropped until it was listed)."""
+    ds = list(cfg.get("different_settings_to_system") or [""])
+    ds[0] = ";".join(sorted({k for k in ds[0].split(";") if k} | set(keys)))
+    cfg["different_settings_to_system"] = ds
 
 
 def write_bambu_3mf(path, parts, center, name, project_settings):

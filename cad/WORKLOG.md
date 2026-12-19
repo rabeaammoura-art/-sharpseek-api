@@ -9,6 +9,11 @@ Entry format: `## 2026-12-19 (cloud) — cat charm 40 mm
 
 ## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) - 3MF settings fix confirmed; number-plate inlay idea tested
+- Owner reopened the fixed 3MF: Studio now shows "* 0.20mm Standard" with layer 0.28 (listed keys are kept). Same fix added to the shared `cad/threemf.py` (`mark_changed`); note in `PRINTING_NOTES.md`. Plaque generator still runs.
+- Owner asked for one-layer number plate (navy with white digits inlaid). Prototype sliced: same time at 4 layers, slower at the full 5 layers (colour swap every layer), so the current dark front + white back stays.
+- Left: owner sets PETG Basic for gold/white if those spools are not translucent, prints the test piece.
+
 ## 2026-12-19 (cloud) - Simple calendar: GUI opened the 3MF at 0.20 mm layers
 - Owner's Bambu Studio screenshot: the middle set opened with the system "0.20mm Standard" process (layer 0.2, default first layer), not the 0.28 / faster first layer written in project_settings, and slots 2-3 as "PETG Translucent". GUI time was much longer than the CLI estimate at 0.28.
 - CLI at 0.2 / default came close to the GUI on the navy plates; the two-colour plates were slower in the GUI (translucent preset).

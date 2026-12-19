@@ -58,3 +58,10 @@
 ## Second-material letters on flexing TPU (real print, 2026-12)
 Gold PETG letters 1 mm proud on a 2 mm TPU 95A strap (bonded only, no anchor) printed fine but fell off within two days of wear.
 Rule: anchor them mechanically - letter base 0.4 mm wider per side, buried ~0.8 mm in the TPU, TPU printed over the base rim.
+
+## 3MF settings that Bambu Studio keeps (2026-12-19)
+- Studio rebuilds the process from the system preset named in `print_settings_id` and keeps only the process keys listed in
+  `different_settings_to_system[0]` (semicolon list). A 3MF with layer_height 0.28 opened at 0.20 until the key was listed;
+  listed, it opened as "* 0.20mm Standard" with 0.28. `threemf.mark_changed(cfg, keys)` does it; the CLI does not care.
+- Filament presets matter for time: the same plates sliced with "PETG Translucent" for two slots took much longer in the GUI
+  than with PETG Basic (lower flow in that preset).
