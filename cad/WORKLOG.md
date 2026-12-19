@@ -9,6 +9,12 @@ Entry format: `## 2026-12-19 (cloud) — cat charm 40 mm
 
 ## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-19 (cloud) - Simple calendar: GUI opened the 3MF at 0.20 mm layers
+- Owner's Bambu Studio screenshot: the middle set opened with the system "0.20mm Standard" process (layer 0.2, default first layer), not the 0.28 / faster first layer written in project_settings, and slots 2-3 as "PETG Translucent". GUI time was much longer than the CLI estimate at 0.28.
+- CLI at 0.2 / default came close to the GUI on the navy plates; the two-colour plates were slower in the GUI (translucent preset).
+- Likely cause (unverified): Studio rebuilds the process from the system preset and only keeps keys named in `different_settings_to_system`. Private generator now lists every process key it changes there; new 3MFs sent. If the owner confirms it opens at 0.28, apply the same to `cad/threemf.py` (it also changes tower / skirt / brim keys without listing them).
+- Left: owner reopens the new 3MF and checks layer height + time; picks PETG Basic for gold/white if those spools are not translucent.
+
 ## 2026-12-19 (cloud) — cat-face charm for the TPU strap bracelet
 - Owner's MakerWorld file "Placas para mascota" (DJony, Community Use licence; not in git). Chosen: cat face. Old hang ring removed without cutting the shape (hole filled), a keeper-style loop (opening 10.9 x 2.6, roof 1.2, 5 mm long) added on the head so it slides on the strap.
 - Fix (owner): the loop was open underneath (copied from the strap keeper, where the strap is the floor). Now a closed frame: floor 0-1.2, opening 1.2-3.8, roof 3.8-5.0. Loop on a separate charm must always be closed. CLI 16 min / 4.8 g.
