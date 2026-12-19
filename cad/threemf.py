@@ -55,6 +55,10 @@ def build_project_settings(template_bytes, colours, tower=None, nozzle=1):
     fm = cfg.get("flush_volumes_matrix")
     if fm and len(fm) == n * n:       # H2D has two nozzles: Bambu Studio wants one flush matrix per nozzle (else "partial purging volume set to 0")
         cfg["flush_volumes_matrix"] = list(fm) * 2
+    nn = len(cfg.get("nozzle_diameter", [])) or 2
+    for k in ("flush_multiplier", "flush_multiplier_fast"):   # one value per nozzle (H2D = 2); a single value made the GUI read past the end -> "Serializing NaN" on Slice
+        if isinstance(cfg.get(k), list) and 0 < len(cfg[k]) < nn:
+            cfg[k] = (cfg[k] + [cfg[k][-1]] * nn)[:nn]
     cfg["skirt_loops"], cfg["brim_type"] = "0", "no_brim"
     cfg["enable_prime_tower"] = "1" if tower else "0"
     if tower:

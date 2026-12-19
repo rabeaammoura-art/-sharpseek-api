@@ -1,3 +1,10 @@
+## 2026-12-19 (cloud) — horse by the lake plaque: sun + snow variants (files not committed)
+- Owner's ChatGPT picture (3 colours) -> 4 colours (white base, blue, black, yellow sun). Variants built from clean extrusions: sun B, snow "heavy" and "streaks" (frame black, base 0.8, picture 0.8). CLI 3h08m (no snow) / 3h23-3h27m (snow), 123-125 g, ~0.97-0.99 JOD (PLA+ 6.951/kg).
+- Lessons: thinner base alone saves ~0 time, picture thickness is what saves time (0.6/0.6 = -17 min, untested colour coverage); picture flush inside the base is slower (more colour changes per layer).
+- GUI error "Serializing NaN flush_volumes_matrix" on Slice: `flush_multiplier(_fast)` had 1 value for 2 nozzles. Fixed in `cad/threemf.py` (padded to nozzle count). Not yet confirmed in the owner's GUI.
+- Colours in stock: `cad/STOCK_COLOURS.md`; price sheet is in the private repo `rabeaammoura-art/3dzt-private`.
+- Left: owner to slice the new 3MFs in the GUI and pick heavy or streaks; test tile for 0.6 mm thickness is optional.
+
 # Work log (shared by cloud and laptop sessions)
 
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
