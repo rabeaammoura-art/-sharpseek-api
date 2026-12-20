@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — slim plain TPU strap for selling
+Entry format: `## 2026-12-20 (cloud) — pet charm with loose rounded loop
+- Owner: charm back to 30 mm, for pets, must move freely on the strap, name and shape changeable.
+- Scratch charm.py: `python charm.py SHAPE_INDEX "TEXT" [width] [out]` (shapes from the owner's PLACAS file, index 5 = cat face; mesh not in git). Loop = rounded stadium, opening 10 x 3.6 for the 8 x 1.6 strap (1 mm play each side), walls 1.4, flat on the bed. Purple + gold PLA, text purple. CLI 16 min / 4.8 g, no slicer warnings (print_test "not watertight" = touching parts, known).
+- Left: first real print of slim strap + charm.
+
+## 2026-12-20 (cloud) — slim plain TPU strap for selling
 - Owner has the designer's permission to modify and sell the TPU strap. Wants it thinner and narrower, plain (no text).
 - Rebuilt clean: 8 mm wide x 1.6 mm thick x 199 long, same 7 holes d3.5 and stud (neck d3, head d4), buckle slot 2.2 x 9, keeper opening 8.9 x 2.2. Single TPU, CLI 12 min / 3.3 g, print test 0 problems (scratch slim.py / slim_plain.py, mesh not in git).
 - Left: cat charm loop must be resized to 8.9 x 2.2 for this strap; untested print.
