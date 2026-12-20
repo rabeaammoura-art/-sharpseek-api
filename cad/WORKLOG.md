@@ -10,6 +10,7 @@ Entry format: `## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria
 - Star check in the sliced G-code: with 2 walls the stars printed as hollow outlines with gaps. Files now carry wall_loops = 1 (marked changed): stars fill solid from layer 2, small gaps only in layer 1; 3 on a plate 1h11m / 17 g. Tips round off ~0.2 mm (nozzle).
 - Owner: 3 mm not needed -> heart 2 mm (flag 1.0 + body 1.0); tube kept OD 6 / hole 2.8 (sticks out 4 mm at the back). print_test 0 problems; 3 on a plate 1h09m / 15.9 g (time is mostly the colour swaps in the 5 face layers).
 - Owner: flag layer 0.6 mm (3 layers). Found: bambu_slice CLI ignores the 3MF's wall_loops (uses its own process) -> earlier 1h11m / 1h09m were 2-wall numbers. With --set wall_loops=1: stars solid in layers 2-3; 3 on a plate 1h03m / 15.1 g, one heart 19 min / 4.1 g. Studio GUI reads wall_loops=1 from the file. Not printed.
+- Owner: 10 of each on one plate. `flag_heart.py --count 10` -> `flag_hearts_30.3mf` (5 per row, 2 rows per flag, x 15-239 y 27-297, tower x285 y150). print_test 0 problems. CLI (wall_loops 1): 3h05m / 76.5 g = ~6 min per heart (single heart 19 min). First CLI run gave a bogus 11619 h; re-run fine.
 
 ## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
 - Owner: keep the slim strap + sliding loop as the fixed design. Added `cad/bracelet/tpu_strap.py` (own parametric code) and `cad/print_files/bracelet/` (test 1+1 and 20+20 plate, H2D-ready) with README.

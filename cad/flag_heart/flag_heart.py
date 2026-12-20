@@ -123,6 +123,7 @@ def main():
     ap.add_argument("--width", type=float, default=40.0)
     ap.add_argument("--out", default=str(HERE.parent / "out" / "flag_heart"))
     ap.add_argument("--flags", default="jordan,palestine,syria")
+    ap.add_argument("--count", type=int, default=0, help="also write one plate with COUNT of each flag (5 per row)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((HERE.parent / "config" / "bambu_project_4fil_pla.config").read_text())
@@ -143,6 +144,14 @@ def main():
         write_bambu_3mf(out / f"flag_heart_{f}.3mf", parts, (175.0, 160.0), f"flag_heart_{f}", settings)
         objs.append((f"flag_heart_{f}", parts, (120 + (a.width + 12) * i, 150)))
     write_bambu_3mf_multi(out / "flag_hearts_3.3mf", objs, settings)
+    if a.count:                                       # big batch (owner 2026-12-20: 10 of each); tower moved to the right
+        cfg["wipe_tower_x"], cfg["wipe_tower_y"] = ["285"], ["150"]
+        big, k, step = [], 0, a.width + 6
+        for f, _, _ in [(o[0].split("_")[-1], 0, 0) for o in objs]:
+            parts = build(f, a.width)
+            for j in range(a.count):
+                big.append((f"{f}_{j + 1}", parts, (35 + step * (k % 5), 278 - step * (k // 5)))); k += 1
+        write_bambu_3mf_multi(out / f"flag_hearts_{k}.3mf", big, json.dumps(cfg, indent=4))
     print("->", out)
 
 
