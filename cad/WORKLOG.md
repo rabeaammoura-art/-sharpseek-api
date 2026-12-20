@@ -3,7 +3,10 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — 20 slim straps on one plate
+Entry format: `## 2026-12-20 (cloud) — heart35_AZ print time
+- CLI slice of `heart35_AZ.3mf` (26 hearts): TPU 95A HF nozzle 2 + 3 PETG Translucent nozzle 1, tower x160 y230: 1h51m / 40.6 g (TPU 35.9 g). With the ~1.8x GUI factor seen on the heart65 -> expect ~3h20m in Studio (~8 min per heart). Not printed. Price sheet missing in this session.
+
+## 2026-12-20 (cloud) — 20 slim straps on one plate
 - 20 plain slim TPU straps (199 x 13.3) in one column on the H2D plate (x=175, y 14..306, step 15.4), TPU on nozzle 2. CLI 2h53m / 63.2 g (0.2 layer, 2 walls, 15%) -> expect ~4.5-5 h in the GUI. Single strap was 11 min CLI (x20 = 3h40), so the full plate saves ~45 min. Not printed.
 
 ## 2026-12-20 (cloud) — 6 pet charms in 3D
