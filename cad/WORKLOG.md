@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — heart35_AZ print time
+Entry format: `## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
+- From the owner's picture. New `cad/flag_heart/flag_heart.py`: heart 40 x 40.5 (with tube) x 3 mm, flag in the first 1.0 mm (face down, mirrored), body + tube in the top-stripe colour (black / black / green), 4 PLA slots black-white-green-red.
+- Loop: owner chose option B = tube on top, cord runs left-right (face always forward); tube 10 long, OD 6, teardrop hole 2.8 (no support), flat on the bed.
+- print_test 0 problems (note: thin bits at z 1.8). CLI PLA, tower x160 y230: 3 on a plate 1h21m / 26.2 g; one alone 27 min / 5.4 g. Files in `cad/print_files/flag_heart/`. Not printed.
+
+## 2026-12-20 (cloud) — heart35_AZ print time
 - CLI slice of `heart35_AZ.3mf` (26 hearts): TPU 95A HF nozzle 2 + 3 PETG Translucent nozzle 1, tower x160 y230: 1h51m / 40.6 g (TPU 35.9 g). With the ~1.8x GUI factor seen on the heart65 -> expect ~3h20m in Studio (~8 min per heart). Not printed. Price sheet missing in this session.
 
 ## 2026-12-20 (cloud) — 20 slim straps on one plate
