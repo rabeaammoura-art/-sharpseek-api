@@ -152,6 +152,10 @@ def main():
             for j in range(a.count):
                 big.append((f"{f}_{j + 1}", parts, (35 + step * (k % 5), 278 - step * (k // 5)))); k += 1
         write_bambu_3mf_multi(out / f"flag_hearts_{k}.3mf", big, json.dumps(cfg, indent=4))
+        for f in a.flags.split(","):                  # one plate per country (owner 2026-12-20)
+            parts = build(f, a.width)
+            one = [(f"{f}_{j + 1}", parts, (60 + step * (j % 5), 185 - step * (j // 5))) for j in range(a.count)]
+            write_bambu_3mf_multi(out / f"flag_hearts_{f}_{a.count}.3mf", one, json.dumps(cfg, indent=4))
     print("->", out)
 
 
