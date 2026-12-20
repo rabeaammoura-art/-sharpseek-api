@@ -23,7 +23,7 @@ from threemf import write_bambu_3mf, write_bambu_3mf_multi, mark_changed  # noqa
 
 SLOTS = {"black": 1, "white": 2, "green": 3, "red": 4}
 COLOURS = ["#161616", "#F4F4F0", "#1A9A3A", "#D61F26"]
-FACE, T = 1.0, 3.0            # flag layer 1.0 mm (5 layers at 0.2: white over the dark body stays white), total 3 mm
+FACE, T = 1.0, 2.0            # flag layer 1.0 mm (5 layers at 0.2: white over the dark body stays white), total 2 mm (owner: 3 not needed)
 TUBE_R, HOLE_R, TUBE_L = 3.0, 1.4, 10.0   # tube outer radius, cord hole radius (2.8 mm: cords up to ~2 mm), length
 
 
@@ -85,9 +85,9 @@ def tube_block(H):
     """Tube on top of the heart, axis along X; its flat side lies on the bed. Returns (solid, hole) meshes."""
     hx = H.intersection(box(-TUBE_L / 2, -1e3, TUBE_L / 2, 1e3))
     yc = hx.bounds[3] + HOLE_R + 1.2                 # hole clear of the heart lobes under it
-    zc = T                                            # hole centre at the top of the slab
+    zc = TUBE_R                                       # tube centre: its flat side on the bed, independent of the slab
     # profile in the (y, z) plane: slab-high block from the heart notch up to the tube + round top
-    prof = box(H.bounds[3] - 10, 0, yc + TUBE_R, zc).union(
+    prof = box(H.bounds[3] - 10, 0, yc, T).union(box(yc - TUBE_R, 0, yc + TUBE_R, zc)).union(
         Polygon([(yc + TUBE_R * np.cos(a), zc + TUBE_R * np.sin(a)) for a in np.linspace(0, np.pi, 40)]
                 + [(yc - TUBE_R, 0), (yc + TUBE_R, 0)]).buffer(0))
     # teardrop hole: circle + 45-degree roof (no support)
