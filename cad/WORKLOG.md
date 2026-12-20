@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — heart35_AZ print time
+Entry format: `## 2026-12-20 (cloud) — sliding keeper loop
+- Owner's GUI: 20 straps = 2h58m / 63.1 g (cost 2.46 in his GUI), so the CLI time matched for this TPU job.
+- Owner wanted the keeper movable and holding BOTH strap layers: fixed keeper removed; separate TPU loop, opening 8.9 x 3.8 (2 x 1.6 + 0.6), walls 1.2, 4 mm long, rounded, printed flat. Slides on from the hole end.
+- Files (scratch): strap_ring_test_H2D.3mf (1 strap + 1 loop, CLI 10 min / 3.2 g), straps_rings_x20_H2D.3mf (20 + 20, CLI 2h53m / 63.1 g). Print test 0 problems. Not printed.
+
+## 2026-12-20 (cloud) — heart35_AZ print time
 - CLI slice of `heart35_AZ.3mf` (26 hearts): TPU 95A HF nozzle 2 + 3 PETG Translucent nozzle 1, tower x160 y230: 1h51m / 40.6 g (TPU 35.9 g). With the ~1.8x GUI factor seen on the heart65 -> expect ~3h20m in Studio (~8 min per heart). Not printed. Price sheet missing in this session.
 
 ## 2026-12-20 (cloud) — 20 slim straps on one plate
