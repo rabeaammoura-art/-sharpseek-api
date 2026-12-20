@@ -11,7 +11,8 @@ Entry format: `## 2026-12-20 (cloud) — pet charm with loose rounded loop
 ## 2026-12-20 (cloud) — slim plain TPU strap for selling
 - Owner has the designer's permission to modify and sell the TPU strap. Wants it thinner and narrower, plain (no text).
 - Rebuilt clean: 8 mm wide x 1.6 mm thick x 199 long, same 7 holes d3.5 and stud (neck d3, head d4), buckle slot 2.2 x 9, keeper opening 8.9 x 2.2. Single TPU, CLI 12 min / 3.3 g, print test 0 problems (scratch slim.py / slim_plain.py, mesh not in git).
-- Left: cat charm loop must be resized to 8.9 x 2.2 for this strap; untested print.
+- Owner: the buckle slot frame is not needed -> removed (strap 199 x 8, only holes + keeper + stud). CLI 11 min / 3.2 g, 0 problems.
+- Left: untested print.
 
 ## 2026-12-19 (cloud) — cat charm 40 mm
 - Owner scaled the charm in Bambu Studio (133% XY, 80% Z): that would make the loop opening ~14.5 x 2.1 mm (strap 10 x 2) -> too tight. Made a 40 mm wide version with the loop kept at 10.9 x 2.6 (WIDTH=40 in scratch cat_tag.py). CLI 18 min / 6.2 g, no slicer warnings.
