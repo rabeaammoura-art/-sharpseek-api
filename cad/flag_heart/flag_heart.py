@@ -23,7 +23,7 @@ from threemf import write_bambu_3mf, write_bambu_3mf_multi, mark_changed  # noqa
 
 SLOTS = {"black": 1, "white": 2, "green": 3, "red": 4}
 COLOURS = ["#161616", "#F4F4F0", "#1A9A3A", "#D61F26"]
-FACE, T = 1.0, 2.0            # flag layer 1.0 mm (5 layers at 0.2: white over the dark body stays white), total 2 mm (owner: 3 not needed)
+FACE, T = 0.6, 2.0            # flag layer 0.6 mm = 3 layers at 0.2 (owner: fewer colour-swap layers; white may look a bit grey over black), total 2 mm
 TUBE_R, HOLE_R, TUBE_L = 3.0, 1.4, 10.0   # tube outer radius, cord hole radius (2.8 mm: cords up to ~2 mm), length
 
 
