@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — pet charm with loose rounded loop
+Entry format: `## 2026-12-20 (cloud) — 16 pet charm shapes from the owner's pictures
+- Web research on pet tags (flush inlaid text face-down, QR/phone on back, PETG over PLA, slide-on vs hanging, $4-15 on Etsy) told to the owner.
+- Owner sent 2 pictures with 16 pastel shapes (cat, heart, star, fish, paw, moon, flower, cloud, bone, butterfly, crown, bow, bell, strawberry, planet, shield). Traced silhouettes (scratch shapes16/: trace16.py, dering16.py removes the picture's hang ring by a local opening, preview16.py), scaled to 32 mm, gold inset + name, our rounded loop on top. Flat preview only, no 3D yet. Weak: paw / moon / bow (name only 2.2-2.5 mm).
+- Left: owner picks shapes; then 3D + print test per shape.
+
+## 2026-12-20 (cloud) — pet charm with loose rounded loop
 - Owner: charm back to 30 mm, for pets, must move freely on the strap, name and shape changeable.
 - Scratch charm.py: `python charm.py SHAPE_INDEX "TEXT" [width] [out]` (shapes from the owner's PLACAS file, index 5 = cat face; mesh not in git). Loop = rounded stadium, opening 10 x 3.6 for the 8 x 1.6 strap (1 mm play each side), walls 1.4, flat on the bed. Purple + gold PLA, text purple. CLI 16 min / 4.8 g, no slicer warnings (print_test "not watertight" = touching parts, known).
 - Left: first real print of slim strap + charm.
