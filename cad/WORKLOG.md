@@ -3,7 +3,10 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — 6 pet charms in 3D
+Entry format: `## 2026-12-20 (cloud) — 20 slim straps on one plate
+- 20 plain slim TPU straps (199 x 13.3) in one column on the H2D plate (x=175, y 14..306, step 15.4), TPU on nozzle 2. CLI 2h53m / 63.2 g (0.2 layer, 2 walls, 15%) -> expect ~4.5-5 h in the GUI. Single strap was 11 min CLI (x20 = 3h40), so the full plate saves ~45 min. Not printed.
+
+## 2026-12-20 (cloud) — 6 pet charms in 3D
 - Owner marked star/moon/crown tops as wrong (ring removal blunted them): rebuilt pointed tips (star, crown) and a spline bridge for the moon arc; tapered neck for pointed tips.
 - Owner picked: fish, paw, bone, butterfly, crown, bow. Scratch shapes16/charm16.py `python charm16.py NAME [list]` -> pet_<shape>.3mf (32 mm, purple + gold PLA, name purple, rounded loop 10 x 3.6 for the 8 x 1.6 strap). Name placed by grid search; small names thickened 0.15 mm (bow 3.0 mm, paw 3.6 mm caps).
 - Print test: only the known touching-parts "not watertight" + loop roof bridge note. CLI 14-16 min / 4.1-4.7 g each. Not printed yet.
