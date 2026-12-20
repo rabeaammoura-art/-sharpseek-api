@@ -8,6 +8,15 @@ Entry format: `## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria
 - Loop: owner chose option B = tube on top, cord runs left-right (face always forward); tube 10 long, OD 6, teardrop hole 2.8 (no support), flat on the bed.
 - print_test 0 problems (note: thin bits at z 1.8). CLI PLA, tower x160 y230: 3 on a plate 1h21m / 26.2 g; one alone 27 min / 5.4 g. Files in `cad/print_files/flag_heart/`. Not printed.
 
+## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
+- Owner: keep the slim strap + sliding loop as the fixed design. Added `cad/bracelet/tpu_strap.py` (own parametric code) and `cad/print_files/bracelet/` (test 1+1 and 20+20 plate, H2D-ready) with README.
+- Owner asked for a cylindrical variant: sent 3 cross-sections (D half-round 8x3, near-round d5.5, flat with rounded edges 8x2.2). Waiting for the pick. Note: holes d3.5 in a round cord need wider pads.
+
+## 2026-12-20 (cloud) — sliding keeper loop
+- Owner's GUI: 20 straps = 2h58m / 63.1 g (cost 2.46 in his GUI), so the CLI time matched for this TPU job.
+- Owner wanted the keeper movable and holding BOTH strap layers: fixed keeper removed; separate TPU loop, opening 8.9 x 3.8 (2 x 1.6 + 0.6), walls 1.2, 4 mm long, rounded, printed flat. Slides on from the hole end.
+- Files (scratch): strap_ring_test_H2D.3mf (1 strap + 1 loop, CLI 10 min / 3.2 g), straps_rings_x20_H2D.3mf (20 + 20, CLI 2h53m / 63.1 g). Print test 0 problems. Not printed.
+
 ## 2026-12-20 (cloud) — heart35_AZ print time
 - CLI slice of `heart35_AZ.3mf` (26 hearts): TPU 95A HF nozzle 2 + 3 PETG Translucent nozzle 1, tower x160 y230: 1h51m / 40.6 g (TPU 35.9 g). With the ~1.8x GUI factor seen on the heart65 -> expect ~3h20m in Studio (~8 min per heart). Not printed. Price sheet missing in this session.
 
