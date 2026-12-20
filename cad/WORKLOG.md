@@ -3,7 +3,11 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — sliding keeper loop
+Entry format: `## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
+- Owner: keep the slim strap + sliding loop as the fixed design. Added `cad/bracelet/tpu_strap.py` (own parametric code) and `cad/print_files/bracelet/` (test 1+1 and 20+20 plate, H2D-ready) with README.
+- Owner asked for a cylindrical variant: sent 3 cross-sections (D half-round 8x3, near-round d5.5, flat with rounded edges 8x2.2). Waiting for the pick. Note: holes d3.5 in a round cord need wider pads.
+
+## 2026-12-20 (cloud) — sliding keeper loop
 - Owner's GUI: 20 straps = 2h58m / 63.1 g (cost 2.46 in his GUI), so the CLI time matched for this TPU job.
 - Owner wanted the keeper movable and holding BOTH strap layers: fixed keeper removed; separate TPU loop, opening 8.9 x 3.8 (2 x 1.6 + 0.6), walls 1.2, 4 mm long, rounded, printed flat. Slides on from the hole end.
 - Files (scratch): strap_ring_test_H2D.3mf (1 strap + 1 loop, CLI 10 min / 3.2 g), straps_rings_x20_H2D.3mf (20 + 20, CLI 2h53m / 63.1 g). Print test 0 problems. Not printed.
