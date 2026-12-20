@@ -19,7 +19,7 @@ from shapely import affinity
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from threemf import write_bambu_3mf, write_bambu_3mf_multi  # noqa: E402
+from threemf import write_bambu_3mf, write_bambu_3mf_multi, mark_changed  # noqa: E402
 
 SLOTS = {"black": 1, "white": 2, "green": 3, "red": 4}
 COLOURS = ["#161616", "#F4F4F0", "#1A9A3A", "#D61F26"]
@@ -129,6 +129,9 @@ def main():
     cfg["filament_colour"] = COLOURS
     cfg["filament_map_mode"], cfg["filament_map"] = "Manual", ["1"] * 4
     cfg["enable_prime_tower"], cfg["wipe_tower_x"], cfg["wipe_tower_y"] = "1", ["160"], ["230"]
+    # one wall: with 2 walls the stars (3-6 mm) print as hollow outlines with gaps; with 1 the slicer fills them solid
+    cfg["wall_loops"] = "1"
+    mark_changed(cfg, ["wall_loops", "enable_prime_tower", "wipe_tower_x", "wipe_tower_y"])
     settings = json.dumps(cfg, indent=4)
     objs = []
     for i, f in enumerate(a.flags.split(",")):

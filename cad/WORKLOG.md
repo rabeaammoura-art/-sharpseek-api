@@ -7,6 +7,7 @@ Entry format: `## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria
 - From the owner's picture. New `cad/flag_heart/flag_heart.py`: heart 40 x 40.5 (with tube) x 3 mm, flag in the first 1.0 mm (face down, mirrored), body + tube in the top-stripe colour (black / black / green), 4 PLA slots black-white-green-red.
 - Loop: owner chose option B = tube on top, cord runs left-right (face always forward); tube 10 long, OD 6, teardrop hole 2.8 (no support), flat on the bed.
 - print_test 0 problems (note: thin bits at z 1.8). CLI PLA, tower x160 y230: 3 on a plate 1h21m / 26.2 g; one alone 27 min / 5.4 g. Files in `cad/print_files/flag_heart/`. Not printed.
+- Star check in the sliced G-code: with 2 walls the stars printed as hollow outlines with gaps. Files now carry wall_loops = 1 (marked changed): stars fill solid from layer 2, small gaps only in layer 1; 3 on a plate 1h11m / 17 g. Tips round off ~0.2 mm (nozzle).
 
 ## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
 - Owner: keep the slim strap + sliding loop as the fixed design. Added `cad/bracelet/tpu_strap.py` (own parametric code) and `cad/print_files/bracelet/` (test 1+1 and 20+20 plate, H2D-ready) with README.
