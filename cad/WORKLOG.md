@@ -8,6 +8,13 @@ Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
   gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
 - Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
 
+## 2026-12-21 (cloud) - Ramadan dial calendar: final set 1 / 3 / 4 / Mecca (opt8)
+- Owner sent a moon-phase photo as the reference: moons are now white lit parts on a black sky band (no outline ring),
+  night 1 thin crescent lit on the right, full mid-month, night 30 thin crescent lit on the left.
+- Finger notches on every opt design at axle height (wheel shows ~6 mm each side; before it stuck out < 1 mm).
+- Print test 0 problems on all. CLI PLA whole set: 1 = 1h59m, 3 = 1h57m, 4 = 2h12m, Mecca = 2h04m.
+- Owner wants ONE file per design and no extra files (sent: 1_qaws, 3_sama_nakheel, 4_mashrabiya, mecca + one preview).
+
 ## 2026-12-21 (cloud) - Ramadan dial calendar: night 1 moon is now a crescent
 - Owner saw in the slicer that night 1's moon printed fully black (the crescent was ~0.3 mm and vanished).
   moon_dark(): night 1 = crescent with >= 1.0 mm lit inside a 0.6 mm outline ring, growing evenly to full mid-month, night 30 mirrored.
