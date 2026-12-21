@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca concepts (A/B)
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A (opt5) CAD
+- Owner chose A (cusped arch + clock tower). Built with --fast (k=0.85): one 3MF with plate, wheel, pin, base (private cad/out/ramadan/dial/out/opt5).
+- Print test: 0 problems. CLI PLA whole set 1h54m, 74 g.
+- Left: owner's Bambu Studio time and a test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca concepts (A/B)
 - Owner asked for the same dial idea themed on Mecca. Two flat concepts (private, cad/out/ramadan/dial/designs.py opt5/opt6):
   A = cusped arch, sky + clock tower, Haram arcade, Kaaba with its door framing the windows (~121x195 at k=0.85);
   B = plate outline is the skyline (clock tower + 4 minarets), dot pattern, Kaaba (~114x229).
