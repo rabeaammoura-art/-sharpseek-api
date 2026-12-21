@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A2 (opt7)
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
+- Owner: "improve" A2. opt8: light arcade behind so the black Kaaba stands out, door off-centre like the real one,
+  gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
+- Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A2 (opt7)
 - Owner: clearer Kaaba + Mataf (tawaf court) + clock tower behind. New opt7 (opt5 kept): Kaaba in perspective with gold Hizam,
   door = date windows; Mataf ellipse with ring lines and pilgrim dots; clock tower centred behind; arcade + minarets.
 - Print test 0 problems; CLI PLA whole set 1h56m, 73.5 g. Left: owner feedback, Studio time, test print.
