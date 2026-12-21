@@ -8,6 +8,11 @@ Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
   gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
 - Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
 
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca from the owner's GPT picture, date in the clock (opt9)
+- Traced the owner's GPT picture (private ref/) into opt9; generator WIN_UP mode (windows at the top of the wheel) + LAYOUT_OVERRIDE (AXLE_Y 106).
+  Number in the clock face, moon in a medallion under it; reference-photo moons; finger notches.
+- Print test 0 problems; CLI PLA whole set 2h08m, 75.7 g. Sent as mecca_gpt_clock.3mf.
+
 ## 2026-12-21 (cloud) - Ramadan dial calendar: final set 1 / 3 / 4 / Mecca (opt8)
 - Owner sent a moon-phase photo as the reference: moons are now white lit parts on a black sky band (no outline ring),
   night 1 thin crescent lit on the right, full mid-month, night 30 thin crescent lit on the left.
