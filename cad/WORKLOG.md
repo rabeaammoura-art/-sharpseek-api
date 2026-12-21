@@ -7,6 +7,20 @@ Entry format: `## 2026-12-21 (cloud) — letter hearts without TPU (2-colour PLA
 - Owner: drop the clear TPU, body one colour + letter/hearts another; uploaded the filament sheet (installed as cad/config/filament_prices.xlsx, git-ignored).
 - New `cad/coaster/letters_pla.py`: reads heart35_*.3mf, keeps the outer TPU skin as the full heart, moves letter + small hearts onto the face (0-0.6 mm, face down). 4-slot PLA template kept (CLI crashes on 2). `heart35_AZ_pla.3mf`: print_test 0 problems.
 - Chosen colours: black PLA+ body + Silk Gold letter (alternatives shown: white + red, pink + white). CLI 1h35m / 40 g / 0.34 JOD for 26 (TPU version: CLI 1h51m, GUI ~3h20m). Not printed.
+## 2026-12-21 (cloud) - Ramadan dial calendar: designs 1, 3, 4 in CAD + times (private)
+- Owner picked options 1, 3, 4. New private `cad/out/ramadan/dial/designs.py` (outlines + inlays); generator `--shape opt1|opt3|opt4` makes a 3-colour plate (base + metal + light inlay in the first 2 layers). Owner has both scripts.
+- Print test 0 problems for all three (fixed a point-touch between column stars and diamonds in opt1).
+- CLI PLA, plate file = plate + pin + base, all on the left nozzle: opt1 1h59m, opt3 1h55m, opt4 2h29m; wheel 54m. Layers 1-2 take about half of the plate time (fine inlay + slow first layer). Faster first layer (80/160 mm/s, accel 2000) gave opt1 1h44m in the CLI, not tested on the printer.
+- Left: owner's GUI times and a test print; decide on the faster first layer after a test.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: 4 design options
+- Owner: colours not fixed, design matters; give options that suit us. Sent 4 flat concepts (chat only), stock colours: 1 cusped arch like his picture (PLA+ red / white / Silk Bronze), 2 onion arch with star column + text band (black / white / Silk Copper), 3 sky with crescent and palms over a dot pattern (Walnut / white / Silk Silver), 4 printed mashrabiya lattice + text cartouche (black / white / Silk Bronze). All keep the windows in an 8-point star; same wheel/pin/base.
+- Recommended 1 as the main product, 3 as the second. Left: owner's pick, then CAD.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: new look concept (maroon / cream / gold)
+- Owner sent a lamp picture (maroon arch with star column + dot pattern, wavy cream side with palm and "رمضان مبارك", gold scalloped rim) and asked to change the dial's look.
+- Sent a flat concept (chat only, scratch script): cusped arch 142 x 230 mm, gold rim + dotted line, maroon side with dots and star column, the windows inside a big 8-point star, cream side with text + palm; wheel cream with maroon numbers. Same wheel/pin/base.
+- Not taken from the picture: the cut-out lattice back panel and the light (the wheel sits behind the plate). Left: owner's yes + which PLA colours he has, then CAD.
 
 ## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
 - From the owner's picture. New `cad/flag_heart/flag_heart.py`: heart 40 x 40.5 (with tube) x 3 mm, flag in the first 1.0 mm (face down, mirrored), body + tube in the top-stripe colour (black / black / green), 4 PLA slots black-white-green-red.
