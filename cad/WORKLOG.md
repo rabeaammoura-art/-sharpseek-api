@@ -3,7 +3,13 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: cut to about 2 h (private)
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca concepts (A/B)
+- Owner asked for the same dial idea themed on Mecca. Two flat concepts (private, cad/out/ramadan/dial/designs.py opt5/opt6):
+  A = cusped arch, sky + clock tower, Haram arcade, Kaaba with its door framing the windows (~121x195 at k=0.85);
+  B = plate outline is the skyline (clock tower + 4 minarets), dot pattern, Kaaba (~114x229).
+- Left: owner picks A or B, then CAD + print test + time (target ~2 h, same wheel/pin/base).
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: cut to about 2 h (private)
 - Owner's GUI showed all three over 3 h; target about 2 h. Breakdown (gcode_time): half the time in layers 1-2, wheel 50 min, base 21 min.
 - Changes (`--fast`): wheel cut through between 6 spokes inside the number/moon ring (hidden); base 70 x 44 x 11, slot 8; layout scaled 0.85 (`--k`, mechanism unscaled: digits 8.5 mm, plate about 121 x 196 mm); 3MF carries first layer 80/150 mm/s + accel 2000 and 3 top layers; opt4 lattice pitch 14.
 - Bug found and fixed: `cyl()` default y was bound to the old axle at import, so a scaled layout put post/pin off the wheel axis. Fit re-checked (0 clash, click overlap as before, bayonet OK); print test 0 for all parts.
