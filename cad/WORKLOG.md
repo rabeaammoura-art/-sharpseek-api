@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
+Entry format: `## 2026-12-21 (cloud) — letter hearts without TPU (2-colour PLA)
+- Owner: drop the clear TPU, body one colour + letter/hearts another; uploaded the filament sheet (installed as cad/config/filament_prices.xlsx, git-ignored).
+- New `cad/coaster/letters_pla.py`: reads heart35_*.3mf, keeps the outer TPU skin as the full heart, moves letter + small hearts onto the face (0-0.6 mm, face down). 4-slot PLA template kept (CLI crashes on 2). `heart35_AZ_pla.3mf`: print_test 0 problems.
+- Chosen colours: black PLA+ body + Silk Gold letter (alternatives shown: white + red, pink + white). CLI 1h35m / 40 g / 0.34 JOD for 26 (TPU version: CLI 1h51m, GUI ~3h20m). Not printed.
+
+## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
 - From the owner's picture. New `cad/flag_heart/flag_heart.py`: heart 40 x 40.5 (with tube) x 3 mm, flag in the first 1.0 mm (face down, mirrored), body + tube in the top-stripe colour (black / black / green), 4 PLA slots black-white-green-red.
 - Loop: owner chose option B = tube on top, cord runs left-right (face always forward); tube 10 long, OD 6, teardrop hole 2.8 (no support), flat on the bed.
 - print_test 0 problems (note: thin bits at z 1.8). CLI PLA, tower x160 y230: 3 on a plate 1h21m / 26.2 g; one alone 27 min / 5.4 g. Files in `cad/print_files/flag_heart/`. Not printed.
