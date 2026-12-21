@@ -3,7 +3,11 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: new look concept (maroon / cream / gold)
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: 4 design options
+- Owner: colours not fixed, design matters; give options that suit us. Sent 4 flat concepts (chat only), stock colours: 1 cusped arch like his picture (PLA+ red / white / Silk Bronze), 2 onion arch with star column + text band (black / white / Silk Copper), 3 sky with crescent and palms over a dot pattern (Walnut / white / Silk Silver), 4 printed mashrabiya lattice + text cartouche (black / white / Silk Bronze). All keep the windows in an 8-point star; same wheel/pin/base.
+- Recommended 1 as the main product, 3 as the second. Left: owner's pick, then CAD.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: new look concept (maroon / cream / gold)
 - Owner sent a lamp picture (maroon arch with star column + dot pattern, wavy cream side with palm and "رمضان مبارك", gold scalloped rim) and asked to change the dial's look.
 - Sent a flat concept (chat only, scratch script): cusped arch 142 x 230 mm, gold rim + dotted line, maroon side with dots and star column, the windows inside a big 8-point star, cream side with text + palm; wheel cream with maroon numbers. Same wheel/pin/base.
 - Not taken from the picture: the cut-out lattice back panel and the light (the wheel sits behind the plate). Left: owner's yes + which PLA colours he has, then CAD.
