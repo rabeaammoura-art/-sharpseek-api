@@ -3,7 +3,14 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca from the owner's GPT picture, date in the clock (opt9)
+- Traced the owner's GPT image (private ref/mecca_gpt.webp -> ref/mecca_layers.json, black/white/gold) into opt9.
+- Generator: new WIN_UP mode (windows at the TOP of the wheel, digits upright there) + per-design LAYOUT_OVERRIDE (opt9: AXLE_Y 106).
+  Number shows in the clock face, moon in a medallion under it; finger notches on both sides at axle height expose the wheel.
+- Thin traced black gaps merged into neighbours; print test 0 problems; CLI PLA whole set 2h07m, 75.9 g.
+- FOUND: on opt1/3/4/5/7/8 the wheel sticks out only ~0.8 mm (plate +-60.5 vs wheel 61.2 at k=0.85) -> hard to turn; needs the same notches.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
 - Owner: "improve" A2. opt8: light arcade behind so the black Kaaba stands out, door off-centre like the real one,
   gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
 - Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
