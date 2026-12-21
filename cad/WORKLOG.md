@@ -7,6 +7,11 @@ Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: one file per desig
 - Owner: too many files. Generator now writes ONE 3MF per design (`out/<shape>/ramadan_dial_<shape>.3mf`): plate left, wheel top right, base + pin bottom right, prime tower between; old split files removed. Base (90 x 48 x 13 slot stand) is in every file.
 - CLI PLA, whole set in one print: opt1 2h53m / 109 g, opt3 2h50m, opt4 3h27m. Left: owner's GUI time + test print.
 
+Entry format: `## 2026-12-21 (cloud) — letter hearts without TPU (2-colour PLA)
+- Owner: drop the clear TPU, body one colour + letter/hearts another; uploaded the filament sheet (installed as cad/config/filament_prices.xlsx, git-ignored).
+- New `cad/coaster/letters_pla.py`: reads heart35_*.3mf, keeps the outer TPU skin as the full heart, moves letter + small hearts onto the face (0-0.6 mm, face down). 4-slot PLA template kept (CLI crashes on 2). `heart35_AZ_pla.3mf`: print_test 0 problems.
+- Chosen colours: black PLA+ body + Silk Gold letter (alternatives shown: white + red, pink + white). CLI 1h35m / 40 g / 0.34 JOD for 26 (TPU version: CLI 1h51m, GUI ~3h20m). Not printed.
+
 ## 2026-12-21 (cloud) - Ramadan dial calendar: designs 1, 3, 4 in CAD + times (private)
 - Owner picked options 1, 3, 4. New private `cad/out/ramadan/dial/designs.py` (outlines + inlays); generator `--shape opt1|opt3|opt4` makes a 3-colour plate (base + metal + light inlay in the first 2 layers). Owner has both scripts.
 - Print test 0 problems for all three (fixed a point-touch between column stars and diamonds in opt1).
