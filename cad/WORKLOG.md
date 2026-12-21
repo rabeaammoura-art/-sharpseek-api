@@ -8,6 +8,11 @@ Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
   gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
 - Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
 
+## 2026-12-21 (cloud) - Ramadan dial calendar: night 1 moon is now a crescent
+- Owner saw in the slicer that night 1's moon printed fully black (the crescent was ~0.3 mm and vanished).
+  moon_dark(): night 1 = crescent with >= 1.0 mm lit inside a 0.6 mm outline ring, growing evenly to full mid-month, night 30 mirrored.
+- Rebuilt opt1/3/4/5/8 (private). Wheel print test 0 problems.
+
 ## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A2 (opt7)
 - Owner: clearer Kaaba + Mataf (tawaf court) + clock tower behind. New opt7 (opt5 kept): Kaaba in perspective with gold Hizam,
   door = date windows; Mataf ellipse with ring lines and pilgrim dots; clock tower centred behind; arcade + minarets.
