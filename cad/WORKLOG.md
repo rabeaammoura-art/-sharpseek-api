@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A (opt5) CAD
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A2 (opt7)
+- Owner: clearer Kaaba + Mataf (tawaf court) + clock tower behind. New opt7 (opt5 kept): Kaaba in perspective with gold Hizam,
+  door = date windows; Mataf ellipse with ring lines and pilgrim dots; clock tower centred behind; arcade + minarets.
+- Print test 0 problems; CLI PLA whole set 1h56m, 73.5 g. Left: owner feedback, Studio time, test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A (opt5) CAD
 - Owner chose A (cusped arch + clock tower). Built with --fast (k=0.85): one 3MF with plate, wheel, pin, base (private cad/out/ramadan/dial/out/opt5).
 - Print test: 0 problems. CLI PLA whole set 1h54m, 74 g.
 - Left: owner's Bambu Studio time and a test print.
