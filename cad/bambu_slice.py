@@ -248,6 +248,9 @@ def main():
         if res["return_code"] != 0:
             print(f"{stl.stem}: FAILED - {res['error_string']} (see {part_dir / 'log.txt'})")
             continue
+        changed = [kv.partition("=")[0].strip() for kv in a.set] + (["enable_support", "support_type"] if a.support else [])
+        if changed:
+            keep_process_keys(part_dir / "out.3mf", changed)
         plate = res["sliced_plates"][0]
         s = int(plate["total_predication"])
         grams = sum(f["total_used_g"] for f in plate["filaments"])
@@ -274,6 +277,24 @@ def main():
     power = total_s / 3600 * a.watts / 1000 * a.kwh_price
     print(f"TOTAL: {hm(total_s)}  {total_g:.1f} g  filament {filament:.2f} + electricity {power:.2f}"
           f" = {filament + power:.2f}")
+
+
+def keep_process_keys(path: Path, keys: list):
+    """Bambu Studio GUI rebuilds the process from the system preset and keeps only the keys listed in
+    different_settings_to_system[0]: without this a CLI 3MF sliced at 0.28 opens at 0.20 (seen 2026-12-19)."""
+    import zipfile
+    from threemf import mark_changed
+    with zipfile.ZipFile(path) as z:
+        items = [(i, z.read(i.filename)) for i in z.infolist()]
+    tmp = path.with_suffix(".tmp")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in items:
+            if info.filename == "Metadata/project_settings.config":
+                cfg = json.loads(data.decode("utf-8"))
+                mark_changed(cfg, keys)
+                data = json.dumps(cfg, indent=4).encode("utf-8")
+            z.writestr(info, data)
+    tmp.replace(path)
 
 
 def hm(seconds) -> str:

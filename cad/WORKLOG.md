@@ -3,7 +3,13 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
+Entry format: `## 2026-12-21 (cloud) - Ramadan cut-out triptych ("A Ramadan night in old Amman", owner's GPT picture, NOT in git) + bambu_slice 3MF fix
+- Picture from the new creative prompt (grandfather + child with lantern, crescent with lantern, window with cat and dallah, old Amman roofs). Added "رمضان" / "كريم" in two lines (Baloo Bhaijaan 2 ExtraBold, raqm shaping) in the empty band of the centre panel, then `cutout_panels.py` (315 high, 2 mm): 157 x 315 x 2 mm each, islands bridged (5 / 11 / 5), print_test 0 problems.
+- CLI PLA 0.25 + 1 wall + no skirt/brim: 2h08m / 1h57m / 2h16m = 6h22m / 155 g. Sliced 3MFs + preview sent.
+- `bambu_slice.py`: out.3mf now lists every --set key in different_settings_to_system (keep_process_keys), so the GUI keeps 0.28 / 1 wall instead of reopening at 0.20 Standard. Earlier 3MFs of this session (mountain mid, fjord, horse frames) patched and re-sent.
+- Left: owner OK on text size / placement, real print of the centre panel; dot bridges are 1.2 mm.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
 - Owner: "improve" A2. opt8: light arcade behind so the black Kaaba stands out, door off-centre like the real one,
   gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
 - Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
