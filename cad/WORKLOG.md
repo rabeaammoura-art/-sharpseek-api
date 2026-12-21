@@ -3,7 +3,13 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: one file per design (private)
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: cut to about 2 h (private)
+- Owner's GUI showed all three over 3 h; target about 2 h. Breakdown (gcode_time): half the time in layers 1-2, wheel 50 min, base 21 min.
+- Changes (`--fast`): wheel cut through between 6 spokes inside the number/moon ring (hidden); base 70 x 44 x 11, slot 8; layout scaled 0.85 (`--k`, mechanism unscaled: digits 8.5 mm, plate about 121 x 196 mm); 3MF carries first layer 80/150 mm/s + accel 2000 and 3 top layers; opt4 lattice pitch 14.
+- Bug found and fixed: `cyl()` default y was bound to the old axle at import, so a scaled layout put post/pin off the wheel axis. Fit re-checked (0 clash, click overlap as before, bayonet OK); print test 0 for all parts.
+- CLI whole set: opt1 1h59m / 74 g, opt3 1h57m, opt4 2h12m. Faster first layer not yet tried on the printer. Left: owner's GUI time + test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: one file per design (private)
 - Owner: too many files. Generator now writes ONE 3MF per design (`out/<shape>/ramadan_dial_<shape>.3mf`): plate left, wheel top right, base + pin bottom right, prime tower between; old split files removed. Base (90 x 48 x 13 slot stand) is in every file.
 - CLI PLA, whole set in one print: opt1 2h53m / 109 g, opt3 2h50m, opt4 3h27m. Left: owner's GUI time + test print.
 
