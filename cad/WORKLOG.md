@@ -3,7 +3,13 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: 4 design options
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: designs 1, 3, 4 in CAD + times (private)
+- Owner picked options 1, 3, 4. New private `cad/out/ramadan/dial/designs.py` (outlines + inlays); generator `--shape opt1|opt3|opt4` makes a 3-colour plate (base + metal + light inlay in the first 2 layers). Owner has both scripts.
+- Print test 0 problems for all three (fixed a point-touch between column stars and diamonds in opt1).
+- CLI PLA, plate file = plate + pin + base, all on the left nozzle: opt1 1h59m, opt3 1h55m, opt4 2h29m; wheel 54m. Layers 1-2 take about half of the plate time (fine inlay + slow first layer). Faster first layer (80/160 mm/s, accel 2000) gave opt1 1h44m in the CLI, not tested on the printer.
+- Left: owner's GUI times and a test print; decide on the faster first layer after a test.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: 4 design options
 - Owner: colours not fixed, design matters; give options that suit us. Sent 4 flat concepts (chat only), stock colours: 1 cusped arch like his picture (PLA+ red / white / Silk Bronze), 2 onion arch with star column + text band (black / white / Silk Copper), 3 sky with crescent and palms over a dot pattern (Walnut / white / Silk Silver), 4 printed mashrabiya lattice + text cartouche (black / white / Silk Bronze). All keep the windows in an 8-point star; same wheel/pin/base.
 - Recommended 1 as the main product, 3 as the second. Left: owner's pick, then CAD.
 
