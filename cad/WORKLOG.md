@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
+Entry format: `## 2026-12-21 (cloud) - Ramadan dial calendar: new look concept (maroon / cream / gold)
+- Owner sent a lamp picture (maroon arch with star column + dot pattern, wavy cream side with palm and "رمضان مبارك", gold scalloped rim) and asked to change the dial's look.
+- Sent a flat concept (chat only, scratch script): cusped arch 142 x 230 mm, gold rim + dotted line, maroon side with dots and star column, the windows inside a big 8-point star, cream side with text + palm; wheel cream with maroon numbers. Same wheel/pin/base.
+- Not taken from the picture: the cut-out lattice back panel and the light (the wheel sits behind the plate). Left: owner's yes + which PLA colours he has, then CAD.
+
+## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
 - From the owner's picture. New `cad/flag_heart/flag_heart.py`: heart 40 x 40.5 (with tube) x 3 mm, flag in the first 1.0 mm (face down, mirrored), body + tube in the top-stripe colour (black / black / green), 4 PLA slots black-white-green-red.
 - Loop: owner chose option B = tube on top, cord runs left-right (face always forward); tube 10 long, OD 6, teardrop hole 2.8 (no support), flat on the bed.
 - print_test 0 problems (note: thin bits at z 1.8). CLI PLA, tower x160 y230: 3 on a plate 1h21m / 26.2 g; one alone 27 min / 5.4 g. Files in `cad/print_files/flag_heart/`. Not printed.
