@@ -37,6 +37,10 @@
 - CLI keys: `seam_slope_type=external seam_slope_conditional=0 seam_slope_start_height=30% seam_slope_inner_walls=0`.
 - Cost: +3 min on a 7h20m sphere, same grams.
 
+## Same colour in every slot = colours merged (CLI, measured 2026-12-22)
+- With 4 slots of one colour (#00AE42) one run put the whole 2nd layer in a single slot; with 4 different colours the layers were right.
+  `bambu_slice.py` now gives every slot its own colour. Check `layer_filament_list` in `Metadata/slice_info.config` before sending a file.
+
 ## Same preset in every slot = no prime tower (CLI 02.09, measured 2026-12-17)
 - When every filament slot loads the same preset (e.g. 4 x PETG Basic), the CLI merges them ("map all the filaments to the
   same one"), logs "disable prime tower for only one filament" and slices WITHOUT a tower, even with `--tower-x`.

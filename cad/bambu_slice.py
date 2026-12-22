@@ -215,6 +215,9 @@ def main():
             d["name"] = f"{fname} slot{i + 1}"
             if isinstance(d.get("filament_settings_id"), list):
                 d["filament_settings_id"] = [d["name"]]
+        if len(filaments) > 1:
+            # Slots with the same colour can also be merged: one run printed the whole 2nd layer in one slot (seen 2026-12-22).
+            d["filament_colour"] = [("#F6F1E4", "#B8892A", "#8FBCE3", "#0B4A2B", "#C12E1F", "#808080")[i % 6]]
         f.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
         filament_files.append(str(f))
     cx, cy = plate_center(machine)
