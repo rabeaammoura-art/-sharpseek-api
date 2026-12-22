@@ -7,7 +7,8 @@ Entry format: `## 2026-12-21 (cloud) - Ramadan cut-out triptych ("A Ramadan nigh
 - Picture from the new creative prompt (grandfather + child with lantern, crescent with lantern, window with cat and dallah, old Amman roofs). Added "رمضان" / "كريم" in two lines (Baloo Bhaijaan 2 ExtraBold, raqm shaping) in the empty band of the centre panel, then `cutout_panels.py` (315 high, 2 mm): 157 x 315 x 2 mm each, islands bridged (5 / 11 / 5), print_test 0 problems.
 - CLI PLA 0.25 + 1 wall + no skirt/brim: 2h08m / 1h57m / 2h16m = 6h22m / 155 g. Sliced 3MFs + preview sent.
 - `bambu_slice.py`: out.3mf now lists every --set key in different_settings_to_system (keep_process_keys), so the GUI keeps 0.28 / 1 wall instead of reopening at 0.20 Standard. Earlier 3MFs of this session (mountain mid, fjord, horse frames) patched and re-sent.
-- Left: owner OK on text size / placement, real print of the centre panel; dot bridges are 1.2 mm.
+- Time cuts (CLI, PLA, 1 wall): 0.28 layer -10 %; first-layer speed: no change; sparse core: little. Panel 1.6 mm thick @0.28 = set 5h07m / 127 g; 0.6 nozzle 0.30 Standard + 1.6 mm = set 3h37m / 119 g (centre 1h06m). print_test 0 on the 1.6 mm panels. Both 3MF sets sent.
+- Left: owner OK on text, says whether he has a 0.6 nozzle; real print of the centre panel; dot bridges are 1.2 mm (check they survive).
 
 ## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
 - Owner: "improve" A2. opt8: light arcade behind so the black Kaaba stands out, door off-centre like the real one,
