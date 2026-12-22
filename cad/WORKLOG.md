@@ -7,6 +7,10 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 - Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
 - Left: owner decides whether to make a printable relief/sign from it.
 
+## 2026-12-22 (cloud) - Ramadan dial calendar: base v3 (v2 took 37 min in Studio)
+- Base v3: slotted bar 50 x 21 x 12 (slot 10 deep, 5 deg, ribs) + two 7 mm legs 3 mm high reaching 65 mm back. Same footprint, 8 g, ~11 min CLI.
+- Print test 0 problems. Left: owner test-prints base_v3_test.3mf on his plate; then rebuild the 5 design files.
+
 ## 2026-12-22 (cloud) - Ramadan dial calendar: base v2 (the plate tipped back and lifted out)
 - Cause: 10 deg tilt + 8 mm slot with 0.35 play + base only 44 deep -> centre of mass over the back edge.
 - Base v2 (fast mode): 80 x 70 x 15, slot 12 deep, 5 deg tilt, 0.25 clearance + 3 crush ribs per wall (0.4 high, lead-in ramp; gap at a rib 2.1 for a 2.4 plate).
