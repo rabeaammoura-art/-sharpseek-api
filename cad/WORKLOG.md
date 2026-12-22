@@ -9,7 +9,10 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 
 ## 2026-12-22 (cloud) - Ramadan dial calendar: owner's print result (Mecca + base v3)
 - Owner printed the Mecca plate; base v3 holds it steady. So the base v3 numbers are proven on the printer.
-- The base inside the Prophet's Mosque / Al-Aqsa 3MFs was redrawn from the v3 numbers in this log (not the same file): prefer the owner's own v3 base file.
+- The first Prophet's Mosque / Al-Aqsa 3MFs had a base redrawn from the numbers in this log (slot 1.4 mm further back, ribs 0.2 mm tighter than the plate per side).
+  Replaced: both 3MFs now carry v3 rebuilt from the original generator code (same 8 g / ~11 min). Print test 0 problems on both.
+- Found in v3: the rib formula and the slot formula differ by 0.96 mm, so the 3 front ribs are free-standing 0.4 mm fins inside the slot and the back ribs
+  are buried in the wall. It holds as printed; if the fins snap off the slot is 2.9 mm for a 2.4 mm plate. Fix only if the owner wants it.
 - Lit version (LED) discussed only, parked: owner not convinced. Do not bring it up unless he does.
 - Left: his word on the wheel click and the colours, then print the Prophet's Mosque.
 
