@@ -7,16 +7,18 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 - Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
 - Left: owner decides whether to make a printable relief/sign from it.
 
-## 2026-12-22 (cloud) - Ramadan dial calendar: Al-Aqsa, flat drawing only
-- From the owner's picture (private): Dome of the Rock + Qibli mosque. Same plate, wheel, windows and 4 filaments as the Prophet's Mosque.
-  Two versions sent: cream sky (as in the picture) and light blue sky (matches the set).
-- Left: owner picks the sky, then 3D + print test + time.
+## 2026-12-22 (cloud) - Ramadan dial calendar: Al-Aqsa 3D
+- From the owner's picture (private; model and generator not in git): Dome of the Rock + Qibli mosque, light blue sky (owner's choice).
+  Same plate size, wheel, pin, base and 4 PLA slots as the Prophet's Mosque.
+- Print test 0 problems (1 note: thin details), wheel fit same as Mecca, CLI PLA about 1h56m / 71 g.
+- Found a random slicer glitch (a whole layer in one colour): warning added to `bambu_slice.py`, see PRINTING_NOTES. Check layer 2 in the Preview.
+- Left: owner's Studio time, test print of the base first, then one full plate.
 
 ## 2026-12-22 (cloud) - Ramadan dial calendar: Prophet's Mosque 3D
 - From the owner's picture (private; model and generator not in git). 120 x 197 mm, 4 PLA slots: white (body), gold, light blue, dark green (instead of black).
   Moon + one-number window at the bottom; new wheel (digits upright at the bottom), click mechanism and pin taken unchanged from the Mecca file, base redrawn from the v3 numbers.
 - Plate made 5 mm longer at the bottom because the 12 mm base hid the text tails. The Mecca plate was not checked for this.
-- Print test 0 problems (1 note: thin details), wheel fit same as Mecca, CLI PLA 1h55m / 71 g. `bambu_slice.py`: distinct slot colours (see PRINTING_NOTES).
+- Print test 0 problems (1 note: thin details), wheel fit same as Mecca, CLI PLA 1h55m / 71 g. 
 - Left: owner's Studio time + test print (base fit untested), then the Al-Aqsa version (picture or his choice of main building).
 
 ## 2026-12-22 (cloud) - Ramadan dial calendar: base v3 (v2 took 37 min in Studio)

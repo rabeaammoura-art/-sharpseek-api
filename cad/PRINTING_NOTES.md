@@ -37,9 +37,11 @@
 - CLI keys: `seam_slope_type=external seam_slope_conditional=0 seam_slope_start_height=30% seam_slope_inner_walls=0`.
 - Cost: +3 min on a 7h20m sphere, same grams.
 
-## Same colour in every slot = colours merged (CLI, measured 2026-12-22)
-- With 4 slots of one colour (#00AE42) one run put the whole 2nd layer in a single slot; with 4 different colours the layers were right.
-  `bambu_slice.py` now gives every slot its own colour. Check `layer_filament_list` in `Metadata/slice_info.config` before sending a file.
+## Slicer sometimes prints a whole multi-colour layer in one slot (CLI, measured 2026-12-22)
+- Same file, same settings: with 4 slicers running at once, 2 of 8 runs of one 4-colour plate put all of layer 2 in the blue slot; the
+  other 6 were right, and so were 8 of 8 for two other plates. Not caused by equal slot colours (it also happened with 4 different colours).
+- Slicing again fixes it. `bambu_slice.py` prints a WARNING when it sees it. Not known if the GUI does it too: always look at the
+  first colour layers in the Preview before printing.
 
 ## Same preset in every slot = no prime tower (CLI 02.09, measured 2026-12-17)
 - When every filament slot loads the same preset (e.g. 4 x PETG Basic), the CLI merges them ("map all the filaments to the

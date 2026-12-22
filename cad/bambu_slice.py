@@ -216,7 +216,7 @@ def main():
             if isinstance(d.get("filament_settings_id"), list):
                 d["filament_settings_id"] = [d["name"]]
         if len(filaments) > 1:
-            # Slots with the same colour can also be merged: one run printed the whole 2nd layer in one slot (seen 2026-12-22).
+            # One distinct colour per slot, so previews of out.3mf show the slots apart.
             d["filament_colour"] = [("#F6F1E4", "#B8892A", "#8FBCE3", "#0B4A2B", "#C12E1F", "#808080")[i % 6]]
         f.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
         filament_files.append(str(f))
@@ -251,6 +251,9 @@ def main():
         if res["return_code"] != 0:
             print(f"{stl.stem}: FAILED - {res['error_string']} (see {part_dir / 'log.txt'})")
             continue
+        bad = lost_colours(part_dir / "out.3mf") if len(filament_files) > 1 else []
+        if bad:
+            print(f"WARNING {stl.stem}: layer(s) {', '.join(bad)} are printed in one slot only (slicer glitch?) - slice again and check the preview")
         changed = [kv.partition("=")[0].strip() for kv in a.set] + (["enable_support", "support_type"] if a.support else [])
         if changed:
             keep_process_keys(part_dir / "out.3mf", changed)
@@ -298,6 +301,23 @@ def keep_process_keys(path: Path, keys: list):
                 data = json.dumps(cfg, indent=4).encode("utf-8")
             z.writestr(info, data)
     tmp.replace(path)
+
+
+def lost_colours(path: Path) -> list:
+    """Layer ranges printed in one slot that is not the slot of the upper layers. The slicer sometimes (mostly on a busy
+    machine) puts a whole multi-colour layer in one slot (seen 2026-12-22); slicing again fixes it."""
+    import re
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        if "Metadata/slice_info.config" not in z.namelist():
+            return []
+        info = z.read("Metadata/slice_info.config").decode("utf-8")
+    rows = []
+    for slots, ranges in re.findall(r'filament_list="([^"]*)" layer_ranges="([^"]*)"', info):
+        nums = [int(n) for n in ranges.split()]
+        rows += [(first, last, slots.split()) for first, last in zip(nums[::2], nums[1::2])]
+    rows.sort()
+    return [f"{first}-{last}" for first, last, slots in rows[:-1] if len(slots) == 1 and slots != rows[-1][2]]
 
 
 def hm(seconds) -> str:
