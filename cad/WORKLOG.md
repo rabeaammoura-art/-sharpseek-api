@@ -7,6 +7,12 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 - Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
 - Left: owner decides whether to make a printable relief/sign from it.
 
+## 2026-12-22 (cloud) - Ramadan dial calendar: owner's print result (Mecca + base v3)
+- Owner printed the Mecca plate; base v3 holds it steady. So the base v3 numbers are proven on the printer.
+- The base inside the Prophet's Mosque / Al-Aqsa 3MFs was redrawn from the v3 numbers in this log (not the same file): prefer the owner's own v3 base file.
+- Lit version (LED) discussed only, parked: owner not convinced. Do not bring it up unless he does.
+- Left: his word on the wheel click and the colours, then print the Prophet's Mosque.
+
 ## 2026-12-22 (cloud) - Ramadan dial calendar: Al-Aqsa 3D
 - From the owner's picture (private; model and generator not in git): Dome of the Rock + Qibli mosque, light blue sky (owner's choice).
   Same plate size, wheel, pin, base and 4 PLA slots as the Prophet's Mosque.
