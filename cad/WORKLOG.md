@@ -7,6 +7,11 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 - Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
 - Left: owner decides whether to make a printable relief/sign from it.
 
+## 2026-12-22 (cloud) - Ramadan dial calendar: Prophet's Mosque, flat drawing only
+- From the owner's picture (private). Same size and axle as the Mecca plate, 4 colours (white, gold, blue, dark green instead of black);
+  moon + number windows at the bottom, number window shrunk to one number (owner's request). Wheel must be rebuilt with digits upright at the bottom.
+- Left: owner OK on the flat drawing, then 3D (base v3), print test, time. Al-Aqsa version after it (needs a picture or his choice of main building).
+
 ## 2026-12-22 (cloud) - Ramadan dial calendar: base v3 (v2 took 37 min in Studio)
 - Base v3: slotted bar 50 x 21 x 12 (slot 10 deep, 5 deg, ribs) + two 7 mm legs 3 mm high reaching 65 mm back. Same footprint, 8 g, ~11 min CLI.
 - Print test 0 problems. Left: owner test-prints base_v3_test.3mf on his plate; then rebuild the 5 design files.
