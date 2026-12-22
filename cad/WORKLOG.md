@@ -7,6 +7,12 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 - Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
 - Left: owner decides whether to make a printable relief/sign from it.
 
+## 2026-12-22 (cloud) - Ramadan dial calendar: base v2 (the plate tipped back and lifted out)
+- Cause: 10 deg tilt + 8 mm slot with 0.35 play + base only 44 deep -> centre of mass over the back edge.
+- Base v2 (fast mode): 80 x 70 x 15, slot 12 deep, 5 deg tilt, 0.25 clearance + 3 crush ribs per wall (0.4 high, lead-in ramp; gap at a rib 2.1 for a 2.4 plate).
+- Print test 0 problems; base alone ~27 min (CLI). Generator also writes out/<shape>/base_only.3mf.
+- Left: owner prints base_only first and tests it on his plate; then rebuild the 5 design files with the new base.
+
 ## 2026-12-21 (cloud) - Ramadan cut-out triptych ("A Ramadan night in old Amman", owner's GPT picture, NOT in git) + bambu_slice 3MF fix
 - Picture from the new creative prompt (grandfather + child with lantern, crescent with lantern, window with cat and dallah, old Amman roofs). Added "رمضان" / "كريم" in two lines (Baloo Bhaijaan 2 ExtraBold, raqm shaping) in the empty band of the centre panel, then `cutout_panels.py` (315 high, 2 mm): 157 x 315 x 2 mm each, islands bridged (5 / 11 / 5), print_test 0 problems.
 - CLI PLA 0.25 + 1 wall + no skirt/brim: 2h08m / 1h57m / 2h16m = 6h22m / 155 g. Sliced 3MFs + preview sent.
