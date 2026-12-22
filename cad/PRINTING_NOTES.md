@@ -39,7 +39,7 @@
 
 ## Slicer sometimes prints a whole multi-colour layer in one slot (CLI, measured 2026-12-22)
 - Same file, same settings: with 4 slicers running at once, 2 of 8 runs of one 4-colour plate put all of layer 2 in the blue slot; the
-  other 6 were right, and so were 8 of 8 for two other plates. Not caused by equal slot colours (it also happened with 4 different colours).
+  other 6 were right. A second 4-colour plate failed once in 12 runs, a 3-colour plate 0 of 8. Not caused by equal slot colours (it also happened with 4 different colours).
 - Slicing again fixes it. `bambu_slice.py` prints a WARNING when it sees it. Not known if the GUI does it too: always look at the
   first colour layers in the Preview before printing.
 
