@@ -7,6 +7,10 @@ Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
 - Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
 - Left: owner decides whether to make a printable relief/sign from it.
 
+## 2026-12-22 (cloud) - Ramadan dial calendar: GPT Mecca text -> "رمضان مبارك"
+- designs.MECCA_TEXT replaces GPT's traced lettering in the bottom band (same place/width, thickened to match). Everything else unchanged.
+- File now carries base v3 (bar + legs). Print test 0 problems. Sent as mecca_gpt_mubarak.3mf.
+
 ## 2026-12-22 (cloud) - Ramadan dial calendar: base v3 (v2 took 37 min in Studio)
 - Base v3: slotted bar 50 x 21 x 12 (slot 10 deep, 5 deg, ribs) + two 7 mm legs 3 mm high reaching 65 mm back. Same footprint, 8 g, ~11 min CLI.
 - Print test 0 problems. Left: owner test-prints base_v3_test.3mf on his plate; then rebuild the 5 design files.
