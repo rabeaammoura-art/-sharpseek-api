@@ -3,7 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
+Entry format: `## 2026-12-23 (cloud) — cost of one bracelet + charm
+- Owner uploaded the price sheet (copied to the git-ignored cad/config/filament_prices.xlsx; no prices in git). Strap + sliding loop (TPU): 10 min / 3.2 g. Pet charm (2-colour PLA, with tower): 14-16 min / 4.1-4.7 g. Cost told to the owner in chat only.
+- Note: the filament price set in the owner's Bambu Studio differs from the sheet.
+- Round-cord + sliding bead idea still waiting for the owner's OK.
+
+## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
 - Owner: keep the slim strap + sliding loop as the fixed design. Added `cad/bracelet/tpu_strap.py` (own parametric code) and `cad/print_files/bracelet/` (test 1+1 and 20+20 plate, H2D-ready) with README.
 - Owner asked for a cylindrical variant: sent 3 cross-sections (D half-round 8x3, near-round d5.5, flat with rounded edges 8x2.2). Waiting for the pick. Note: holes d3.5 in a round cord need wider pads.
 
