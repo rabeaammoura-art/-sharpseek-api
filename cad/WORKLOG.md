@@ -7,6 +7,108 @@ Entry format: `## 2026-12-23 (cloud) — cost of one bracelet + charm
 - Owner uploaded the price sheet (copied to the git-ignored cad/config/filament_prices.xlsx; no prices in git). Strap + sliding loop (TPU): 10 min / 3.2 g. Pet charm (2-colour PLA, with tower): 14-16 min / 4.1-4.7 g. Cost told to the owner in chat only.
 - Note: the filament price set in the owner's Bambu Studio differs from the sheet.
 - Round-cord + sliding bead idea still waiting for the owner's OK.
+Entry format: `## 2026-12-21 (cloud) - 3D ZONE TECH logo saved
+- Owner's logo (blue 3D with orange top layers + nozzle, ZONE blue / TECH orange, black background) saved as `brand/3dzt_logo.png` (+ .webp original). Not a CAD model yet.
+- Left: owner decides whether to make a printable relief/sign from it.
+
+## 2026-12-22 (cloud) - Ramadan dial calendar: GPT Mecca text -> "رمضان مبارك"
+- designs.MECCA_TEXT replaces GPT's traced lettering in the bottom band (same place/width, thickened to match). Everything else unchanged.
+- File now carries base v3 (bar + legs). Print test 0 problems. Sent as mecca_gpt_mubarak.3mf.
+
+## 2026-12-22 (cloud) - Ramadan dial calendar: base v3 (v2 took 37 min in Studio)
+- Base v3: slotted bar 50 x 21 x 12 (slot 10 deep, 5 deg, ribs) + two 7 mm legs 3 mm high reaching 65 mm back. Same footprint, 8 g, ~11 min CLI.
+- Print test 0 problems. Left: owner test-prints base_v3_test.3mf on his plate; then rebuild the 5 design files.
+
+## 2026-12-22 (cloud) - Ramadan dial calendar: base v2 (the plate tipped back and lifted out)
+- Cause: 10 deg tilt + 8 mm slot with 0.35 play + base only 44 deep -> centre of mass over the back edge.
+- Base v2 (fast mode): 80 x 70 x 15, slot 12 deep, 5 deg tilt, 0.25 clearance + 3 crush ribs per wall (0.4 high, lead-in ramp; gap at a rib 2.1 for a 2.4 plate).
+- Print test 0 problems; base alone ~27 min (CLI). Generator also writes out/<shape>/base_only.3mf.
+- Left: owner prints base_only first and tests it on his plate; then rebuild the 5 design files with the new base.
+
+## 2026-12-21 (cloud) - Ramadan cut-out triptych ("A Ramadan night in old Amman", owner's GPT picture, NOT in git) + bambu_slice 3MF fix
+- Picture from the new creative prompt (grandfather + child with lantern, crescent with lantern, window with cat and dallah, old Amman roofs). Added "رمضان" / "كريم" in two lines (Baloo Bhaijaan 2 ExtraBold, raqm shaping) in the empty band of the centre panel, then `cutout_panels.py` (315 high, 2 mm): 157 x 315 x 2 mm each, islands bridged (5 / 11 / 5), print_test 0 problems.
+- CLI PLA 0.25 + 1 wall + no skirt/brim: 2h08m / 1h57m / 2h16m = 6h22m / 155 g. Sliced 3MFs + preview sent.
+- `bambu_slice.py`: out.3mf now lists every --set key in different_settings_to_system (keep_process_keys), so the GUI keeps 0.28 / 1 wall instead of reopening at 0.20 Standard. Earlier 3MFs of this session (mountain mid, fjord, horse frames) patched and re-sent.
+- Time cuts (CLI, PLA, 1 wall): 0.28 layer -10 %; first-layer speed: no change; sparse core: little. Panel 1.6 mm thick @0.28 = set 5h07m / 127 g; 0.6 nozzle 0.30 Standard + 1.6 mm = set 3h37m / 119 g (centre 1h06m). print_test 0 on the 1.6 mm panels. Both 3MF sets sent.
+- Left: owner OK on text, says whether he has a 0.6 nozzle; real print of the centre panel; dot bridges are 1.2 mm (check they survive).
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A3 (opt8)
+- Owner: "improve" A2. opt8: light arcade behind so the black Kaaba stands out, door off-centre like the real one,
+  gold Hizam with calligraphy blocks, Hijr Ismail + Maqam Ibrahim (gold) on the Mataf, Abraj al-Bait with podium, windows, big gold clock.
+- Print test 0 problems; CLI PLA whole set 1h57m, 73.4 g. opt5/opt7 kept. Left: owner OK, Studio time, test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca from the owner's GPT picture, date in the clock (opt9)
+- Traced the owner's GPT picture (private ref/) into opt9; generator WIN_UP mode (windows at the top of the wheel) + LAYOUT_OVERRIDE (AXLE_Y 106).
+  Number in the clock face, moon in a medallion under it; reference-photo moons; finger notches.
+- Print test 0 problems; CLI PLA whole set 2h08m, 75.7 g. Sent as mecca_gpt_clock.3mf.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: final set 1 / 3 / 4 / Mecca (opt8)
+- Owner sent a moon-phase photo as the reference: moons are now white lit parts on a black sky band (no outline ring),
+  night 1 thin crescent lit on the right, full mid-month, night 30 thin crescent lit on the left.
+- Finger notches on every opt design at axle height (wheel shows ~6 mm each side; before it stuck out < 1 mm).
+- Print test 0 problems on all. CLI PLA whole set: 1 = 1h59m, 3 = 1h57m, 4 = 2h12m, Mecca = 2h04m.
+- Owner wants ONE file per design and no extra files (sent: 1_qaws, 3_sama_nakheel, 4_mashrabiya, mecca + one preview).
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: night 1 moon is now a crescent
+- Owner saw in the slicer that night 1's moon printed fully black (the crescent was ~0.3 mm and vanished).
+  moon_dark(): night 1 = crescent with >= 1.0 mm lit inside a 0.6 mm outline ring, growing evenly to full mid-month, night 30 mirrored.
+- Rebuilt opt1/3/4/5/8 (private). Wheel print test 0 problems.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A2 (opt7)
+- Owner: clearer Kaaba + Mataf (tawaf court) + clock tower behind. New opt7 (opt5 kept): Kaaba in perspective with gold Hizam,
+  door = date windows; Mataf ellipse with ring lines and pilgrim dots; clock tower centred behind; arcade + minarets.
+- Print test 0 problems; CLI PLA whole set 1h56m, 73.5 g. Left: owner feedback, Studio time, test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca A (opt5) CAD
+- Owner chose A (cusped arch + clock tower). Built with --fast (k=0.85): one 3MF with plate, wheel, pin, base (private cad/out/ramadan/dial/out/opt5).
+- Print test: 0 problems. CLI PLA whole set 1h54m, 74 g.
+- Left: owner's Bambu Studio time and a test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: Mecca concepts (A/B)
+- Owner asked for the same dial idea themed on Mecca. Two flat concepts (private, cad/out/ramadan/dial/designs.py opt5/opt6):
+  A = cusped arch, sky + clock tower, Haram arcade, Kaaba with its door framing the windows (~121x195 at k=0.85);
+  B = plate outline is the skyline (clock tower + 4 minarets), dot pattern, Kaaba (~114x229).
+- Left: owner picks A or B, then CAD + print test + time (target ~2 h, same wheel/pin/base).
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: cut to about 2 h (private)
+- Owner's GUI showed all three over 3 h; target about 2 h. Breakdown (gcode_time): half the time in layers 1-2, wheel 50 min, base 21 min.
+- Changes (`--fast`): wheel cut through between 6 spokes inside the number/moon ring (hidden); base 70 x 44 x 11, slot 8; layout scaled 0.85 (`--k`, mechanism unscaled: digits 8.5 mm, plate about 121 x 196 mm); 3MF carries first layer 80/150 mm/s + accel 2000 and 3 top layers; opt4 lattice pitch 14.
+- Bug found and fixed: `cyl()` default y was bound to the old axle at import, so a scaled layout put post/pin off the wheel axis. Fit re-checked (0 clash, click overlap as before, bayonet OK); print test 0 for all parts.
+- CLI whole set: opt1 1h59m / 74 g, opt3 1h57m, opt4 2h12m. Faster first layer not yet tried on the printer. Left: owner's GUI time + test print.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: one file per design (private)
+- Owner: too many files. Generator now writes ONE 3MF per design (`out/<shape>/ramadan_dial_<shape>.3mf`): plate left, wheel top right, base + pin bottom right, prime tower between; old split files removed. Base (90 x 48 x 13 slot stand) is in every file.
+- CLI PLA, whole set in one print: opt1 2h53m / 109 g, opt3 2h50m, opt4 3h27m. Left: owner's GUI time + test print.
+
+Entry format: `## 2026-12-21 (cloud) — letter hearts without TPU (2-colour PLA)
+- Owner: drop the clear TPU, body one colour + letter/hearts another; uploaded the filament sheet (installed as cad/config/filament_prices.xlsx, git-ignored).
+- New `cad/coaster/letters_pla.py`: reads heart35_*.3mf, keeps the outer TPU skin as the full heart, moves letter + small hearts onto the face (0-0.6 mm, face down). 4-slot PLA template kept (CLI crashes on 2). `heart35_AZ_pla.3mf`: print_test 0 problems.
+- Chosen colours: black PLA+ body + Silk Gold letter (alternatives shown: white + red, pink + white). CLI 1h35m / 40 g / 0.34 JOD for 26 (TPU version: CLI 1h51m, GUI ~3h20m). Not printed.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: designs 1, 3, 4 in CAD + times (private)
+- Owner picked options 1, 3, 4. New private `cad/out/ramadan/dial/designs.py` (outlines + inlays); generator `--shape opt1|opt3|opt4` makes a 3-colour plate (base + metal + light inlay in the first 2 layers). Owner has both scripts.
+- Print test 0 problems for all three (fixed a point-touch between column stars and diamonds in opt1).
+- CLI PLA, plate file = plate + pin + base, all on the left nozzle: opt1 1h59m, opt3 1h55m, opt4 2h29m; wheel 54m. Layers 1-2 take about half of the plate time (fine inlay + slow first layer). Faster first layer (80/160 mm/s, accel 2000) gave opt1 1h44m in the CLI, not tested on the printer.
+- Left: owner's GUI times and a test print; decide on the faster first layer after a test.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: 4 design options
+- Owner: colours not fixed, design matters; give options that suit us. Sent 4 flat concepts (chat only), stock colours: 1 cusped arch like his picture (PLA+ red / white / Silk Bronze), 2 onion arch with star column + text band (black / white / Silk Copper), 3 sky with crescent and palms over a dot pattern (Walnut / white / Silk Silver), 4 printed mashrabiya lattice + text cartouche (black / white / Silk Bronze). All keep the windows in an 8-point star; same wheel/pin/base.
+- Recommended 1 as the main product, 3 as the second. Left: owner's pick, then CAD.
+
+## 2026-12-21 (cloud) - Ramadan dial calendar: new look concept (maroon / cream / gold)
+- Owner sent a lamp picture (maroon arch with star column + dot pattern, wavy cream side with palm and "رمضان مبارك", gold scalloped rim) and asked to change the dial's look.
+- Sent a flat concept (chat only, scratch script): cusped arch 142 x 230 mm, gold rim + dotted line, maroon side with dots and star column, the windows inside a big 8-point star, cream side with text + palm; wheel cream with maroon numbers. Same wheel/pin/base.
+- Not taken from the picture: the cut-out lattice back panel and the light (the wheel sits behind the plate). Left: owner's yes + which PLA colours he has, then CAD.
+
+## 2026-12-20 (cloud) — flag hearts (Jordan / Palestine / Syria) with a cord tube
+- From the owner's picture. New `cad/flag_heart/flag_heart.py`: heart 40 x 40.5 (with tube) x 3 mm, flag in the first 1.0 mm (face down, mirrored), body + tube in the top-stripe colour (black / black / green), 4 PLA slots black-white-green-red.
+- Loop: owner chose option B = tube on top, cord runs left-right (face always forward); tube 10 long, OD 6, teardrop hole 2.8 (no support), flat on the bed.
+- print_test 0 problems (note: thin bits at z 1.8). CLI PLA, tower x160 y230: 3 on a plate 1h21m / 26.2 g; one alone 27 min / 5.4 g. Files in `cad/print_files/flag_heart/`. Not printed.
+- Star check in the sliced G-code: with 2 walls the stars printed as hollow outlines with gaps. Files now carry wall_loops = 1 (marked changed): stars fill solid from layer 2, small gaps only in layer 1; 3 on a plate 1h11m / 17 g. Tips round off ~0.2 mm (nozzle).
+- Owner: 3 mm not needed -> heart 2 mm (flag 1.0 + body 1.0); tube kept OD 6 / hole 2.8 (sticks out 4 mm at the back). print_test 0 problems; 3 on a plate 1h09m / 15.9 g (time is mostly the colour swaps in the 5 face layers).
+- Owner: flag layer 0.6 mm (3 layers). Found: bambu_slice CLI ignores the 3MF's wall_loops (uses its own process) -> earlier 1h11m / 1h09m were 2-wall numbers. With --set wall_loops=1: stars solid in layers 2-3; 3 on a plate 1h03m / 15.1 g, one heart 19 min / 4.1 g. Studio GUI reads wall_loops=1 from the file. Not printed.
+- Owner: 10 of each on one plate. `flag_heart.py --count 10` -> `flag_hearts_30.3mf` (5 per row, 2 rows per flag, x 15-239 y 27-297, tower x285 y150). print_test 0 problems. CLI (wall_loops 1): 3h05m / 76.5 g = ~6 min per heart (single heart 19 min). First CLI run gave a bogus 11619 h; re-run fine.
+- Owner: one plate per country instead. `--count 10` now also writes `flag_hearts_<flag>_10.3mf` (5 x 2, tower x285 y150). print_test 0 each. CLI (1 wall): Jordan 58 min / 24.6 g, Palestine 55 min / 24.5 g, Syria 1h03m / 25.6 g. Not printed.
 
 ## 2026-12-20 (cloud) — slim strap fixed in the repo; round-profile options
 - Owner: keep the slim strap + sliding loop as the fixed design. Added `cad/bracelet/tpu_strap.py` (own parametric code) and `cad/print_files/bracelet/` (test 1+1 and 20+20 plate, H2D-ready) with README.
