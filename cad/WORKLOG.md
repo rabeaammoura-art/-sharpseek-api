@@ -3,7 +3,11 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-23 (cloud) — cat-face pet charm, whiskers like the Snow White tag
+Entry format: `## 2026-12-23 (cloud) — Arabic name on the cat charm + one-file set
+- charm16.py now shapes Arabic names (rtl). Cat charm "فيروز" made.
+- Set in one file: cat charm (PLA purple+gold, left nozzle) + slim strap + sliding loop (TPU, right nozzle). Layer-by-layer = 57 min (nozzle swap every layer); **print by object = 27 min / 7.8 g** (objects spread far apart, otherwise the slicer refuses). Use by-object for mixed TPU+PLA sets. Not printed yet.
+
+## 2026-12-23 (cloud) — cat-face pet charm, whiskers like the Snow White tag
 - Owner rejected whiskers sticking out; wants them like the Snow White tag: 3 purple lines per side through the gold, outer ends spread, inner ends converge. Built on the owner's own cat picture (shapes16/charm16.py, `python charm16.py NAME cat`), 32 x 41 mm, rounded loop for the slim strap. CLI 16 min / 4.9 g. Print test: only the known touching-parts note + loop roof bridge. Not printed.
 
 ## 2026-12-23 (cloud) — cost of one bracelet + charm
