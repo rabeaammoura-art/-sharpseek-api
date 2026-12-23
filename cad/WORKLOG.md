@@ -3,7 +3,10 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
-Entry format: `## 2026-12-23 (cloud) — cost of one bracelet + charm
+Entry format: `## 2026-12-23 (cloud) — cat-face pet charm, whiskers like the Snow White tag
+- Owner rejected whiskers sticking out; wants them like the Snow White tag: 3 purple lines per side through the gold, outer ends spread, inner ends converge. Built on the owner's own cat picture (shapes16/charm16.py, `python charm16.py NAME cat`), 32 x 41 mm, rounded loop for the slim strap. CLI 16 min / 4.9 g. Print test: only the known touching-parts note + loop roof bridge. Not printed.
+
+## 2026-12-23 (cloud) — cost of one bracelet + charm
 - Owner uploaded the price sheet (copied to the git-ignored cad/config/filament_prices.xlsx; no prices in git). Strap + sliding loop (TPU): 10 min / 3.2 g. Pet charm (2-colour PLA, with tower): 14-16 min / 4.1-4.7 g. Cost told to the owner in chat only.
 - Note: the filament price set in the owner's Bambu Studio differs from the sheet.
 - Round-cord + sliding bead idea still waiting for the owner's OK.
