@@ -8,6 +8,10 @@ Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what wa
 ## 2026-11-29 (cloud) — pendant lampshade (owner's 3MF): closed top + 10 mm centre hole, thinner wall
 - Top plate (1.5 mm) filled, one 10 mm hole in the centre; printed top face on the bed, mouth up, no supports needed. Wall was 2.0 mm; thinned the inside surface to 1.2 mm / 0.8 mm. CLI PLA: 2.0 mm 2h09m 114 g, 1.2 mm 1h39m 67 g (no slicer warning), 0.8 mm 1h22m 49 g (rim floating-region warning). Recommended 1.2 mm. Files sent to the owner only, not committed.
 
+## 2026-12-28 (cloud) — new pendant lamp design: egg + engraved cracks (own design, 20 cm)
+- Owner wanted a new design at 20 cm tall, 14 cm mouth, 1.2 mm wall, 10 mm top hole; picked concept no. 15 (egg with engraved Voronoi cracks) with a 45-degree chamfered shoulder at the cap (prints cap-down, no supports). Cap 2.4 mm, grooves 0.4 mm deep (wall 0.8 at the groove).
+- print_test: only a tiny first-layer sliver at the cap rim. CLI PETG translucent: 4h47m, 103 g (no price sheet in cloud). File sent to the owner only, not committed. Left: owner test print; maybe add the name or a second pattern.
+
 ## 2026-11-29 (cloud) — owner's spherical rib vase -> hanging lamp, print-time check (file not committed)
 - Owner's 3MF "vase": blue shell (1.2 mm wall, 158 mm sphere, 135 high, solid 3.8 mm bottom plate with a 10 mm centre hole already) + gold spiral ribs (2.2 mm thick). CLI PLA single colour, no tower: whole 4h46m 147 g (blue 2h03m 91 g, ribs 2h36m 57 g). Supports make it worse (7h44m). Layer 0.28 / 2 walls / 0 infill only gets to ~4h06m: time is geometry, not settings.
 - Hanging idea: flip it so the 10 mm hole is on top (cord), wide mouth down. Left: owner to confirm the 10 mm meaning, then propose thinner ribs / thinner cap (drawing + yes first) and slice 2-colour with both nozzles.
