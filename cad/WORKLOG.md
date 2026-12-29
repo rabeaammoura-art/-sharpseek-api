@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-29 (cloud) — pendant lamp: 42 mm hole, picture bands, 6 new shapes to choose from (files kept private)
+- Top hole now 42 mm for the owner's 40 mm E27 socket (cap ring 11 mm). Owner's black/white pictures engraved round the lamp (wall 1.2 mm, engraved 0.8 mm): two picture lamps built and sent, print_test 0 problems on both.
+- **Time estimates:** the CLI with `--filament "Bambu PETG HF @BBL H2D 0.4 nozzle"` matches the owner's Bambu Studio (same model: CLI 3h34m / 105.3 g, his GUI 3h39m / 105.2 g). The `PETG Translucent` profile reads about 1 h too long for his setup. Always use the PETG HF profile for his PETG.
+- Owner rejected 8 plain bodies (cone, drum, bell, barrel, hourglass, tiers, hexagon, trumpet). Six idea-led shapes built as real solids, rendered in Blender (pip `bpy`, Python 3.13) and sliced (PETG HF, no supports): 3h34m to 5h30m. print_test 0 problems on five; the sixth still needs small fixes. Rendered sheet sent, waiting for his pick.
+- Warning given: clear / semi-clear filament will probably hide a 0.4 mm engraving. Left: owner picks a shape, then a small filament test piece before the long print.
+
 ## 2026-11-29 (cloud) — pendant lampshade (owner's 3MF): closed top + 10 mm centre hole, thinner wall
 - Top plate (1.5 mm) filled, one 10 mm hole in the centre; printed top face on the bed, mouth up, no supports needed. Wall was 2.0 mm; thinned the inside surface to 1.2 mm / 0.8 mm. CLI PLA: 2.0 mm 2h09m 114 g, 1.2 mm 1h39m 67 g (no slicer warning), 0.8 mm 1h22m 49 g (rim floating-region warning). Recommended 1.2 mm. Files sent to the owner only, not committed.
 
