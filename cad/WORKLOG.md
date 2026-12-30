@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-30 (cloud) — pendant lamp: wide drum approved, faster settings inside the file
+- Owner approved the wide drum. Final project file and a 16 min filament test ring sent, both with the settings inside (0.24, Arachne, 0.6 lines, 120/150 mm/s): 2h17m instead of 2h54m, 110 g, same shape, print_test 0 problems, no slicer warnings, wall filled better than with the stock lines.
+- New `cad/project_3mf.py` (STL -> project file with settings, `--check` slices it again with only its own settings). `cad/bambu_slice.py` now keeps the settings of each run in its own folder, so parallel runs with different settings no longer mix.
+- Drum generator in words: radius = min(32 + 0.93 x (height above the bed - 2), 90), smoothed 2.2 mm, height 150; three cars 156 mm long, wheels 34.6 mm above the mouth.
+- Left: owner prints the ring, then the lamp, and sends a photo with the light on. The project files were checked with the CLI only, not yet opened in the owner's Bambu Studio.
+
 ## 2026-12-30 (cloud) — pendant lamp: classic saloon drawing on three bodies (files kept private)
 - Owner picked the simple road design and asked for one classic saloon model, then for another lamp shape. Own clean drawing built from measured proportions (no badge, no brand name; the reference stays out of git). Sent: comparison picture and print files for the current body, a drum (opening 14, height 16 cm) and a wide drum (opening 18, height 15 cm), plus a small ring to test how a filament shows the engraving.
 - All four print_test 0 problems, no slicer warnings. PETG HF, "0.24mm Standard", wall generator Arachne: 2h48m / 2h37m / 2h53m, ring about 19 min.

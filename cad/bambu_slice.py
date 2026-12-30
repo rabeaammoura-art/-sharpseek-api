@@ -8,7 +8,9 @@ Defaults: Bambu Lab H2D 0.4 nozzle, 0.20mm Standard, Bambu ASA, Textured PEI Pla
 Each part is sliced on its own plate; prints time, filament weight and cost per part and in total.
 """
 import argparse
+import atexit
 import json
+import shutil
 import os
 import subprocess
 import sys
@@ -174,6 +176,10 @@ def main():
     a = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
+    # settings go to a folder of this run only, so parallel runs with other settings cannot mix them up
+    cfg_dir = OUT / f"cfg_{os.getpid()}"
+    cfg_dir.mkdir(exist_ok=True)
+    atexit.register(shutil.rmtree, cfg_dir, ignore_errors=True)
     machine = flatten("machine", a.printer)
     process = flatten("process", a.process)
     process["curr_bed_type"] = a.plate
@@ -203,10 +209,10 @@ def main():
         slot_prices = [p for _, p in resolved]
         print("prices (landed, from stock sheet): " + ", ".join(sorted({f"{t} {p:.3f} JOD/kg" for t, p in resolved})))
     for name, d in (("machine", machine), ("process", process)):
-        (OUT / f"{name}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+        (cfg_dir / f"{name}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     filament_files = []
     for i, fname in enumerate(filaments):
-        f = OUT / f"filament{i}.json"
+        f = cfg_dir / f"filament{i}.json"
         f.write_text(json.dumps(flatten("filament", fname), indent=1, ensure_ascii=False), encoding="utf-8")
         filament_files.append(str(f))
     cx, cy = plate_center(machine)
@@ -215,7 +221,7 @@ def main():
     for stl in map(Path, a.stl):
         part_dir = OUT / stl.stem
         part_dir.mkdir(exist_ok=True)
-        base_cmd = [CLI, "--load-settings", f"{OUT / 'machine.json'};{OUT / 'process.json'}",
+        base_cmd = [CLI, "--load-settings", f"{cfg_dir / 'machine.json'};{cfg_dir / 'process.json'}",
                     "--load-filaments", ";".join(filament_files)]
         if stl.suffix.lower() == ".3mf":
             # already positioned, parts carry their filament slots
@@ -232,7 +238,7 @@ def main():
             mesh.apply_translation([cx - (lo[0] + hi[0]) / 2, cy - (lo[1] + hi[1]) / 2, -lo[2]])
             mesh.export(centred)
         with open(part_dir / "log.txt", "w", encoding="utf-8") as log:
-            subprocess.run([CLI, "--load-settings", f"{OUT / 'machine.json'};{OUT / 'process.json'}",
+            subprocess.run([CLI, "--load-settings", f"{cfg_dir / 'machine.json'};{cfg_dir / 'process.json'}",
                             "--load-filaments", ";".join(filament_files), "--arrange", "0", "--orient", "0",
                             "--slice", "0", "--outputdir", str(part_dir), "--export-3mf", "out.3mf",
                             str(centred)], stdout=log, stderr=log)

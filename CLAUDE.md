@@ -12,6 +12,7 @@ The repo is **public** — never commit purchase prices, the price sheet, produc
   - `cad/print_files/` — ready files (see its README). `cad/plaque/gpt_prompt/` — prompts to get images from GPT.
   - `cad/STANDS.md` — all stand ideas, pros/cons, decisions. `cad/PRINTING_NOTES.md` — H2D/slicer findings. **Read both before changing stands or sizes.**
   - `cad/bambu_slice.py` (Linux only) slices with the Bambu Studio CLI and prices with the stock sheet; `/3d-cost*` skills use it.
+  - `cad/project_3mf.py` (Linux only): STL -> project 3MF with the print settings inside, so the owner only opens it and slices.
   - Windows: `cad/README_WINDOWS.md` (`setup_windows.bat`, `make_plaque.bat`). Fonts are bundled in `cad/fonts`.
 - `.claude/skills/3d-cost*`: time/cost estimates. They ask for the filament unless given.
 
@@ -29,6 +30,7 @@ The repo is **public** — never commit purchase prices, the price sheet, produc
 - **Before sending any model for printing:** run the skill `3d-print-test` (`cad/print_test.py`: islands, overhangs, thin features, bed fit). Then `/3d-cost` for time and money.
 
 ## Facts and preferences (decided with the owner)
+- **Pendant lamps (owner 2026-12-30):** approved body = **wide drum** (180 mm wide, 150 high, 45-degree shoulder from a 64 mm cap, hole 42 for his 40 mm E27 socket, cap 2.4, wall 1.2 engraved to 0.8). One piece, one colour, simple drawings. Fast settings: `cad/PRINTING_NOTES.md`. Lamp model files stay out of git.
 - **Tatreez bookmarks (owner 2026-11-27):** every embroidered bookmark starts from `cad/bookmark/bookmark.py` / `cad/print_files/bookmark/bookmark_iqra.3mf` (raised two-thread X stitches on an aida weave, 2 swappable colour parts, 50 x 170 mm, 0.16 layer, ~55 min). Stitched text = hand-drawn letters in `cad/bookmark/stitch_text.py`. Print tips: smooth plate, infill_direction 0, no ironing.
 - **Cost rule (owner agreed 2026-11-06):** for any design/file the owner brings, do the **cheap quick repair + check first** (merge vertices, fix normals, drop to z=0, `/3d-print-test`); rebuild from scratch only if that fails or the owner asks. Keep answers and tool rounds minimal.
 - **The printer (Bambu Lab H2D) arrived and is connected (2026-11-20: first print = heart TPU/PETG coaster).** Real print tests are now possible; designs made before that date are still untested until printed. Owner's Bambu Studio GUI times are the reference (CLI estimated 35 min where the GUI said 1h02m for the TPU + PETG coaster).
