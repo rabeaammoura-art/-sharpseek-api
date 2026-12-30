@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-30 (cloud) — pendant lamp: second set of shapes, vehicle theme (files kept private)
+- Owner liked the first set and asked for a vehicle version. Own generic vehicle drawings (no brands), six new lamp bodies built, rendered and sliced (PETG HF, 0.20, no supports): 3h32m to 3h55m per body, print_test 0 problems on all six bodies. Two small add-on parts still have small overhangs to clean up.
+- Colours change by layer only (0 to 6 swaps); the swap time is not in the estimates.
+- Lesson: separate thin fins on a thin shell are slow (one body 5h38m with fins, 3h48m without). Let the wall itself bulge instead.
+- Left: owner picks one, then a small filament test piece before the long print.
+
 ## 2026-12-29 (cloud) — pendant lamp: 42 mm hole, picture bands, 6 new shapes to choose from (files kept private)
 - Top hole now 42 mm for the owner's 40 mm E27 socket (cap ring 11 mm). Owner's black/white pictures engraved round the lamp (wall 1.2 mm, engraved 0.8 mm): two picture lamps built and sent, print_test 0 problems on both.
 - **Time estimates:** the CLI with `--filament "Bambu PETG HF @BBL H2D 0.4 nozzle"` matches the owner's Bambu Studio (same model: CLI 3h34m / 105.3 g, his GUI 3h39m / 105.2 g). The `PETG Translucent` profile reads about 1 h too long for his setup. Always use the PETG HF profile for his PETG.
