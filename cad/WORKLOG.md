@@ -3,6 +3,12 @@
 Every session — cloud or laptop — appends a short entry here at the end of each task and commits it, so the others can
 read what happened. Newest first. Keep it factual and short; this repo is public (no prices, no private data).
 
+## 2026-12-30 (cloud) — owner's magnets + first fridge magnet file
+- **Owner's magnets (two types): D6 x 2.5 and D5 x 0.75 (20 pcs).** Fridge magnets use 2 x D6 x 2.5.
+- Pocket from the back, no glue: D6.2 x 2.6 deep, 4 crush ribs to D5.9, 0.3 lead-in; base 3.4 (0.8 mm above the pocket) + 0.8 raised lines. Fit NOT tested yet.
+- 56 x 66 x 4.2 mm, 3 colours PLA; print_test 0 problems; CLI 23 min / 10.9 g with tower. Files and generator are in the private repo (`magnet/`).
+- Left: owner test print (magnet fit, hold on the fridge, dots of the text).
+
 Entry format: `## 2026-12-23 (cloud) — Arabic name on the cat charm + one-file set
 - charm16.py now shapes Arabic names (rtl). Cat charm "فيروز" made.
 - Set in one file: cat charm (PLA purple+gold, left nozzle) + slim strap + sliding loop (TPU, right nozzle). Layer-by-layer = 57 min (nozzle swap every layer); **print by object = 27 min / 7.8 g** (objects spread far apart, otherwise the slicer refuses). Use by-object for mixed TPU+PLA sets. Not printed yet.
