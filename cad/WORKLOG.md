@@ -8,6 +8,7 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 - Pocket from the back, no glue: D6.2 x 2.6 deep, 4 crush ribs to D5.9, 0.3 lead-in; base 3.4 (0.8 mm above the pocket) + 0.8 raised lines. Fit NOT tested yet.
 - 56 x 66 x 4.2 mm, 3 colours PLA; print_test 0 problems; CLI 23 min / 10.9 g with tower. Files and generator are in the private repo (`magnet/`).
 - Left: owner test print (magnet fit, hold on the fridge, dots of the text).
+- Second file: two magnets on one plate. Owner's spools: black = external spool (right nozzle, slot 1), white = AMS 2, blue = AMS 3 (left nozzle). CLI ~34 min / 18.9 g. CLI stats lump the first filament (white) into slot 1 when slot 1 is not the starting filament; the header still lists 1,2,3.
 
 Entry format: `## 2026-12-23 (cloud) — Arabic name on the cat charm + one-file set
 - charm16.py now shapes Arabic names (rtl). Cat charm "فيروز" made.
