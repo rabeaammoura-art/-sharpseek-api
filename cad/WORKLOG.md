@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-30 (cloud) — pendant lamp: simple versions (files kept private)
+- Owner found the previous set too complicated. Four simple versions made: one piece, one colour, no supports. Three use the owner's own lamp body unchanged (42 mm hole, 2.4 cap, 1.2 wall, 0.8 at the engraving), one is a flat round body. All built, print_test 0 problems, no slicer warnings.
+- Time (PETG HF, official "0.24mm Standard" profile): 2h45m to 2h50m on the owner's body, 3h26m for the round one.
+- Lesson: with PETG HF a 0.24 layer saves about 30 min against 0.20 (0.28 saves about 45). The earlier note that layer height hardly matters was for the slow translucent profile only.
+- Left: owner picks one; needs a light, non-transparent filament or the drawing will not show.
+
 ## 2026-12-30 (cloud) — pendant lamp: second set of shapes, vehicle theme (files kept private)
 - Owner liked the first set and asked for a vehicle version. Own generic vehicle drawings (no brands), six new lamp bodies built, rendered and sliced (PETG HF, 0.20, no supports): 3h32m to 3h55m per body, print_test 0 problems on all six bodies. Two small add-on parts still have small overhangs to clean up.
 - Colours change by layer only (0 to 6 swaps); the swap time is not in the estimates.
