@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2026-12-30 (cloud) — pendant lamp: classic saloon drawing on three bodies (files kept private)
+- Owner picked the simple road design and asked for one classic saloon model, then for another lamp shape. Own clean drawing built from measured proportions (no badge, no brand name; the reference stays out of git). Sent: comparison picture and print files for the current body, a drum (opening 14, height 16 cm) and a wide drum (opening 18, height 15 cm), plus a small ring to test how a filament shows the engraving.
+- All four print_test 0 problems, no slicer warnings. PETG HF, "0.24mm Standard", wall generator Arachne: 2h48m / 2h37m / 2h53m, ring about 19 min.
+- Lessons: Arachne is faster than the default wall mode on straight thin walls (6 to 14 min on the drums, nothing on the curved body). Reducing the mesh too hard makes the print slower (3h07m became 3h27m), so keep the finer mesh. Never slice two copies of the same file name at once: they share one output folder and one of them fails.
+- Left: owner picks a body; test ring first if the filament is translucent. Nothing printed yet.
+
 ## 2026-12-30 (cloud) — pendant lamp: simple versions (files kept private)
 - Owner found the previous set too complicated. Four simple versions made: one piece, one colour, no supports. Three use the owner's own lamp body unchanged (42 mm hole, 2.4 cap, 1.2 wall, 0.8 at the engraving), one is a flat round body. All built, print_test 0 problems, no slicer warnings.
 - Time (PETG HF, official "0.24mm Standard" profile): 2h45m to 2h50m on the owner's body, 3h26m for the round one.
