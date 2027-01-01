@@ -5,6 +5,12 @@ read what happened. Newest first. Keep it factual and short; this repo is public
 
 Entry format: `## YYYY-MM-DD (cloud|laptop) — title` then 2-5 bullets: what was done, results, what is left.
 
+## 2027-01-01 (cloud) — pendant lamp with a rope-weave surface (preview only)
+- Owner sent a screenshot of a clear woven-look shade and asked for one like it. Own geometry, one continuous wall in spiral mode: r = R(z) + 0.70 x rows(2 pi z/6 - 13 th) + 0.62 x strands(56 th + 2 pi z/6), cap 1.68, hole 42. Needs no drawing, so clear / semi-clear PETG suits it.
+- Two bodies previewed (0.24 layer, 0.6 line, spiral_mode, overhang slow-down off, 80 mm/s, PETG HF, CLI): bulged 176 x 185 = 2h33m, 88 g; approved wide drum 179 x 150 = 1h50m, 53 g.
+- Limits found: the 10 s minimum layer time sets the print time, not the speed. Neighbouring turns shift up to 0.46 mm of a 0.6 line (waves of 1.35 mm / 5 mm pitch were too steep: 0.57). print_test reports 33 small 0.4 mm overhangs on the bulged body, caused by the weave; drum not run yet.
+- Left: owner picks a body; then check the seam jump between turns (up to 2.1 mm seen), print_test, make a short test ring and the project file. Nothing printed.
+
 ## 2026-12-30 (cloud) — pendant lamp: wide drum approved, faster settings inside the file
 - Owner approved the wide drum. Final project file and a 16 min filament test ring sent, both with the settings inside (0.24, Arachne, 0.6 lines, 120/150 mm/s): 2h17m instead of 2h54m, 110 g, same shape, print_test 0 problems, no slicer warnings, wall filled better than with the stock lines.
 - New `cad/project_3mf.py` (STL -> project file with settings, `--check` slices it again with only its own settings). `cad/bambu_slice.py` now keeps the settings of each run in its own folder, so parallel runs with different settings no longer mix.
